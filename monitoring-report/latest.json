@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-28T21:57:54Z",
+  "timestamp": "2026-11-29T01:16:29Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -11,19 +11,27 @@
     "canonical_ok_pages": 43,
     "jsonld_pages": 43,
     "noindex_pages": 0,
-    "avg_response_time_ms": 159.8,
-    "max_response_time_ms": 376,
-    "health_score": 100.0,
+    "avg_response_time_ms": 215.1,
+    "max_response_time_ms": 1058,
+    "health_score": 99.0,
     "health_grade": "healthy"
   },
-  "health_score": 100.0,
+  "health_score": 99.0,
   "health_grade": "healthy",
   "trend_direction": "stable",
-  "trend_delta": 0.0,
-  "baseline_timestamp": "2026-11-28T21:56:51Z",
-  "warnings": [],
-  "page_changes": {},
+  "trend_delta": -1.0,
+  "baseline_timestamp": "2026-11-28T21:57:54Z",
+  "warnings": [
+    "page-level change: /publications/ai-financial-system.html"
+  ],
+  "page_changes": {
+    "/publications/ai-financial-system.html": [
+      "response_time_ms: 245 -> 1058"
+    ]
+  },
   "critical_pages": [],
-  "warning_pages": [],
-  "status": "ok"
+  "warning_pages": [
+    "/publications/ai-financial-system.html"
+  ],
+  "status": "warning"
 }
