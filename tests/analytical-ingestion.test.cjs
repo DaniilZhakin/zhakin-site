@@ -156,7 +156,7 @@ test('UN Comtrade parser validates one aggregate preview row against matching da
 });
 
 test('UN Comtrade parser rejects count mismatches and multiple aggregate rows', () => {
-  const { preview, metadata } = syntheticComtradeResponses();
+  const { preview, metadata, availability } = syntheticComtradeResponses();
   assert.throws(() => parseUnComtradeCandidate({ ...preview, count: 2 }, metadata, availability, comtradeExpected, retrievedAt), /count does not match/);
   assert.throws(() => parseUnComtradeCandidate({ count: 2, data: [preview.data[0], preview.data[0]] }, metadata, availability, comtradeExpected, retrievedAt), /exactly one/);
 });
@@ -183,7 +183,7 @@ test('UN Comtrade parser rejects metadata classification or currency gaps', () =
 
 test('UN Comtrade parser never marks a candidate publishable', () => {
   const { preview, metadata } = syntheticComtradeResponses();
-  const candidate = parseUnComtradeCandidate(preview, metadata, comtradeExpected, retrievedAt);
+  const candidate = parseUnComtradeCandidate(preview, metadata, availability, comtradeExpected, retrievedAt);
   assert.equal(candidate.publishable, false);
 });
 
