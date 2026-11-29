@@ -162,7 +162,7 @@ test('UN Comtrade parser rejects count mismatches and multiple aggregate rows', 
 });
 
 test('UN Comtrade parser rejects query identity drift and invalid primary values', () => {
-  const { preview, metadata } = syntheticComtradeResponses();
+  const { preview, metadata, availability } = syntheticComtradeResponses();
   const wrongPartner = structuredClone(preview);
   wrongPartner.data[0].partnerCode = 124;
   assert.throws(() => parseUnComtradeCandidate(wrongPartner, metadata, availability, comtradeExpected, retrievedAt), /partnerCode/);
@@ -172,7 +172,7 @@ test('UN Comtrade parser rejects query identity drift and invalid primary values
 });
 
 test('UN Comtrade parser rejects metadata classification or currency gaps', () => {
-  const { preview, metadata } = syntheticComtradeResponses();
+  const { preview, metadata, availability } = syntheticComtradeResponses();
   const wrongClassification = structuredClone(metadata);
   wrongClassification.data[0].notes[0].classificationCode = 'H5';
   assert.throws(() => parseUnComtradeCandidate(preview, wrongClassification, availability, comtradeExpected, retrievedAt), /classification/);
@@ -182,7 +182,7 @@ test('UN Comtrade parser rejects metadata classification or currency gaps', () =
 });
 
 test('UN Comtrade parser never marks a candidate publishable', () => {
-  const { preview, metadata } = syntheticComtradeResponses();
+  const { preview, metadata, availability } = syntheticComtradeResponses();
   const candidate = parseUnComtradeCandidate(preview, metadata, availability, comtradeExpected, retrievedAt);
   assert.equal(candidate.publishable, false);
 });
