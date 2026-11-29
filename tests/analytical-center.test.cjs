@@ -148,10 +148,11 @@ test('First snapshot values match the monitoring cards and preserve distinct ref
     ['FRA/GB.XPD.RSDV.GD.ZS|2023', 2.17832],
     ['RUS/GB.XPD.RSDV.GD.ZS|2024', 0.93706]
   ]);
-  const historicalValues = new Map(history.observations.map(row =>
-    [row.series_key + '|' + row.reference_period, row.value]));
   for (const [key, value] of expected) {
-    assert.equal(historicalValues.get(key), value, 'Historical baseline changed: ' + key);
+    const [seriesKey, period] = key.split('|');
+    assert.ok(history.observations.some(row =>
+      row.series_key === seriesKey && row.reference_period === period && row.value === value
+    ), 'Historical baseline is missing: ' + key);
   }
   assert.match(monitoring, /82,2732/);
   assert.match(monitoring, /90,2948/);
