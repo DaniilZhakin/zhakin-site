@@ -180,9 +180,13 @@ test('FX history visualization uses only validated observations and exposes acce
   assert.match(chartScript, /history\.json/);
 });
 
-test('Monitoring page describes the real automation boundary without claiming an active schedule on the feature branch', () => {
-  assert.match(monitoring, /расписание начнёт работать после включения workflow в основную ветку/);
-  assert.match(monitoring, /Загрузчик Банка России и Всемирного банка подключён/);
+test('Monitoring page describes the main-branch schedule and separates it from verified execution', () => {
+  assert.match(monitoring, /Файл регламентного workflow находится в основной ветке/);
+  assert.match(monitoring, /запуск по будням в 08:15 UTC/);
+  assert.match(monitoring, /Фактический запуск и результат обработки источников подтверждаются журналом GitHub Actions/);
+  assert.doesNotMatch(monitoring, /расписание начнёт работать после включения workflow в основную ветку/);
+  const refreshWorkflow = fs.readFileSync(path.join(root, '.github/workflows/analytical-monitoring-refresh.yml'), 'utf8');
+  assert.match(refreshWorkflow, /cron:\s*'15 8 \* \* 1-5'/);
 });
 
 test('R&D country comparison panel renders only validated World Bank observations and discloses year coverage', () => {
