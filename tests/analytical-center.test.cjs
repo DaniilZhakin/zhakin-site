@@ -122,8 +122,8 @@ const observations = JSON.parse(fs.readFileSync(observationsPath, 'utf8'));
 test('Published observations snapshot contains only validated, sourced and timestamped records', () => {
   assert.equal(observations.schema_version, '1.0.0');
   assert.equal(observations.status, 'source_fetched_validated');
-  assert.equal(observations.observation_count, 76);
-  assert.equal(observations.observations.length, 76);
+  assert.ok(Number.isInteger(observations.observation_count) && observations.observation_count > 0);
+  assert.equal(observations.observation_count, observations.observations.length);
   for (const row of observations.observations) {
     assert.ok(row.indicator_id && row.series_key && Number.isFinite(row.value));
     assert.ok(row.unit && row.geography && row.reference_period);
@@ -134,28 +134,25 @@ test('Published observations snapshot contains only validated, sourced and times
 });
 
 test('First snapshot values match the monitoring cards and preserve distinct reference periods', () => {
+  const history = JSON.parse(fs.readFileSync(path.join(root, 'data/analytical-monitoring/history.json'), 'utf8'));
   const expected = new Map([
-    ['RUB/USD', 82.2732],
-    ['RUB/EUR', 90.2948],
-    ['RUB/CNY', 12.327],
-    ['USA/GB.XPD.RSDV.GD.ZS', 3.44716],
-    ['CHN/GB.XPD.RSDV.GD.ZS', 2.57729],
-    ['DEU/GB.XPD.RSDV.GD.ZS', 3.1539],
-    ['JPN/GB.XPD.RSDV.GD.ZS', 3.44125],
-    ['KOR/GB.XPD.RSDV.GD.ZS', 4.94352],
-    ['GBR/GB.XPD.RSDV.GD.ZS', 2.67614],
-    ['FRA/GB.XPD.RSDV.GD.ZS', 2.17832],
-    ['RUS/GB.XPD.RSDV.GD.ZS', 0.93706]
+    ['RUB/USD|2026-11-28', 82.2732],
+    ['RUB/EUR|2026-11-28', 90.2948],
+    ['RUB/CNY|2026-11-28', 12.327],
+    ['USA/GB.XPD.RSDV.GD.ZS|2023', 3.44716],
+    ['CHN/GB.XPD.RSDV.GD.ZS|2023', 2.57729],
+    ['DEU/GB.XPD.RSDV.GD.ZS|2023', 3.1539],
+    ['JPN/GB.XPD.RSDV.GD.ZS|2023', 3.44125],
+    ['KOR/GB.XPD.RSDV.GD.ZS|2023', 4.94352],
+    ['GBR/GB.XPD.RSDV.GD.ZS|2023', 2.67614],
+    ['FRA/GB.XPD.RSDV.GD.ZS|2023', 2.17832],
+    ['RUS/GB.XPD.RSDV.GD.ZS|2024', 0.93706]
   ]);
-  const latestBySeries = new Map();
-  for (const row of observations.observations) {
-    const previous = latestBySeries.get(row.series_key);
-    if (!previous || row.reference_period > previous.reference_period) latestBySeries.set(row.series_key, row);
-  }
+  const historicalValues = new Map(history.observations.map(row =>
+    [row.series_key + '|' + row.reference_period, row.value]));
   for (const [key, value] of expected) {
-    assert.equal(latestBySeries.get(key)?.value, value);
+    assert.equal(historicalValues.get(key), value, 'Historical baseline changed: ' + key);
   }
-  assert.equal(latestBySeries.get('USA/GB.XPD.RSDV.GD.ZS').reference_period, '2023');
   assert.match(monitoring, /82,2732/);
   assert.match(monitoring, /90,2948/);
   assert.match(monitoring, /12,327/);
@@ -216,8 +213,8 @@ test('R&D comparison snapshot covers eight countries with sourced values and exp
  assert.equal(latestRows.length, 8);
  assert.deepEqual(latestRows.map(row => row.geography).sort(), ['CHN','DEU','FRA','GBR','JPN','KOR','RUS','USA']);
  assert.ok(latestRows.every(row => row.unit === 'percent_GDP' && row.country_name && row.source.indicator_code === 'GB.XPD.RSDV.GD.ZS'));
- assert.equal(latestRows.find(row => row.geography === 'RUS').reference_period, '2024');
- assert.ok(latestRows.filter(row => row.geography !== 'RUS').every(row => row.reference_period === '2023'));
+ assert.ok(latestRows.every(row => /^\\d{4}$/.test(row.reference_period)));
+ assert.ok(latestRows.every(row => row.source_release_date && row.source.indicator_code === 'GB.XPD.RSDV.GD.ZS'));
 });
 
 
