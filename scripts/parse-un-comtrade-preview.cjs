@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 'use strict';
 
-// Isolated contract parser for UN Comtrade Preview API.
+// Isolated contract parser for UN Comtrade Public API.
 // This module does not fetch, publish, or write observations. Test fixtures are synthetic.
 const ISO_CURRENCY = /^[A-Z]{3}$/;
-const ISO_DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$/;
 
 function fail(message) {
   throw new Error('UN Comtrade: ' + message);
@@ -14,6 +13,10 @@ function numeric(value) {
   if (value === null || value === undefined || value === '') return null;
   const result = Number(value);
   return Number.isFinite(result) ? result : null;
+}
+
+function validDate(value) {
+  return typeof value === 'string' && Number.isFinite(Date.parse(value));
 }
 
 function validateEnvelope(payload, label) {
@@ -50,22 +53,22 @@ function assertIdentity(row, expected, keys, label) {
   }
 }
 
-function parseUnComtradeCandidate(previewPayload, metadataPayload, expected, retrievedAt) {
+function parseUnComtradeCandidate(previewPayload, metadataPayload, availabilityPayload, expected, retrievedAt) {
   validateExpected(expected);
-  if (typeof retrievedAt !== 'string' || !Number.isFinite(Date.parse(retrievedAt))) {
-    fail('retrievedAt must be a valid timestamp');
-  }
+  if (!validDate(retrievedAt)) fail('retrievedAt must be a valid timestamp');
 
+  const typeCode = String(expected.typeCode || 'C');
+  const freqCode = String(expected.freqCode || 'A');
   const previewRows = validateEnvelope(previewPayload, 'preview');
   if (previewRows.length !== 1) fail('preview must contain exactly one aggregate record');
   const row = previewRows[0];
-  if (!row || typeof row !== 'object') fail('preview record must be an object');
+  if (!row || typeof row !== 'object' || Array.isArray(row)) fail('preview record must be an object');
 
   assertIdentity(row, expected, [
     'reporterCode', 'period', 'partnerCode', 'flowCode', 'cmdCode'
   ], 'preview');
-  if (String(row.typeCode) !== String(expected.typeCode || 'C')) fail('preview identity mismatch for typeCode');
-  if (String(row.freqCode) !== String(expected.freqCode || 'A')) fail('preview identity mismatch for freqCode');
+  if (String(row.typeCode) !== typeCode) fail('preview identity mismatch for typeCode');
+  if (String(row.freqCode) !== freqCode) fail('preview identity mismatch for freqCode');
   if (expected.classificationSearchCode &&
       String(row.classificationSearchCode) !== String(expected.classificationSearchCode)) {
     fail('preview classification search code mismatch');
@@ -79,15 +82,12 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, expected, ret
   const metadataRows = validateEnvelope(metadataPayload, 'metadata');
   const matchingDatasets = metadataRows.filter((dataset) =>
     dataset && String(dataset.reporterCode) === String(expected.reporterCode) &&
-    String(dataset.period) === String(expected.period)
+    String(dataset.period) === String(expected.period) &&
+    String(dataset.typeCode) === typeCode && String(dataset.freqCode) === freqCode
   );
   if (matchingDatasets.length !== 1) fail('metadata must identify exactly one matching reporter-period dataset');
 
   const dataset = matchingDatasets[0];
-  if (String(dataset.typeCode) !== String(expected.typeCode || 'C') ||
-      String(dataset.freqCode) !== String(expected.freqCode || 'A')) {
-    fail('metadata trade type/frequency mismatch');
-  }
   const notes = Array.isArray(dataset.notes) ? dataset.notes : [];
   const matchingNotes = notes.filter((note) =>
     note && String(note.reporterCode) === String(expected.reporterCode) &&
@@ -110,18 +110,56 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, expected, ret
   if (typeof note.exportPartnerCountry !== 'string' || !note.exportPartnerCountry.trim()) {
     fail('metadata export partner interpretation is missing');
   }
-  if (typeof note.publicationDate !== 'string' || !Number.isFinite(Date.parse(note.publicationDate))) {
-    fail('metadata publicationDate is missing or invalid');
+  if (!validDate(note.publicationDate)) fail('metadata publicationDate is missing or invalid');
+
+  // Require dataset availability metadata so a candidate has a verifiable source vintage.
+  const availabilityRows = validateEnvelope(availabilityPayload, 'availability');
+  const matchingAvailability = availabilityRows.filter((item) =>
+    item && String(item.reporterCode) === String(expected.reporterCode) &&
+    String(item.period) === String(expected.period) &&
+    String(item.typeCode) === typeCode && String(item.freqCode) === freqCode
+  );
+  if (matchingAvailability.length !== 1) {
+    fail('availability must identify exactly one matching reporter-period dataset');
+  }
+  const availability = matchingAvailability[0];
+  if (String(availability.classificationCode) !== String(row.classificationCode)) {
+    fail('availability classification does not match preview classification');
+  }
+  if (dataset.datasetCode === undefined || availability.datasetCode === undefined ||
+      String(dataset.datasetCode) !== String(availability.datasetCode)) {
+    fail('metadata and availability datasetCode mismatch');
+  }
+  const totalRecords = numeric(availability.totalRecords);
+  const datasetChecksum = numeric(availability.datasetChecksum);
+  if (!Number.isInteger(totalRecords) || totalRecords <= 0) {
+    fail('availability totalRecords must be a positive integer');
+  }
+  if (!Number.isSafeInteger(datasetChecksum) || datasetChecksum < 0) {
+    fail('availability datasetChecksum is missing or invalid');
+  }
+  if (!validDate(availability.firstReleased) || !validDate(availability.lastReleased)) {
+    fail('availability release timestamps are missing or invalid');
+  }
+  if (Date.parse(availability.lastReleased) < Date.parse(availability.firstReleased)) {
+    fail('availability release timestamps are inconsistent');
   }
 
-  // A validated candidate is intentionally not a publishable observation.
-  // Availability checksum/release checks and independent live verification remain separate gates.
+  const requestUrl = new URL('https://comtradeapi.un.org/public/v1/preview/' +
+    encodeURIComponent(typeCode) + '/' + encodeURIComponent(freqCode) + '/' +
+    encodeURIComponent(expected.clCode || expected.classificationSearchCode || 'HS'));
+  for (const key of ['reporterCode', 'period', 'partnerCode', 'cmdCode', 'flowCode']) {
+    requestUrl.searchParams.set(key, String(expected[key]));
+  }
+
+  // Candidate only: no ingestion, storage, or publication permission is granted here.
   return {
     status: 'validated_candidate_only',
     publishable: false,
     query: {
-      typeCode: String(row.typeCode),
-      freqCode: String(row.freqCode),
+      typeCode,
+      freqCode,
+      clCode: expected.clCode || expected.classificationSearchCode || 'HS',
       reporterCode: numeric(row.reporterCode),
       period: String(row.period),
       partnerCode: numeric(row.partnerCode),
@@ -137,11 +175,18 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, expected, ret
       exportValuation: note.exportValuation,
       exportPartnerCountry: note.exportPartnerCountry
     },
+    sourceVintage: {
+      datasetCode: String(availability.datasetCode),
+      totalRecords,
+      datasetChecksum,
+      firstReleased: availability.firstReleased,
+      lastReleased: availability.lastReleased
+    },
     provenance: {
       publicationDate: note.publicationDate,
       retrievedAt,
       source: 'UN Comtrade Public Preview API',
-      sourceUrl: 'https://comtradeapi.un.org/public/v1/preview/C/A/HS'
+      sourceUrl: requestUrl.toString()
     }
   };
 }
