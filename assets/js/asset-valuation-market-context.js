@@ -12,7 +12,8 @@
           row.unit !== 'RUB_per_1_' + row.series_key.split('/')[1] ||
           !Number.isFinite(Number(row.value)) || Number(row.value) <= 0 ||
           !/^\d{4}-\d{2}-\d{2}$/.test(String(row.reference_period || '')) ||
-          !row.source || row.source.name !== 'Bank of Russia' || !row.source.url) return;
+          !row.source || row.source.name !== 'Bank of Russia' ||
+          typeof row.source.url !== 'string' || !row.source.url.startsWith('https://www.cbr.ru/')) return;
       const previous = latest.get(row.series_key);
       if (!previous || String(row.reference_period) > String(previous.reference_period) ||
           (row.reference_period === previous.reference_period && String(row.retrieved_at) > String(previous.retrieved_at))) {
