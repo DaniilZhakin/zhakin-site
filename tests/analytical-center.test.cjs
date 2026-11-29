@@ -214,7 +214,7 @@ test('R&D comparison snapshot covers eight countries with sourced values and exp
  assert.equal(latestRows.length, 8);
  assert.deepEqual(latestRows.map(row => row.geography).sort(), ['CHN','DEU','FRA','GBR','JPN','KOR','RUS','USA']);
  assert.ok(latestRows.every(row => row.unit === 'percent_GDP' && row.country_name && row.source.indicator_code === 'GB.XPD.RSDV.GD.ZS'));
- assert.ok(latestRows.every(row => /^\\d{4}$/.test(row.reference_period)));
+ assert.ok(latestRows.every(row => Number.isInteger(Number(row.reference_period)) && String(row.reference_period).length === 4));
  assert.ok(latestRows.every(row => row.source_release_date && row.source.indicator_code === 'GB.XPD.RSDV.GD.ZS'));
 });
 
