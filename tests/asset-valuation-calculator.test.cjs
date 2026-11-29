@@ -81,6 +81,16 @@ test('market context chooses the newest validated observation per currency pair'
   assert.equal(rows.find(row => row.key === 'RUB/USD').value, 81);
 });
 
+test('market context rejects a spoofed Bank of Russia source name with a non-CBR URL', () => {
+  const rows = market.selectOfficialRates({ observations: [{
+    indicator_id: 'macro.fx_official', series_key: 'RUB/USD', value: 90,
+    unit: 'RUB_per_1_USD', reference_period: '2026-11-20',
+    validation_status: 'validated',
+    source: { name: 'Bank of Russia', url: 'https://example.com/fake-cbr-rate' }
+  }] });
+  assert.equal(rows.length, 0);
+});
+
 test('market context freshness flags old observations and never changes valuation inputs', () => {
   assert.equal(market.freshness('2026-11-20', new Date('2026-11-20T14:00:00Z')), 'recent');
   assert.equal(market.freshness('2026-11-10', new Date('2026-11-20T14:00:00Z')), 'stale');
