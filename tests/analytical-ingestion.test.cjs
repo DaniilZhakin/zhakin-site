@@ -85,7 +85,7 @@ test('World Bank comparison parser rejects incomplete country coverage rather th
   assert.throws(() => parseWorldBankComparisonJson([{ lastupdated: '2026-11-11' }, result], retrievedAt), /no non-null R&D observation/);
 });
 
-const { parseUnComtradeCandidate } = require('../scripts/parse-un-comtrade-preview.cjs');
+const { parseUnComtradeCandidate, parseComtradeApiJson } = require('../scripts/parse-un-comtrade-preview.cjs');
 
 // Synthetic fixtures mirror the documented response shape; they are not live trade observations.
 function syntheticComtradeResponses() {
@@ -211,4 +211,13 @@ test('UN Comtrade parser rejects missing or mismatched availability provenance',
   const reversedRelease = structuredClone(availability);
   reversedRelease.data[0].firstReleased = '2025-01-01T00:00:00Z';
   assert.throws(() => parseUnComtradeCandidate(preview, metadata, reversedRelease, comtradeExpected, retrievedAt), /inconsistent/);
+});
+
+
+test('UN Comtrade raw JSON boundary preserves 17-digit datasetCode without Number rounding', () => {
+  const raw = '{"count":1,"data":[{"datasetCode":20036202301202100,"datasetChecksum":-1405316983}]}';
+  const parsed = parseComtradeApiJson(raw, 'availability');
+  assert.equal(parsed.data[0].datasetCode, '20036202301202100');
+  assert.equal(parsed.data[0].datasetChecksum, -1405316983);
+  assert.equal(Number.isSafeInteger(Number(parsed.data[0].datasetCode)), false);
 });
