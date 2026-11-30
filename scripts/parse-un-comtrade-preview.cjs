@@ -140,7 +140,7 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, availabilityP
     if (typeof value === 'number' && !Number.isSafeInteger(value)) {
       fail(label + ' datasetCode exceeds JavaScript safe integer precision; lossless parsing is required');
     }
-    if (typeof value === 'string' && !/^\\d+$/.test(value)) {
+    if (typeof value === 'string' && !/^\d+$/.test(value)) {
       fail(label + ' datasetCode must be a decimal integer string');
     }
   }
