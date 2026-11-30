@@ -1,0 +1,168 @@
+# ZHAKIN INTERNATIONAL TRADE MONITORING 1.0
+## Architecture decision and implementation gates
+
+**Status:** Architecture proposal; isolated from production  
+**Date:** 2026-11-30  
+**Repository baseline:** `main` at `f025162dc80e008dc7390e43ded5f807ffb64f66`  
+**Upstream:** UN Comtrade Public API  
+**Current capability:** Contract parser and captured-response integration test only. No UN Comtrade ingestion, persistent trade observations, scheduled collection, or public trade dashboard is enabled.
+
+## 1. Decision
+
+Build the trade monitor as a separate source pipeline alongside the existing analytical-monitoring refresh. Do not extend the current CBR / World Bank scheduled job in-place. Do not write UN Comtrade values into the existing public observations catalog until the dedicated pipeline passes the gates in this document.
+
+The first deliverable is a reproducible, dry-run collector and a source-vintage ledger. Public rendering is a later, separately reviewed change.
+
+## 2. Repository facts observed
+
+- `scripts/parse-un-comtrade-preview.cjs` validates a single aggregate Preview response against matching `getMetadata` and `getDA` records. It requires an exact dataset identity, classification, currency and valuation metadata, record count, signed 32-bit checksum, release timestamps, and explicit `isAggregate` / `isReported` flags.
+- `parseComtradeApiJson()` preserves 17-digit `datasetCode` values as decimal strings before JSON parsing.
+- The parser returns `publishable: false`; it does not fetch, write, or publish.
+- `scripts/fetch-analytical-observations.cjs` and `scripts/append-analytical-history.cjs` currently feed the existing CBR and World Bank monitoring snapshot/history.
+- `.github/workflows/analytical-monitoring-refresh.yml` runs on weekdays and writes only those existing snapshot/history files. The trade collector must have its own workflow, concurrency group, permissions, and output paths.
+- `data/analytical-monitoring/indicators.json` already defines trade exports, imports, balance and concentration indicators, but catalog definitions do not establish that any specific UN Comtrade query is ready for production.
+
+## 3. Scope for 1.0
+
+### In scope
+1. A narrowly bounded set of reporter / period / partner / flow / commodity queries selected only after live coverage and quota checks.
+2. Separate export and import series, with explicit valuation and currency metadata.
+3. Exact query identity and classification lineage.
+4. A source-vintage ledger that can distinguish first release, subsequent source revision, and repeated retrieval of an unchanged vintage.
+5. Dry-run collection, validation summaries, and machine-readable rejection reasons.
+6. A later public dashboard with dated tables and charts, after the data gate is approved.
+
+### Out of scope for the first release
+- All-country / all-commodity ingestion.
+- High-frequency or real-time claims.
+- Forecasts, estimates, inferred missing values, or synthetic observations.
+- Silent replacement of historical observations.
+- Automatic publication from an unreviewed API response.
+- Derived trade balance or concentration metrics until comparability and completeness rules are implemented.
+
+## 4. Data identity and provenance contract
+
+Every accepted observation must carry the following dimensions. These fields are not optional display metadata; they define the series identity and reproducibility boundary.
+
+| Field | Requirement |
+|---|---|
+| `reporter_code` | UN Comtrade reporter numeric code and resolved ISO3/name where available |
+| `partner_code` | Exact partner code; World (0) must remain distinguishable from named partners |
+| `period` | Exact source period; never infer monthly from annual |
+| `frequency_code` | Source frequency code |
+| `type_code` | Goods/services or other dataset type code |
+| `flow_code` | Export/import/re-export/re-import as returned by the source |
+| `commodity_code` | Exact requested code and level; TOTAL must not be presented as an HS chapter |
+| `classification_search_code` | User/API classification selector |
+| `classification_code` | Actual classification returned by the dataset |
+| `primary_value` | Original numeric value, validated as finite and non-negative where appropriate |
+| `currency` | ISO 4217 currency supplied by matching metadata |
+| `conversion_factor` | Preserve source conversion factor; never apply it implicitly |
+| `valuation_basis` | FOB/CIF or source-provided basis; do not combine incompatible bases |
+| `is_aggregate`, `is_reported` | Preserve source flags without reinterpretation |
+| `dataset_code` | Exact decimal string, never a JavaScript Number |
+| `total_records`, `dataset_checksum` | Preserve availability metadata; checksum is signed 32-bit |
+| `first_released`, `last_released` | Source release window |
+| `publication_date` | Metadata publication timestamp |
+| `retrieved_at` | UTC timestamp of this collector run |
+| `source_url` | Canonical request URL with the complete query identity |
+| `validation_status` | Explicit accepted / rejected / quarantined state and reason |
+
+The immutable observation key must include the complete query identity, source period, actual classification, dataset vintage and record identity. A new `datasetCode` or checksum for an otherwise identical query is a new vintage, not an overwrite.
+
+## 5. Release and revision model
+
+Maintain two logical layers:
+
+1. **Observation ledger (append-only):** one row per accepted observation per source vintage. Re-fetching an identical vintage must be idempotent. A changed value under a new vintage is appended, not substituted.
+2. **Current view (derived):** a deterministic projection selecting the latest eligible vintage for each complete series key. It must be rebuildable from the ledger and must expose the selected vintage and selection timestamp.
+
+Do not treat `lastReleased` alone as a unique vintage. Use the exact `datasetCode` string plus checksum and query identity. If a source changes content without changing its advertised vintage identifiers, quarantine the run and raise a provenance anomaly rather than silently mutating prior rows.
+
+## 6. Query selection and API operations
+
+The initial production scope is deliberately undecided. Before choosing countries, commodity groups, and monthly/annual frequency, run a read-only coverage study against the official API:
+
+- Check `getDA` availability for each candidate reporter-period-frequency-classification combination.
+- Check `getMetadata` and its publication note for the same dataset identity.
+- Probe representative Preview queries for each intended flow and commodity scope.
+- Record returned count, record count, currency, classification, valuation basis, release dates, and API errors.
+- Verify pagination / maximum result behavior for any query that returns multiple rows; a one-row Preview aggregate is not evidence that a full partner or commodity breakdown is complete.
+- Establish documented request limits and a conservative retry/backoff policy from current official API documentation before scheduling.
+- Do not use the captured Australia 2023 World / TOTAL export response as a representative current trade series. It is a valid parser fixture and a historical aggregate sample only.
+
+No API quota, coverage, freshness, or release schedule is assumed by this architecture document.
+
+## 7. Pipeline boundaries
+
+Proposed future flow:
+
+`query registry → API fetch (read-only) → raw response capture → lossless JSON boundary → parser → identity & vintage validation → quality gate → append-only ledger → deterministic current view → dashboard`
+
+Each stage must have a separately testable contract. The fetch layer must not write directly to public files. The parser must remain pure. The ledger writer must reject unvalidated candidates. Dashboard code must consume only the derived current view and display source period, release vintage and retrieval time.
+
+### Failure behavior
+- API timeout / 429 / 5xx: bounded retry with backoff; no partial publication.
+- API error envelope or malformed JSON: reject run.
+- Missing metadata / availability match: quarantine candidate.
+- Query identity or classification drift: quarantine candidate.
+- Currency / valuation mismatch within a comparison: keep series separate; do not calculate a combined total.
+- Duplicate unchanged vintage: idempotent no-op.
+- New vintage with changed value: append and mark revision.
+- Incomplete pagination or record count: no completeness claim; reject aggregate publication.
+
+## 8. Security and operations
+
+- Dedicated GitHub Actions workflow, separate from the existing analytical refresh.
+- Read-only API access; no API key or secret is required for the public endpoint unless official requirements change.
+- Least-privilege workflow permissions. Start with `contents: read`; grant write permission only to the isolated ledger-writing job after the dry-run gate.
+- Workflow concurrency must prevent overlapping writes.
+- Explicit timeout, bounded retry, response-size guard, and request-count budget.
+- No user-submitted data or private account data is sent to UN Comtrade.
+- No secrets, tokens, or full environment dumps in logs.
+- Production deployment and public publication remain disabled until explicit approval.
+
+## 9. Implementation phases and acceptance gates
+
+### Phase A — Coverage and contract (next)
+- Build a read-only query matrix for a small candidate set.
+- Confirm monthly versus annual availability, classifications, flows, currency, valuation and record-count behavior.
+- Produce a machine-readable coverage report; no production writes.
+
+**Gate A:** every candidate query has matching Preview / metadata / availability evidence, documented pagination semantics, and a declared completeness boundary.
+
+### Phase B — Dry-run collector
+- Implement a separate collector with request budget and retry policy.
+- Capture raw response fixtures (redacted only if necessary; public trade data itself is not private).
+- Validate every candidate using the existing pure parser or a versioned extension.
+- Emit accepted / rejected counts and reasons without writing production observations.
+
+**Gate B:** deterministic tests for valid, malformed, mismatched, revised, duplicate, partial and rate-limited cases; live dry-run succeeds without public data mutation.
+
+### Phase C — Append-only ledger
+- Add a dedicated trade data directory and schema; do not mix trade vintages into CBR / World Bank history.
+- Add idempotent ledger writer and rebuildable current view.
+- Add integrity tests for duplicate keys, vintage transitions, currency, valuation and classification changes.
+
+**Gate C:** replaying the same captured responses yields no additional rows; a changed vintage appends exactly the expected rows; prior vintages remain unchanged.
+
+### Phase D — Dashboard and publication
+- Build a separate trade-monitor page or section with source filters, period coverage, exports/imports, charts and sortable tables.
+- Show data freshness, source vintage, currency, valuation basis, classification and caveats beside every visual.
+- Mobile-first review on iPhone and desktop before merge.
+
+**Gate D:** automated tests and CI pass on current PR HEAD; manual visual acceptance on iPhone and desktop; only then may publication be enabled.
+
+## 10. Initial dashboard metrics (after data gate)
+
+- Export value and import value, shown as separate series.
+- Year-on-year / month-on-month change only when periods are comparable and the denominator is non-zero.
+- Partner and commodity composition only when the requested dataset is complete for the declared universe.
+- Trade balance only when exports and imports align on reporter, period, classification, commodity universe, currency and valuation comparability.
+- No ranking, concentration index, or share chart without explicit universe and missing-data treatment.
+
+## 11. Explicit non-goals and current status
+
+This document does not enable ingestion, scheduling, storage, or publication. It does not assert that a candidate country / commodity query is available, complete, or current. It defines the evidence required before implementation proceeds.
+
+**Current status:** parser validated against captured official AUS 2023 responses; production trade pipeline remains not implemented. The next safe action is Phase A coverage study.
