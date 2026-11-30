@@ -221,3 +221,27 @@ test('UN Comtrade raw JSON boundary preserves 17-digit datasetCode without Numbe
   assert.equal(parsed.data[0].datasetChecksum, -1405316983);
   assert.equal(Number.isSafeInteger(Number(parsed.data[0].datasetCode)), false);
 });
+
+
+test('UN Comtrade live AUS 2023 responses pass lossless parser end-to-end', () => {
+  // Captured directly from the official Public API on 2026-11-30.
+  // DatasetCode is deliberately left unquoted in raw JSON to exercise lossless parsing.
+  const previewRaw = '{"count":1,"data":[{"typeCode":"C","freqCode":"A","period":"2023","reporterCode":36,"flowCode":"X","partnerCode":0,"classificationCode":"H6","classificationSearchCode":"HS","cmdCode":"TOTAL","primaryValue":369235124159.052,"isReported":false,"isAggregate":true}],"error":""}';
+  const availabilityRaw = '{"count":1,"data":[{"datasetCode":20036202301202100,"typeCode":"C","freqCode":"A","period":2023,"reporterCode":36,"reporterISO":"AUS","classificationCode":"H6","totalRecords":678496,"datasetChecksum":-1405316983,"firstReleased":"2024-02-07T18:11:49.53","lastReleased":"2024-02-07T18:11:49.53"}],"error":""}';
+  const metadataRaw = '{"count":1,"data":[{"reporterCode":36,"period":2023,"typeCode":"C","freqCode":"A","datasetCode":20036202301202100,"notes":[{"datasetCode":20036202301202100,"typeCode":"C","freqCode":"A","period":2023,"reporterCode":36,"currency":"AUD","exportConvFactor":"0.664367483","classificationCode":"H6","exportValuation":"FOB","exportPartnerCountry":"Last Known Destination","publicationDate":"2024-02-07T19:06:37.0133333"}]}],"error":""}';
+  const preview = parseComtradeApiJson(previewRaw, 'preview');
+  const availability = parseComtradeApiJson(availabilityRaw, 'availability');
+  const metadata = parseComtradeApiJson(metadataRaw, 'metadata');
+  const expected = { reporterCode: 36, period: 2023, partnerCode: 0, flowCode: 'X', cmdCode: 'TOTAL', typeCode: 'C', freqCode: 'A', clCode: 'HS', classificationSearchCode: 'HS' };
+  const candidate = parseUnComtradeCandidate(preview, metadata, availability, expected, '2026-11-30T11:02:14Z');
+  assert.equal(candidate.status, 'validated_candidate_only');
+  assert.equal(candidate.publishable, false);
+  assert.equal(candidate.raw.primaryValue, 369235124159.052);
+  assert.equal(candidate.raw.currency, 'AUD');
+  assert.equal(candidate.raw.isAggregate, true);
+  assert.equal(candidate.raw.isReported, false);
+  assert.equal(candidate.sourceVintage.datasetCode, '20036202301202100');
+  assert.equal(candidate.sourceVintage.totalRecords, 678496);
+  assert.equal(candidate.sourceVintage.datasetChecksum, -1405316983);
+  assert.equal(candidate.provenance.publicationDate, '2024-02-07T19:06:37.0133333');
+});
