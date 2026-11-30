@@ -115,6 +115,39 @@ Official references:
 
 **Architecture consequence:** the current no-key Preview parser is useful for contract validation and bounded samples only. It is not the production ingestion transport. Phase A must compare the intended query scope with the currently available authenticated API products and account entitlements. No subscription key or credential should be added to the repository; if a key is later required, it must be stored as a GitHub Actions secret and used only by a least-privilege collector job.
 
+
+
+## 6.2 Phase A live endpoint probes (2026-11-30; read-only)
+
+The following official endpoint responses were fetched directly for contract and availability checks. These are validation samples, not approved production observations.
+
+| Probe | Result |
+|---|---|
+| Australia, annual 2023, HS | `getDA` and `getMetadata` each returned one matching dataset; actual classification H6; currency AUD; export valuation FOB; import valuation CIF/FOB; 678,496 source records; release date 2024-02-07 |
+| Australia, monthly 2025-01, HS | `getDA` returned one dataset with 287,103 records; actual classification H6; release window 2025-05-01 through 2025-09-08 |
+| Australia, monthly 2025-01 exports, World / TOTAL | Preview returned one aggregate row; primary value 25,941,233,342.162; `isAggregate=true`, `isReported=false` |
+| Australia, monthly 2025-01 imports, World / TOTAL | Preview returned one aggregate row; primary value 24,312,952,768.426; `isAggregate=true`, `isReported=false` |
+| China, monthly 2025-01, HS | `getDA` and `getMetadata` both returned `count=0`; this query is unavailable in the tested public dataset response and must not be filled or inferred |
+
+### Revision-history finding
+
+For Australia January 2025, `getMetadata` returned **three publication notes** for the same `datasetCode`: one first publication and two subsequent revisions. The `datasetCode` remained `30036202501202100` across those notes. The matching `getDA` response exposed one current checksum and a first/last release window.
+
+This demonstrates that `datasetCode` is not, by itself, a unique revision identifier. It also reveals a deliberate fail-closed limitation in the current parser: it currently requires exactly one matching metadata note, so it will reject this valid multi-revision monthly dataset. Do not weaken that check by selecting an arbitrary array element.
+
+Before monthly production ingestion, the parser must be extended to:
+- validate every matching note's dataset identity and required fields;
+- preserve the full ordered publication-note history, including `publicationNote`, `publicationDate` and source-provided short date;
+- deterministically identify the latest note using parsed publication timestamps, with explicit handling of timestamp timezone ambiguity;
+- reconcile the latest note with the `getDA` release window without assuming the timestamps share a timezone;
+- treat the checksum as the checksum of the currently observed availability state, not as a historical checksum for each earlier note;
+- store each collector snapshot's retrieved timestamp, current checksum, current release window and complete metadata-note array so later source revisions can be reconstructed from snapshots.
+
+If a historical metadata note cannot be paired with a historical checksum / data payload, the system must state that limitation and must not claim a complete historical revision archive.
+
+### Phase A conclusion
+
+Australia provides evidence that both annual and monthly aggregate Preview queries can be tested, and that monthly metadata may contain a revision sequence. China January 2025 was unavailable in the tested endpoint response. This small probe set is not sufficient to select the production country universe or assert complete coverage. The next coverage matrix should test multiple reporters and periods, but remain read-only and strictly request-budgeted.
 ## 7. Pipeline boundaries
 
 Proposed future flow:
