@@ -58,7 +58,7 @@ function assertIdentity(row, expected, keys, label) {
 // this boundary before calling parseUnComtradeCandidate.
 function parseComtradeApiJson(rawText, label) {
   if (typeof rawText !== 'string') fail((label || 'API') + ' response must be raw JSON text');
-  const lossless = rawText.replace(/(\"datasetCode\"\\s*:\\s*)(\\d+)(?=\\s*[,}])/g, '$1\"$2\"');
+  const lossless = rawText.replace(/("datasetCode"\s*:\s*)(\d+)(?=\s*[,}])/g, '$1\"$2\"');
   try {
     return JSON.parse(lossless);
   } catch (error) {
