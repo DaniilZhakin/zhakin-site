@@ -145,6 +145,26 @@ Before monthly production ingestion, the parser must be extended to:
 
 If a historical metadata note cannot be paired with a historical checksum / data payload, the system must state that limitation and must not claim a complete historical revision archive.
 
+
+
+### Extended reporter availability screen — monthly 2025-01
+
+A read-only `getDA/C/M/HS` probe was run for six additional reporters. It establishes dataset availability only, not Preview completeness or suitability for publication.
+
+| Reporter | Code | `getDA` count | Source records | Actual classification | Last release |
+|---|---:|---:|---:|---|---|
+| United States | 842 | 1 | 575,079 | H6 | 2025-04-24 |
+| Germany | 276 | 1 | 10,627,553 | H6 | 2026-11-17 |
+| India | 699 | 1 | 684,905 | H6 | 2025-04-24 |
+| Türkiye | 792 | 1 | 5,430,216 | H6 | 2026-11-04 |
+| Brazil | 76 | 1 | 372,337 | H6 | 2026-01-17 |
+| China | 156 | 0 | — | — | — |
+| Russia | 643 | 0 | — | — | — |
+
+Together with Australia (reporter 36), the tested month has availability for Australia, USA, Germany, India, Türkiye and Brazil; China and Russia returned no matching monthly HS dataset for this exact period/query. These are point-in-time endpoint results, not a permanent statement about country reporting behavior.
+
+**Operational consequence:** Germany and Türkiye each have multi-million-record monthly datasets, far beyond the 500-row Preview ceiling. Even the smaller available datasets exceed the Preview limit. A complete monthly country dataset therefore cannot be assembled by treating Preview as a full export. The next implementation decision must compare authenticated Download/API options and their current quotas against the desired dataset size. No bulk download or paid subscription is assumed or initiated here.
+
 ### Phase A conclusion
 
 Australia provides evidence that both annual and monthly aggregate Preview queries can be tested, and that monthly metadata may contain a revision sequence. China January 2025 was unavailable in the tested endpoint response. This small probe set is not sufficient to select the production country universe or assert complete coverage. The next coverage matrix should test multiple reporters and periods, but remain read-only and strictly request-budgeted.
