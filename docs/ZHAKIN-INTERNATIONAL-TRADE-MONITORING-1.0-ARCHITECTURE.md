@@ -93,6 +93,28 @@ The initial production scope is deliberately undecided. Before choosing countrie
 
 No API quota, coverage, freshness, or release schedule is assumed by this architecture document.
 
+
+
+## 6.1 Official API constraints verified on 2026-11-30
+
+The official UN Comtrade API reference and Help Center were reviewed during Phase A planning:
+
+- Public Preview requires no subscription key but is limited to **500 records**. It is a preview surface, not a complete extraction mechanism.
+- Preview supports at most one period and one commodity code per request; annual and monthly frequency are distinct path parameters.
+- Public API includes Preview, data availability, releases and reference-list endpoints. The official API catalog distinguishes this from keyed data extraction and bulk products.
+- Official Help Center guidance describes authenticated Download limits separately from Preview (up to 100,000 records per request for a free account, subject to account and API quota conditions); premium delivery/bulk options have separate terms.
+- The Preview API can return a rate-limit response. Official guidance recommends account/API access rather than repeatedly retrying or automating UI scraping.
+- API quotas and rate limits may be adjusted. The collector must use a conservative request budget and handle 429 responses; do not hard-code an assumed stable requests-per-second quota.
+
+Official references:
+- API reference: https://comtrade.un.org/en/api-docs
+- Russian API reference: https://comtrade.un.org/ru/api-docs
+- Data preview and 500-record limitation: https://uncomtrade.org/docs/what-is-data-preview/
+- Data extraction modes and account limits: https://uncomtrade.org/docs/data/
+- Fair usage policy: https://uncomtrade.org/docs/policy-on-comtrade-data-use/
+
+**Architecture consequence:** the current no-key Preview parser is useful for contract validation and bounded samples only. It is not the production ingestion transport. Phase A must compare the intended query scope with the currently available authenticated API products and account entitlements. No subscription key or credential should be added to the repository; if a key is later required, it must be stored as a GitHub Actions secret and used only by a least-privilege collector job.
+
 ## 7. Pipeline boundaries
 
 Proposed future flow:
