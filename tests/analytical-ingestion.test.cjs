@@ -214,6 +214,33 @@ test('UN Comtrade parser rejects missing or mismatched availability provenance',
 });
 
 
+test('UN Comtrade parser retains ordered publication-note history and selects latest note', () => {
+  const { preview, metadata, availability } = syntheticComtradeResponses();
+  const first = { ...metadata.data[0].notes[0], publicationDate: '2024-01-01T10:00:00.000', publicationNote: 'First release' };
+  const second = { ...metadata.data[0].notes[0], publicationDate: '2024-03-09T17:58:13.150', publicationNote: 'Revision 1' };
+  const latest = { ...metadata.data[0].notes[0], publicationDate: '2024-03-09T17:58:13.151', publicationNote: 'Revision 2', currency: 'AUD' };
+  metadata.data[0].notes = [latest, first, second];
+  const candidate = parseUnComtradeCandidate(preview, metadata, availability, comtradeExpected, retrievedAt);
+  assert.equal(candidate.provenance.publicationDate, latest.publicationDate);
+  assert.deepEqual(candidate.provenance.publicationNotes.map(note => note.publicationNote), ['First release', 'Revision 1', 'Revision 2']);
+  assert.equal(candidate.raw.currency, 'AUD');
+});
+
+test('UN Comtrade parser rejects ambiguous or mixed-timezone publication histories', () => {
+  const { preview, metadata, availability } = syntheticComtradeResponses();
+  const duplicateA = { ...metadata.data[0].notes[0], publicationDate: '2024-03-09T17:58:13.150', publicationNote: 'A' };
+  const duplicateB = { ...metadata.data[0].notes[0], publicationDate: '2024-03-09T17:58:13.150', publicationNote: 'B' };
+  metadata.data[0].notes = [duplicateA, duplicateB];
+  assert.throws(() => parseUnComtradeCandidate(preview, metadata, availability, comtradeExpected, retrievedAt), /ambiguous duplicate/);
+
+  const mixed = syntheticComtradeResponses();
+  mixed.metadata.data[0].notes = [
+    { ...mixed.metadata.data[0].notes[0], publicationDate: '2024-01-01T10:00:00' },
+    { ...mixed.metadata.data[0].notes[0], publicationDate: '2024-03-09T17:58:13Z' }
+  ];
+  assert.throws(() => parseUnComtradeCandidate(mixed.preview, mixed.metadata, mixed.availability, comtradeExpected, retrievedAt), /mix timezone-aware/);
+});
+
 test('UN Comtrade raw JSON boundary preserves 17-digit datasetCode without Number rounding', () => {
   const raw = '{"count":1,"data":[{"datasetCode":20036202301202100,"datasetChecksum":-1405316983}]}';
   const parsed = parseComtradeApiJson(raw, 'availability');
