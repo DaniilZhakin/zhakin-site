@@ -101,7 +101,9 @@ function syntheticComtradeResponses() {
       cmdCode: 'TOTAL',
       classificationSearchCode: 'HS',
       classificationCode: 'H6',
-      primaryValue: 123456789.01
+      primaryValue: 123456789.01,
+      isAggregate: true,
+      isReported: true
     }]
   };
   const metadata = {
@@ -124,7 +126,7 @@ function syntheticComtradeResponses() {
       }]
     }]
   };
-  const availability = { count: 1, data: [{ reporterCode: 36, period: 2023, typeCode: 'C', freqCode: 'A', datasetCode: 202303090001, classificationCode: 'H6', totalRecords: 1, datasetChecksum: 987654321, firstReleased: '2024-03-09T17:58:13.15', lastReleased: '2024-03-09T17:58:13.15' }] };
+  const availability = { count: 1, data: [{ reporterCode: 36, period: 2023, typeCode: 'C', freqCode: 'A', datasetCode: 202303090001, classificationCode: 'H6', totalRecords: 1, datasetChecksum: -1405316983, firstReleased: '2024-03-09T17:58:13.15', lastReleased: '2024-03-09T17:58:13.15' }] };
   return { preview, metadata, availability };
 }
 
@@ -149,7 +151,9 @@ test('UN Comtrade parser validates one aggregate preview row against matching da
   assert.equal(candidate.raw.currency, 'USD');
   assert.equal(candidate.raw.exportValuation, 'FOB');
   assert.equal(candidate.raw.exportPartnerCountry, 'Last Known Destination');
-  assert.equal(candidate.sourceVintage.datasetChecksum, 987654321);
+  assert.equal(candidate.raw.isAggregate, true);
+  assert.equal(candidate.raw.isReported, true);
+  assert.equal(candidate.sourceVintage.datasetChecksum, -1405316983);
   assert.equal(candidate.sourceVintage.totalRecords, 1);
   assert.match(candidate.provenance.sourceUrl, /reporterCode=36/);
   assert.equal(candidate.provenance.retrievedAt, retrievedAt);
@@ -196,6 +200,14 @@ test('UN Comtrade parser rejects missing or mismatched availability provenance',
   const invalidChecksum = structuredClone(availability);
   invalidChecksum.data[0].datasetChecksum = 'unknown';
   assert.throws(() => parseUnComtradeCandidate(preview, metadata, invalidChecksum, comtradeExpected, retrievedAt), /datasetChecksum/);
+  const outOfRangeChecksum = structuredClone(availability);
+  outOfRangeChecksum.data[0].datasetChecksum = 2147483648;
+  assert.throws(() => parseUnComtradeCandidate(preview, metadata, outOfRangeChecksum, comtradeExpected, retrievedAt), /signed 32-bit/);
+  const unsafeDatasetCode = structuredClone(availability);
+  unsafeDatasetCode.data[0].datasetCode = 20036202301202100;
+  const unsafeMetadata = structuredClone(metadata);
+  unsafeMetadata.data[0].datasetCode = 20036202301202100;
+  assert.throws(() => parseUnComtradeCandidate(preview, unsafeMetadata, unsafeDatasetCode, comtradeExpected, retrievedAt), /safe integer precision/);
   const reversedRelease = structuredClone(availability);
   reversedRelease.data[0].firstReleased = '2025-01-01T00:00:00Z';
   assert.throws(() => parseUnComtradeCandidate(preview, metadata, reversedRelease, comtradeExpected, retrievedAt), /inconsistent/);
