@@ -53,6 +53,19 @@ function assertIdentity(row, expected, keys, label) {
   }
 }
 
+// Preserve the exact decimal token for Comtrade's large datasetCode before JSON.parse
+// converts it to an imprecise JavaScript Number. Pass raw API response text through
+// this boundary before calling parseUnComtradeCandidate.
+function parseComtradeApiJson(rawText, label) {
+  if (typeof rawText !== 'string') fail((label || 'API') + ' response must be raw JSON text');
+  const lossless = rawText.replace(/(\"datasetCode\"\\s*:\\s*)(\\d+)(?=\\s*[,}])/g, '$1\"$2\"');
+  try {
+    return JSON.parse(lossless);
+  } catch (error) {
+    fail((label || 'API') + ' response is not valid JSON: ' + error.message);
+  }
+}
+
 function parseUnComtradeCandidate(previewPayload, metadataPayload, availabilityPayload, expected, retrievedAt) {
   validateExpected(expected);
   if (!validDate(retrievedAt)) fail('retrievedAt must be a valid timestamp');
@@ -133,9 +146,8 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, availabilityP
     fail('metadata and availability datasetCode mismatch');
   }
   // Comtrade emits datasetCode as a 17-digit JSON number. JavaScript cannot
-  // represent every such integer exactly; refuse rounded identifiers rather
-  // than persisting false provenance. A future lossless JSON boundary may pass
-  // this identifier as a decimal string.
+  // represent every such integer exactly; require parseComtradeApiJson() to
+  // preserve large identifiers as decimal strings before this validation.
   for (const [label, value] of [['metadata', dataset.datasetCode], ['availability', availability.datasetCode]]) {
     if (typeof value === 'number' && !Number.isSafeInteger(value)) {
       fail(label + ' datasetCode exceeds JavaScript safe integer precision; lossless parsing is required');
@@ -209,4 +221,4 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, availabilityP
   };
 }
 
-module.exports = { parseUnComtradeCandidate };
+module.exports = { parseUnComtradeCandidate, parseComtradeApiJson };
