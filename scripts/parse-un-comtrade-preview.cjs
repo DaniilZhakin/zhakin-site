@@ -104,28 +104,79 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, availabilityP
 
   const dataset = matchingDatasets[0];
   const notes = Array.isArray(dataset.notes) ? dataset.notes : [];
-  const matchingNotes = notes.filter((note) =>
-    note && String(note.reporterCode) === String(expected.reporterCode) &&
-    String(note.period) === String(expected.period)
-  );
-  if (matchingNotes.length !== 1) fail('metadata must contain exactly one matching publication note');
+  if (notes.length === 0) fail('metadata must contain at least one publication note');
 
-  const note = matchingNotes[0];
-  if (String(note.classificationCode) !== String(row.classificationCode)) {
-    fail('metadata classification does not match preview classification');
+  // Publication timestamps may be returned without a timezone suffix. Compare
+  // them only within one timestamp convention; never mix naive and offset-aware
+  // values or compare them to getDA release timestamps.
+  function publicationOrder(value) {
+    if (typeof value !== 'string' ||
+        !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})?$/.test(value) ||
+        !validDate(value)) {
+      fail('metadata publicationDate must be a valid ISO timestamp');
+    }
+    const hasZone = /(?:Z|[+-]\\d{2}:\\d{2})$/i.test(value);
+    const fraction = (value.match(/\\.(\\d+)/) || [null, ''])[1];
+    const remainder = fraction.length > 3 ? fraction.slice(3).replace(/0+$/, '') : '';
+    return { hasZone, epoch: Date.parse(hasZone ? value : value + 'Z'), remainder };
   }
-  if (typeof note.currency !== 'string' || !ISO_CURRENCY.test(note.currency)) {
-    fail('metadata currency is missing or invalid');
+
+  const orderedNotes = notes.map((note) => {
+    if (!note || typeof note !== 'object' || Array.isArray(note)) {
+      fail('metadata publication note must be an object');
+    }
+    if (String(note.reporterCode) !== String(expected.reporterCode) ||
+        String(note.period) !== String(expected.period)) {
+      fail('metadata publication note identity mismatch');
+    }
+    if (note.typeCode !== undefined && String(note.typeCode) !== typeCode) {
+      fail('metadata publication note typeCode mismatch');
+    }
+    if (note.freqCode !== undefined && String(note.freqCode) !== freqCode) {
+      fail('metadata publication note freqCode mismatch');
+    }
+    if (note.datasetCode !== undefined && String(note.datasetCode) !== String(dataset.datasetCode)) {
+      fail('metadata publication note datasetCode mismatch');
+    }
+    if (String(note.classificationCode) !== String(row.classificationCode)) {
+      fail('metadata classification does not match preview classification');
+    }
+    if (typeof note.currency !== 'string' || !ISO_CURRENCY.test(note.currency)) {
+      fail('metadata currency is missing or invalid');
+    }
+    const factor = numeric(note.exportConvFactor);
+    if (factor === null || factor <= 0) fail('metadata export conversion factor is invalid');
+    if (typeof note.exportValuation !== 'string' || !note.exportValuation.trim()) {
+      fail('metadata export valuation basis is missing');
+    }
+    if (typeof note.exportPartnerCountry !== 'string' || !note.exportPartnerCountry.trim()) {
+      fail('metadata export partner interpretation is missing');
+    }
+    const order = publicationOrder(note.publicationDate);
+    return { note, order };
+  });
+
+  const timezoneModes = new Set(orderedNotes.map(({ order }) => order.hasZone));
+  if (timezoneModes.size !== 1) {
+    fail('metadata publication timestamps mix timezone-aware and timezone-naive values');
   }
+  orderedNotes.sort((left, right) => {
+    if (left.order.epoch !== right.order.epoch) return left.order.epoch - right.order.epoch;
+    return left.order.remainder.localeCompare(right.order.remainder);
+  });
+  for (let index = 1; index < orderedNotes.length; index += 1) {
+    const previous = orderedNotes[index - 1];
+    const current = orderedNotes[index];
+    if (previous.order.epoch === current.order.epoch &&
+        previous.order.remainder === current.order.remainder &&
+        JSON.stringify(previous.note) !== JSON.stringify(current.note)) {
+      fail('metadata publication notes have an ambiguous duplicate publicationDate');
+    }
+  }
+
+  const publicationNotes = orderedNotes.map(({ note }) => ({ ...note }));
+  const note = publicationNotes[publicationNotes.length - 1];
   const exportConvFactor = numeric(note.exportConvFactor);
-  if (exportConvFactor === null || exportConvFactor <= 0) fail('metadata export conversion factor is invalid');
-  if (typeof note.exportValuation !== 'string' || !note.exportValuation.trim()) {
-    fail('metadata export valuation basis is missing');
-  }
-  if (typeof note.exportPartnerCountry !== 'string' || !note.exportPartnerCountry.trim()) {
-    fail('metadata export partner interpretation is missing');
-  }
-  if (!validDate(note.publicationDate)) fail('metadata publicationDate is missing or invalid');
 
   // Require dataset availability metadata so a candidate has a verifiable source vintage.
   const availabilityRows = validateEnvelope(availabilityPayload, 'availability');
@@ -214,6 +265,7 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, availabilityP
     },
     provenance: {
       publicationDate: note.publicationDate,
+      publicationNotes,
       retrievedAt,
       source: 'UN Comtrade Public Preview API',
       sourceUrl: requestUrl.toString()
