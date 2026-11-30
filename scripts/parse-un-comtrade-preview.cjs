@@ -111,12 +111,12 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, availabilityP
   // values or compare them to getDA release timestamps.
   function publicationOrder(value) {
     if (typeof value !== 'string' ||
-        !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})?$/.test(value) ||
+        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?$/.test(value) ||
         !validDate(value)) {
       fail('metadata publicationDate must be a valid ISO timestamp');
     }
-    const hasZone = /(?:Z|[+-]\\d{2}:\\d{2})$/i.test(value);
-    const fraction = (value.match(/\\.(\\d+)/) || [null, ''])[1];
+    const hasZone = /(?:Z|[+-]\d{2}:\d{2})$/i.test(value);
+    const fraction = (value.match(/\.(\d+)/) || [null, ''])[1];
     const remainder = fraction.length > 3 ? fraction.slice(3).replace(/0+$/, '') : '';
     return { hasZone, epoch: Date.parse(hasZone ? value : value + 'Z'), remainder };
   }
