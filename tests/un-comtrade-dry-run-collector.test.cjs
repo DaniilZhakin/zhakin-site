@@ -51,8 +51,8 @@ test('builds only official HTTPS Preview, Metadata and getDA endpoints', () => {
   assert.equal(Object.keys(urls).length, 3);
   assert.ok(Object.values(urls).every((url) => url.startsWith('https://comtradeapi.un.org/public/v1/')));
   assert.match(urls.preview, /partnerCode=0/);
-  assert.match(urls.metadata, /\\/getMetadata\\/C\\/A\\/HS$/);
-  assert.match(urls.availability, /\\/getDA\\/C\\/A\\/HS$/);
+  assert.ok(urls.metadata.endsWith('/getMetadata/C/A/HS'));
+  assert.ok(urls.availability.endsWith('/getDA/C/A/HS'));
   assert.doesNotMatch(urls.metadata, /reporterCode|period=/);
   assert.doesNotMatch(urls.availability, /reporterCode|period=/);
 });
