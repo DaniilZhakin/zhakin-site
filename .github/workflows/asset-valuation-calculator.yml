@@ -9,6 +9,9 @@ on:
       - 'data/analytical-monitoring/**'
       - 'scripts/fetch-analytical-observations.cjs'
       - 'tests/analytical-ingestion.test.cjs'
+      - 'scripts/parse-un-comtrade-preview.cjs'
+      - 'scripts/collect-un-comtrade-dry-run.cjs'
+      - 'tests/un-comtrade-dry-run-collector.test.cjs'
       - 'scripts/append-analytical-history.cjs'
       - 'tests/analytical-history.test.cjs'
       - 'assets/js/analytical-monitoring-charts.js'
@@ -57,6 +60,8 @@ jobs:
         run: node --test tests/analytical-visual-system.test.cjs
       - name: Run analytical ingestion parser tests
         run: node --test tests/analytical-ingestion.test.cjs
+      - name: Run UN Comtrade dry-run collector tests
+        run: node --test tests/un-comtrade-dry-run-collector.test.cjs
       - name: Run analytical history integrity tests
         run: node --test tests/analytical-history.test.cjs
 
