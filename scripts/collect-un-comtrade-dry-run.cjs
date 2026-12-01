@@ -142,12 +142,12 @@ async function main() {
     clCode: args.classification || 'HS',
     classificationSearchCode: args.classification || 'HS'
   });
-  process.stdout.write(JSON.stringify(report, null, 2) + '\\n');
+  process.stdout.write(JSON.stringify(report, null, 2) + String.fromCharCode(10));
 }
 
 if (require.main === module) {
   main().catch((error) => {
-    process.stderr.write(String(error.message || error) + '\\n');
+    process.stderr.write(String(error.message || error) + String.fromCharCode(10));
     process.exitCode = 1;
   });
 }
