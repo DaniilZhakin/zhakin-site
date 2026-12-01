@@ -14,7 +14,6 @@ if [ -n "$(git status --porcelain)" ]; then
   exit 2
 fi
 
-remote_ref="refs/remotes/origin/$target_branch"
 for attempt in 1 2 3 4; do
   echo "Safe push attempt $attempt/4 to origin/$target_branch"
 
