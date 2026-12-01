@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "generated_from": "sitemap.xml",
   "purpose": "Индекс публичных страниц сайта Жакин.рф для навигации и выборочного поиска содержимого ЖАК.",
-  "updated_at": "2026-10-13",
-  "page_count": 48,
+  "updated_at": "2026-12-02",
+  "page_count": 52,
   "pages": [
     {
       "path": "/",
@@ -292,6 +292,30 @@
       "title": "Карта знаний ZHAKIN Intelligence",
       "section": "Карты и международные процессы",
       "url": "https://xn--80alhhq.xn--p1ai/intelligence-map.html"
+    },
+    {
+      "path": "/publications/machiavelli-centers-of-influence.html",
+      "title": "Макиавелли и архитектура центров влияния",
+      "section": "Политическая философия и институциональное управление",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/machiavelli-centers-of-influence.html"
+    },
+    {
+      "path": "/publications/machiavelli-truth-and-governance.html",
+      "title": "Макиавелли и правда в управлении",
+      "section": "Политическая философия и институциональное управление",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/machiavelli-truth-and-governance.html"
+    },
+    {
+      "path": "/publications/virtue-fortuna-strategy.html",
+      "title": "Virtù и Fortuna: стратегия в условиях неопределённости",
+      "section": "Стратегическое развитие",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/virtue-fortuna-strategy.html"
+    },
+    {
+      "path": "/publications/management-modernization-technology-era.html",
+      "title": "Управленческая модернизация и технологии",
+      "section": "Стратегическое развитие",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/management-modernization-technology-era.html"
     }
   ]
 }
