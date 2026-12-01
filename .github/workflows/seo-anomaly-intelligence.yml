@@ -42,5 +42,20 @@ jobs:
             echo 'No anomaly-history or report changes to commit.'
           else
             git commit -m 'chore: update persistent SEO anomaly report'
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo 'Rebase conflict while synchronizing SEO anomaly history; refusing to overwrite main.'
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                echo 'SEO anomaly history and report pushed successfully.'
+                exit 0
+              fi
+              echo "Push raced with another main update (attempt ${attempt}/3); retrying after fetch/rebase."
+              sleep "$((attempt * 2))"
+            done
+            echo 'Unable to publish SEO anomaly history after three safe push attempts.'
+            exit 1
           fi
