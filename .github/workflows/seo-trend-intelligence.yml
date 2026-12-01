@@ -269,5 +269,5 @@ jobs:
             echo 'No trend-history or report changes to commit.'
           else
             git commit -m 'chore: update SEO health score and trend report'
-            git push
+            bash scripts/ci/safe-push.sh
           fi

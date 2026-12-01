@@ -1,0 +1,33 @@
+name: Safe automated writer checks
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/seo-trend-intelligence.yml'
+      - '.github/workflows/seo-incident-intelligence.yml'
+      - '.github/workflows/seo-recovery-intelligence.yml'
+      - '.github/workflows/seo-recovery-orchestrator.yml'
+      - '.github/workflows/seo-recovery-verification.yml'
+      - '.github/workflows/analytical-monitoring-refresh.yml'
+      - '.github/workflows/publication-context.yml'
+      - '.github/workflows/seo-anomaly-intelligence.yml'
+      - 'scripts/ci/safe-push.sh'
+      - 'tests/ci/test-safe-automated-writes.py'
+      - 'tests/ci/test-safe-push-integration.sh'
+      - '.github/workflows/safe-automated-writes.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  safe-automated-writes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate helper shell syntax
+        run: bash -n scripts/ci/safe-push.sh
+      - name: Verify all automated writers use the safe helper
+        run: python3 tests/ci/test-safe-automated-writes.py
+      - name: Exercise non-fast-forward retry and conflict handling
+        run: bash tests/ci/test-safe-push-integration.sh
