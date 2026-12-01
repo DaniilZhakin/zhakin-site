@@ -108,7 +108,7 @@ test('rejects oversized API responses before parsing', async () => {
   );
 });
 
-test('does not follow redirects or accept non-official hosts', async () => {
+test('sets redirect policy to error on every public request', async () => {
   const calls = [];
   const report = await collectUnComtradeDryRun(query, {
     fetchImpl: mockFetch(fixtures(), calls)
