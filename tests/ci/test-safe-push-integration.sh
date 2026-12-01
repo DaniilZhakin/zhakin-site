@@ -43,25 +43,26 @@ git show origin/main:concurrent.txt | grep -qx concurrent
 git clone "$TMP/remote.git" "$TMP/conflict-writer" >/dev/null 2>&1
 git clone "$TMP/remote.git" "$TMP/conflict-peer" >/dev/null 2>&1
 cd "$TMP/conflict-writer"
-git checkout -b conflict-test main >/dev/null 2>&1
-printf 'writer-conflict\n' > shared.txt
+git checkout main >/dev/null 2>&1
+git checkout -b conflict-test >/dev/null 2>&1
+printf 'writer-conflict\\n' > shared.txt
 git add shared.txt
 git commit -m "writer conflicting update" >/dev/null
-git push -u origin conflict-test >/dev/null 2>&1
 cd "$TMP/conflict-peer"
-git fetch origin conflict-test >/dev/null 2>&1
-git checkout -b conflict-test origin/conflict-test >/dev/null 2>&1
-printf 'peer-conflict\n' > shared.txt
+git checkout main >/dev/null 2>&1
+git checkout -b conflict-test >/dev/null 2>&1
+printf 'peer-conflict\\n' > shared.txt
 git add shared.txt
 git commit -m "peer conflicting update" >/dev/null
-git push origin conflict-test >/dev/null 2>&1
 cd "$TMP/conflict-writer"
+git push -u origin conflict-test >/dev/null 2>&1
+cd "$TMP/conflict-peer"
 if bash "$HELPER" conflict-test >/dev/null 2>&1; then
   echo "FAIL: helper unexpectedly accepted a rebase conflict" >&2
   exit 1
 fi
 git fetch origin conflict-test >/dev/null 2>&1
-test "$(git show origin/conflict-test:shared.txt)" = "peer-conflict"
+test "$(git show origin/conflict-test:shared.txt)" = "writer-conflict"
 if git merge-base --is-ancestor HEAD origin/conflict-test; then
   echo "FAIL: conflicting local commit unexpectedly reached remote" >&2
   exit 1
