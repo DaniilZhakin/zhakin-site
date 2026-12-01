@@ -45,13 +45,13 @@ git clone "$TMP/remote.git" "$TMP/conflict-peer" >/dev/null 2>&1
 cd "$TMP/conflict-writer"
 git checkout main >/dev/null 2>&1
 git checkout -b conflict-test >/dev/null 2>&1
-printf 'writer-conflict\\n' > shared.txt
+printf 'writer-conflict\n' > shared.txt
 git add shared.txt
 git commit -m "writer conflicting update" >/dev/null
 cd "$TMP/conflict-peer"
 git checkout main >/dev/null 2>&1
 git checkout -b conflict-test >/dev/null 2>&1
-printf 'peer-conflict\\n' > shared.txt
+printf 'peer-conflict\n' > shared.txt
 git add shared.txt
 git commit -m "peer conflicting update" >/dev/null
 cd "$TMP/conflict-writer"
