@@ -94,5 +94,5 @@ jobs:
             echo 'No orchestrator report changes to commit.'
           else
             git commit -m 'chore: update SEO recovery orchestrator'
-            git push origin main
+            scripts/ci/safe-push.sh main
           fi
