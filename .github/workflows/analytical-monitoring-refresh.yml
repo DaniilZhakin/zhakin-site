@@ -42,4 +42,4 @@ jobs:
             exit 0
           fi
           git commit -m "Refresh validated analytical monitoring observations"
-          scripts/ci/safe-push.sh
+          bash scripts/ci/safe-push.sh
