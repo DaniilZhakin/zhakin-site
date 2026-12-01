@@ -27,7 +27,7 @@ function validateQuery(query) {
   if (!Number.isInteger(reporterCode) || reporterCode <= 0) fail('reporterCode must be a positive integer');
   if (!Number.isInteger(partnerCode) || partnerCode < 0) fail('partnerCode must be a non-negative integer');
   if (!/^\d{4}$/.test(String(query.period))) fail('period must be a four-digit year');
-  if (!/^[A-Z]$/.test(String(query.flowCode))) fail('flowCode must be one uppercase letter');
+  if (!['M', 'X', 'RX', 'RM', 'MIP', 'XIP', 'MOP', 'XOP', 'MIF', 'XIF', 'DX', 'FM'].includes(String(query.flowCode))) fail('flowCode is not supported by the public API');
   if (!/^[A-Z0-9]{1,6}$/.test(String(query.cmdCode))) fail('cmdCode contains unsupported characters');
   const typeCode = String(query.typeCode || 'C');
   const freqCode = String(query.freqCode || 'A');
@@ -57,12 +57,10 @@ function buildRequestUrls(input) {
   for (const key of ['reporterCode', 'period', 'partnerCode', 'flowCode', 'cmdCode']) {
     preview.searchParams.set(key, String(query[key]));
   }
-  const metadata = new URL(root + 'metadata/' + query.typeCode + '/' + query.freqCode + '/' + query.clCode);
-  metadata.searchParams.set('reporterCode', String(query.reporterCode));
-  metadata.searchParams.set('period', query.period);
+  // The official API documents no query filters for these two endpoints;
+  // fetch their bounded public responses and select the exact dataset locally.
+  const metadata = new URL(root + 'getMetadata/' + query.typeCode + '/' + query.freqCode + '/' + query.clCode);
   const availability = new URL(root + 'getDA/' + query.typeCode + '/' + query.freqCode + '/' + query.clCode);
-  availability.searchParams.set('reporterCode', String(query.reporterCode));
-  availability.searchParams.set('period', query.period);
   return { preview: preview.toString(), metadata: metadata.toString(), availability: availability.toString() };
 }
 
