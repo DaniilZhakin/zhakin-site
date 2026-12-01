@@ -54,5 +54,5 @@ jobs:
             echo 'No verification report changes to commit.'
           else
             git commit -m 'chore: update SEO recovery verification'
-            git push
+            scripts/ci/safe-push.sh
           fi
