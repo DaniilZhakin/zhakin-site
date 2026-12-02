@@ -1,52 +1,37 @@
 {
-  "timestamp": "2026-12-02T11:37:13Z",
+  "timestamp": "2026-12-02T11:47:55Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
-    "sitemap_urls": 68,
+    "sitemap_urls": 69,
     "sitemap_unique": true,
-    "required_pages": 47,
+    "required_pages": 48,
     "sitemap_coverage": true,
-    "available_pages": 47,
-    "canonical_ok_pages": 47,
-    "jsonld_pages": 47,
+    "available_pages": 48,
+    "canonical_ok_pages": 48,
+    "jsonld_pages": 48,
     "noindex_pages": 0,
-    "avg_response_time_ms": 172.1,
-    "max_response_time_ms": 525,
-    "health_score": 96.0,
+    "avg_response_time_ms": 225.6,
+    "max_response_time_ms": 647,
+    "health_score": 99.0,
     "health_grade": "healthy"
   },
-  "health_score": 96.0,
+  "health_score": 99.0,
   "health_grade": "healthy",
-  "trend_direction": "declining",
-  "trend_delta": -4.0,
-  "baseline_timestamp": "2026-12-02T10:55:05Z",
+  "trend_direction": "stable",
+  "trend_delta": -1.0,
+  "baseline_timestamp": "2026-12-02T11:37:13Z",
   "warnings": [
-    "page-level change: /publications/machiavelli-centers-of-influence.html",
-    "page-level change: /publications/machiavelli-truth-and-governance.html",
-    "page-level change: /publications/management-modernization-technology-era.html",
-    "page-level change: /publications/virtue-fortuna-strategy.html"
+    "page-level change: /publications/machiavelli-to-hobbes-state-security.html"
   ],
   "page_changes": {
-    "/publications/machiavelli-centers-of-influence.html": [
-      "new page in monitored baseline"
-    ],
-    "/publications/machiavelli-truth-and-governance.html": [
-      "new page in monitored baseline"
-    ],
-    "/publications/management-modernization-technology-era.html": [
-      "new page in monitored baseline"
-    ],
-    "/publications/virtue-fortuna-strategy.html": [
+    "/publications/machiavelli-to-hobbes-state-security.html": [
       "new page in monitored baseline"
     ]
   },
   "critical_pages": [],
   "warning_pages": [
-    "/publications/machiavelli-centers-of-influence.html",
-    "/publications/machiavelli-truth-and-governance.html",
-    "/publications/management-modernization-technology-era.html",
-    "/publications/virtue-fortuna-strategy.html"
+    "/publications/machiavelli-to-hobbes-state-security.html"
   ],
   "status": "warning"
 }
