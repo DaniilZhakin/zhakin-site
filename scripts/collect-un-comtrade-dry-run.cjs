@@ -64,6 +64,57 @@ function buildRequestUrls(input) {
   return { preview: preview.toString(), metadata: metadata.toString(), availability: availability.toString() };
 }
 
+async function readResponseTextLimited(response, label) {
+  const contentLength = response.headers && typeof response.headers.get === 'function'
+    ? response.headers.get('content-length')
+    : null;
+  if (contentLength !== null && contentLength !== undefined && /^\\d+$/.test(String(contentLength)) &&
+      Number(contentLength) > MAX_RESPONSE_BYTES) {
+    fail(label + ' response exceeds the 1 MiB dry-run limit');
+  }
+
+  // Enforce the cap while consuming the network stream, rather than after
+  // response.text() has already buffered an unbounded body in memory.
+  if (response.body && typeof response.body.getReader === 'function') {
+    const reader = response.body.getReader();
+    const chunks = [];
+    let totalBytes = 0;
+    try {
+      while (true) {
+        const part = await reader.read();
+        if (part.done) break;
+        const chunk = part.value instanceof Uint8Array
+          ? part.value
+          : new Uint8Array(part.value);
+        totalBytes += chunk.byteLength;
+        if (totalBytes > MAX_RESPONSE_BYTES) {
+          try { await reader.cancel(); } catch (_) { /* best-effort cancellation */ }
+          fail(label + ' response exceeds the 1 MiB dry-run limit');
+        }
+        chunks.push(chunk);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+    const combined = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+      combined.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return new TextDecoder('utf-8', { fatal: true }).decode(combined);
+  }
+
+  // Lightweight test doubles may expose text() only. Real Fetch Response
+  // objects use the bounded streaming path above.
+  if (typeof response.text !== 'function') fail(label + ' response body is unavailable');
+  const text = await response.text();
+  if (Buffer.byteLength(text, 'utf8') > MAX_RESPONSE_BYTES) {
+    fail(label + ' response exceeds the 1 MiB dry-run limit');
+  }
+  return text;
+}
+
 async function requestJson(url, label, fetchImpl, timeoutMs) {
   const parsedUrl = new URL(url);
   if (parsedUrl.protocol !== 'https:' || parsedUrl.hostname !== 'comtradeapi.un.org') {
@@ -81,10 +132,7 @@ async function requestJson(url, label, fetchImpl, timeoutMs) {
     if (!response || !response.ok) {
       fail(label + ' request failed with HTTP ' + (response && response.status));
     }
-    const text = await response.text();
-    if (Buffer.byteLength(text, 'utf8') > MAX_RESPONSE_BYTES) {
-      fail(label + ' response exceeds the 1 MiB dry-run limit');
-    }
+    const text = await readResponseTextLimited(response, label);
     return parseComtradeApiJson(text, label);
   } catch (error) {
     if (error && error.name === 'AbortError') fail(label + ' request timed out');
