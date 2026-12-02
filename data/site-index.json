@@ -3,7 +3,7 @@
   "generated_from": "sitemap.xml",
   "purpose": "Индекс публичных страниц сайта Жакин.рф для навигации и выборочного поиска содержимого ЖАК.",
   "updated_at": "2026-12-02",
-  "page_count": 52,
+  "page_count": 53,
   "pages": [
     {
       "path": "/",
@@ -316,6 +316,12 @@
       "title": "Управленческая модернизация и технологии",
       "section": "Стратегическое развитие",
       "url": "https://xn--80alhhq.xn--p1ai/publications/management-modernization-technology-era.html"
+    },
+    {
+      "path": "/publications/machiavelli-to-hobbes-state-security.html",
+      "title": "От Макиавелли к Гоббсу: государство, конфликт и безопасность",
+      "section": "Политическая философия и институциональное управление",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/machiavelli-to-hobbes-state-security.html"
     }
   ]
 }
