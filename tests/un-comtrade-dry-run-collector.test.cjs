@@ -117,3 +117,33 @@ test('sets redirect policy to error on every public request', async () => {
   assert.ok(calls.every((call) => call.redirect === 'error'));
 });
 
+test('enforces the response cap while streaming and cancels an oversized body', async () => {
+  let reads = 0;
+  let cancelled = false;
+  const oversizedResponse = {
+    ok: true,
+    status: 200,
+    headers: { get: () => null },
+    body: {
+      getReader() {
+        return {
+          async read() {
+            reads += 1;
+            if (reads === 1) return { done: false, value: new Uint8Array(700 * 1024) };
+            if (reads === 2) return { done: false, value: new Uint8Array(400 * 1024) };
+            return { done: true };
+          },
+          async cancel() { cancelled = true; },
+          releaseLock() {}
+        };
+      }
+    }
+  };
+
+  await assert.rejects(
+    () => collectUnComtradeDryRun(query, { fetchImpl: async () => oversizedResponse }),
+    /exceeds the 1 MiB dry-run limit/
+  );
+  assert.equal(reads, 2);
+  assert.equal(cancelled, true);
+});
