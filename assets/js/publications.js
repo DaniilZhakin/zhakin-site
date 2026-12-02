@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     '/publications/legal-architecture.html': 'law',
     '/publications/machiavelli-centers-of-influence.html': 'law',
     '/publications/machiavelli-truth-and-governance.html': 'law',
+    '/publications/machiavelli-to-hobbes-state-security.html': 'law',
     '/publications/food-infrastructure.html': 'infra',
     '/publications/grain-global-market.html': 'infra',
     '/publications/emergency-readiness.html': 'infra',
