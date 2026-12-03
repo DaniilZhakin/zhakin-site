@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "catalog_name": "ZHAKIN TEAM Analytical Monitoring History",
   "status": "history_accumulating",
-  "generated_at": "2026-12-02T05:46:54.254Z",
+  "generated_at": "2026-12-03T10:14:12.509Z",
   "observations": [
     {
       "indicator_id": "tech.rd_gdp",
@@ -1818,6 +1818,57 @@
       },
       "source_release_date": "2026-12-02",
       "retrieved_at": "2026-12-02T05:46:54.254Z",
+      "revision_status": "source_published",
+      "validation_status": "validated"
+    },
+    {
+      "indicator_id": "macro.fx_official",
+      "series_key": "RUB/CNY",
+      "value": 12.4308,
+      "unit": "RUB_per_1_CNY",
+      "geography": "currency_pair",
+      "reference_period": "2026-12-03",
+      "source": {
+        "name": "Bank of Russia",
+        "dataset": "Daily official exchange rates",
+        "url": "https://www.cbr.ru/scripts/XML_daily.asp"
+      },
+      "source_release_date": "2026-12-03",
+      "retrieved_at": "2026-12-03T10:14:12.509Z",
+      "revision_status": "source_published",
+      "validation_status": "validated"
+    },
+    {
+      "indicator_id": "macro.fx_official",
+      "series_key": "RUB/EUR",
+      "value": 90.5746,
+      "unit": "RUB_per_1_EUR",
+      "geography": "currency_pair",
+      "reference_period": "2026-12-03",
+      "source": {
+        "name": "Bank of Russia",
+        "dataset": "Daily official exchange rates",
+        "url": "https://www.cbr.ru/scripts/XML_daily.asp"
+      },
+      "source_release_date": "2026-12-03",
+      "retrieved_at": "2026-12-03T10:14:12.509Z",
+      "revision_status": "source_published",
+      "validation_status": "validated"
+    },
+    {
+      "indicator_id": "macro.fx_official",
+      "series_key": "RUB/USD",
+      "value": 83.0426,
+      "unit": "RUB_per_1_USD",
+      "geography": "currency_pair",
+      "reference_period": "2026-12-03",
+      "source": {
+        "name": "Bank of Russia",
+        "dataset": "Daily official exchange rates",
+        "url": "https://www.cbr.ru/scripts/XML_daily.asp"
+      },
+      "source_release_date": "2026-12-03",
+      "retrieved_at": "2026-12-03T10:14:12.509Z",
       "revision_status": "source_published",
       "validation_status": "validated"
     }
