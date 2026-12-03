@@ -46,15 +46,22 @@ function mockFetch(payloads, calls = []) {
   };
 }
 
-test('builds only official HTTPS Preview, Metadata and getDA endpoints', () => {
+test('builds only official HTTPS Preview, Metadata and getDA endpoints with bounded dataset filters', () => {
   const urls = buildRequestUrls(query);
   assert.equal(Object.keys(urls).length, 3);
   assert.ok(Object.values(urls).every((url) => url.startsWith('https://comtradeapi.un.org/public/v1/')));
-  assert.match(urls.preview, /partnerCode=0/);
-  assert.ok(urls.metadata.endsWith('/getMetadata/C/A/HS'));
-  assert.ok(urls.availability.endsWith('/getDA/C/A/HS'));
-  assert.doesNotMatch(urls.metadata, /reporterCode|period=/);
-  assert.doesNotMatch(urls.availability, /reporterCode|period=/);
+  const preview = new URL(urls.preview);
+  const metadata = new URL(urls.metadata);
+  const availability = new URL(urls.availability);
+  assert.equal(preview.searchParams.get('reporterCode'), '36');
+  assert.equal(preview.searchParams.get('period'), '2023');
+  assert.equal(preview.searchParams.get('partnerCode'), '0');
+  assert.equal(metadata.searchParams.get('reporterCode'), '36');
+  assert.equal(metadata.searchParams.get('period'), '2023');
+  assert.equal(availability.searchParams.get('reporterCode'), '36');
+  assert.equal(availability.searchParams.get('period'), '2023');
+  assert.equal(metadata.pathname, '/public/v1/getMetadata/C/A/HS');
+  assert.equal(availability.pathname, '/public/v1/getDA/C/A/HS');
 });
 
 test('dry-run makes exactly three sequential GETs and never writes or publishes', async () => {
@@ -116,4 +123,3 @@ test('sets redirect policy to error on every public request', async () => {
   assert.equal(report.requestsMade, 3);
   assert.ok(calls.every((call) => call.redirect === 'error'));
 });
-
