@@ -42,5 +42,5 @@ jobs:
             echo 'No recovery-history or report changes to commit.'
           else
             git commit -m 'chore: update SEO recovery intelligence'
-            git push
+            bash scripts/ci/safe-push.sh
           fi

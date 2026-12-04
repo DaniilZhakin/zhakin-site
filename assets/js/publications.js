@@ -28,6 +28,9 @@ document.addEventListener('DOMContentLoaded', () => {
     '/publications/robotics-economics.html': 'ai',
     '/publications/understanding-state-and-law.html': 'law',
     '/publications/legal-architecture.html': 'law',
+    '/publications/machiavelli-centers-of-influence.html': 'law',
+    '/publications/machiavelli-truth-and-governance.html': 'law',
+    '/publications/machiavelli-to-hobbes-state-security.html': 'law',
     '/publications/food-infrastructure.html': 'infra',
     '/publications/grain-global-market.html': 'infra',
     '/publications/emergency-readiness.html': 'infra',
@@ -52,7 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
     '/publications/digital-sovereignty-satellite-networks.html': 'geoeconomics',
     '/publications/global-trade-routes-finance.html': 'geoeconomics',
     '/publications/economy-growth-living-standards.html': 'strategy',
-    '/publications/future-office-operating-model.html': 'strategy'
+    '/publications/future-office-operating-model.html': 'strategy',
+    '/publications/virtue-fortuna-strategy.html': 'strategy',
+    '/publications/management-modernization-technology-era.html': 'strategy'
   };
 
   const groupLabels = Object.fromEntries(groups.map(group => [group.id, group.label]));

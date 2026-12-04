@@ -84,3 +84,191 @@ test('World Bank comparison parser rejects incomplete country coverage rather th
   const result = [{ countryiso3code: 'USA', country: { id: 'USA', value: 'United States' }, date: '2023', value: 3.4 }];
   assert.throws(() => parseWorldBankComparisonJson([{ lastupdated: '2026-11-11' }, result], retrievedAt), /no non-null R&D observation/);
 });
+
+const { parseUnComtradeCandidate, parseComtradeApiJson } = require('../scripts/parse-un-comtrade-preview.cjs');
+
+// Synthetic fixtures mirror the documented response shape; they are not live trade observations.
+function syntheticComtradeResponses() {
+  const preview = {
+    count: 1,
+    data: [{
+      typeCode: 'C',
+      freqCode: 'A',
+      period: '2023',
+      reporterCode: 36,
+      partnerCode: 0,
+      flowCode: 'X',
+      cmdCode: 'TOTAL',
+      classificationSearchCode: 'HS',
+      classificationCode: 'H6',
+      primaryValue: 123456789.01,
+      isAggregate: true,
+      isReported: true
+    }]
+  };
+  const metadata = {
+    count: 1,
+    data: [{
+      reporterCode: 36,
+      period: 2023,
+      typeCode: 'C',
+      freqCode: 'A',
+      datasetCode: 202303090001,
+      notes: [{
+        reporterCode: 36,
+        period: 2023,
+        classificationCode: 'H6',
+        currency: 'USD',
+        exportConvFactor: '1',
+        exportValuation: 'FOB',
+        exportPartnerCountry: 'Last Known Destination',
+        publicationDate: '2024-03-09T17:58:13.15'
+      }]
+    }]
+  };
+  const availability = { count: 1, data: [{ reporterCode: 36, period: 2023, typeCode: 'C', freqCode: 'A', datasetCode: 202303090001, classificationCode: 'H6', totalRecords: 1, datasetChecksum: -1405316983, firstReleased: '2024-03-09T17:58:13.15', lastReleased: '2024-03-09T17:58:13.15' }] };
+  return { preview, metadata, availability };
+}
+
+const comtradeExpected = {
+  typeCode: 'C',
+  freqCode: 'A',
+  reporterCode: 36,
+  period: '2023',
+  partnerCode: 0,
+  flowCode: 'X',
+  cmdCode: 'TOTAL',
+  classificationSearchCode: 'HS'
+};
+
+test('UN Comtrade parser validates one aggregate preview row against matching dataset metadata', () => {
+  const { preview, metadata, availability } = syntheticComtradeResponses();
+  const candidate = parseUnComtradeCandidate(preview, metadata, availability, comtradeExpected, retrievedAt);
+  assert.equal(candidate.status, 'validated_candidate_only');
+  assert.equal(candidate.publishable, false);
+  assert.equal(candidate.query.classificationCode, 'H6');
+  assert.equal(candidate.raw.primaryValue, 123456789.01);
+  assert.equal(candidate.raw.currency, 'USD');
+  assert.equal(candidate.raw.exportValuation, 'FOB');
+  assert.equal(candidate.raw.exportPartnerCountry, 'Last Known Destination');
+  assert.equal(candidate.raw.isAggregate, true);
+  assert.equal(candidate.raw.isReported, true);
+  assert.equal(candidate.sourceVintage.datasetChecksum, -1405316983);
+  assert.equal(candidate.sourceVintage.totalRecords, 1);
+  assert.match(candidate.provenance.sourceUrl, /reporterCode=36/);
+  assert.equal(candidate.provenance.retrievedAt, retrievedAt);
+});
+
+test('UN Comtrade parser rejects count mismatches and multiple aggregate rows', () => {
+  const { preview, metadata, availability } = syntheticComtradeResponses();
+  assert.throws(() => parseUnComtradeCandidate({ ...preview, count: 2 }, metadata, availability, comtradeExpected, retrievedAt), /count does not match/);
+  assert.throws(() => parseUnComtradeCandidate({ count: 2, data: [preview.data[0], preview.data[0]] }, metadata, availability, comtradeExpected, retrievedAt), /exactly one/);
+});
+
+test('UN Comtrade parser rejects query identity drift and invalid primary values', () => {
+  const { preview, metadata, availability } = syntheticComtradeResponses();
+  const wrongPartner = structuredClone(preview);
+  wrongPartner.data[0].partnerCode = 124;
+  assert.throws(() => parseUnComtradeCandidate(wrongPartner, metadata, availability, comtradeExpected, retrievedAt), /partnerCode/);
+  const invalidValue = structuredClone(preview);
+  invalidValue.data[0].primaryValue = 'not-a-number';
+  assert.throws(() => parseUnComtradeCandidate(invalidValue, metadata, availability, comtradeExpected, retrievedAt), /primaryValue/);
+});
+
+test('UN Comtrade parser rejects metadata classification or currency gaps', () => {
+  const { preview, metadata, availability } = syntheticComtradeResponses();
+  const wrongClassification = structuredClone(metadata);
+  wrongClassification.data[0].notes[0].classificationCode = 'H5';
+  assert.throws(() => parseUnComtradeCandidate(preview, wrongClassification, availability, comtradeExpected, retrievedAt), /classification/);
+  const missingCurrency = structuredClone(metadata);
+  delete missingCurrency.data[0].notes[0].currency;
+  assert.throws(() => parseUnComtradeCandidate(preview, missingCurrency, availability, comtradeExpected, retrievedAt), /currency/);
+});
+
+test('UN Comtrade parser never marks a candidate publishable', () => {
+  const { preview, metadata, availability } = syntheticComtradeResponses();
+  const candidate = parseUnComtradeCandidate(preview, metadata, availability, comtradeExpected, retrievedAt);
+  assert.equal(candidate.publishable, false);
+});
+
+test('UN Comtrade parser rejects missing or mismatched availability provenance', () => {
+  const { preview, metadata, availability } = syntheticComtradeResponses();
+  assert.throws(() => parseUnComtradeCandidate(preview, metadata, { count: 0, data: [] }, comtradeExpected, retrievedAt), /exactly one/);
+  const wrongDataset = structuredClone(availability);
+  wrongDataset.data[0].datasetCode = 999;
+  assert.throws(() => parseUnComtradeCandidate(preview, metadata, wrongDataset, comtradeExpected, retrievedAt), /datasetCode mismatch/);
+  const invalidChecksum = structuredClone(availability);
+  invalidChecksum.data[0].datasetChecksum = 'unknown';
+  assert.throws(() => parseUnComtradeCandidate(preview, metadata, invalidChecksum, comtradeExpected, retrievedAt), /datasetChecksum/);
+  const outOfRangeChecksum = structuredClone(availability);
+  outOfRangeChecksum.data[0].datasetChecksum = 2147483648;
+  assert.throws(() => parseUnComtradeCandidate(preview, metadata, outOfRangeChecksum, comtradeExpected, retrievedAt), /signed 32-bit/);
+  const unsafeDatasetCode = structuredClone(availability);
+  unsafeDatasetCode.data[0].datasetCode = 20036202301202100;
+  const unsafeMetadata = structuredClone(metadata);
+  unsafeMetadata.data[0].datasetCode = 20036202301202100;
+  assert.throws(() => parseUnComtradeCandidate(preview, unsafeMetadata, unsafeDatasetCode, comtradeExpected, retrievedAt), /safe integer precision/);
+  const reversedRelease = structuredClone(availability);
+  reversedRelease.data[0].firstReleased = '2025-01-01T00:00:00Z';
+  assert.throws(() => parseUnComtradeCandidate(preview, metadata, reversedRelease, comtradeExpected, retrievedAt), /inconsistent/);
+});
+
+
+test('UN Comtrade parser retains ordered publication-note history and selects latest note', () => {
+  const { preview, metadata, availability } = syntheticComtradeResponses();
+  const first = { ...metadata.data[0].notes[0], publicationDate: '2024-01-01T10:00:00.000', publicationNote: 'First release' };
+  const second = { ...metadata.data[0].notes[0], publicationDate: '2024-03-09T17:58:13.150', publicationNote: 'Revision 1' };
+  const latest = { ...metadata.data[0].notes[0], publicationDate: '2024-03-09T17:58:13.151', publicationNote: 'Revision 2', currency: 'AUD' };
+  metadata.data[0].notes = [latest, first, second];
+  const candidate = parseUnComtradeCandidate(preview, metadata, availability, comtradeExpected, retrievedAt);
+  assert.equal(candidate.provenance.publicationDate, latest.publicationDate);
+  assert.deepEqual(candidate.provenance.publicationNotes.map(note => note.publicationNote), ['First release', 'Revision 1', 'Revision 2']);
+  assert.equal(candidate.raw.currency, 'AUD');
+});
+
+test('UN Comtrade parser rejects ambiguous or mixed-timezone publication histories', () => {
+  const { preview, metadata, availability } = syntheticComtradeResponses();
+  const duplicateA = { ...metadata.data[0].notes[0], publicationDate: '2024-03-09T17:58:13.150', publicationNote: 'A' };
+  const duplicateB = { ...metadata.data[0].notes[0], publicationDate: '2024-03-09T17:58:13.150', publicationNote: 'B' };
+  metadata.data[0].notes = [duplicateA, duplicateB];
+  assert.throws(() => parseUnComtradeCandidate(preview, metadata, availability, comtradeExpected, retrievedAt), /ambiguous duplicate/);
+
+  const mixed = syntheticComtradeResponses();
+  mixed.metadata.data[0].notes = [
+    { ...mixed.metadata.data[0].notes[0], publicationDate: '2024-01-01T10:00:00' },
+    { ...mixed.metadata.data[0].notes[0], publicationDate: '2024-03-09T17:58:13Z' }
+  ];
+  assert.throws(() => parseUnComtradeCandidate(mixed.preview, mixed.metadata, mixed.availability, comtradeExpected, retrievedAt), /mix timezone-aware/);
+});
+
+test('UN Comtrade raw JSON boundary preserves 17-digit datasetCode without Number rounding', () => {
+  const raw = '{"count":1,"data":[{"datasetCode":20036202301202100,"datasetChecksum":-1405316983}]}';
+  const parsed = parseComtradeApiJson(raw, 'availability');
+  assert.equal(parsed.data[0].datasetCode, '20036202301202100');
+  assert.equal(parsed.data[0].datasetChecksum, -1405316983);
+  assert.equal(Number.isSafeInteger(Number(parsed.data[0].datasetCode)), false);
+});
+
+
+test('UN Comtrade live AUS 2023 responses pass lossless parser end-to-end', () => {
+  // Captured directly from the official Public API on 2026-11-30.
+  // DatasetCode is deliberately left unquoted in raw JSON to exercise lossless parsing.
+  const previewRaw = '{"count":1,"data":[{"typeCode":"C","freqCode":"A","period":"2023","reporterCode":36,"flowCode":"X","partnerCode":0,"classificationCode":"H6","classificationSearchCode":"HS","cmdCode":"TOTAL","primaryValue":369235124159.052,"isReported":false,"isAggregate":true}],"error":""}';
+  const availabilityRaw = '{"count":1,"data":[{"datasetCode":20036202301202100,"typeCode":"C","freqCode":"A","period":2023,"reporterCode":36,"reporterISO":"AUS","classificationCode":"H6","totalRecords":678496,"datasetChecksum":-1405316983,"firstReleased":"2024-02-07T18:11:49.53","lastReleased":"2024-02-07T18:11:49.53"}],"error":""}';
+  const metadataRaw = '{"count":1,"data":[{"reporterCode":36,"period":2023,"typeCode":"C","freqCode":"A","datasetCode":20036202301202100,"notes":[{"datasetCode":20036202301202100,"typeCode":"C","freqCode":"A","period":2023,"reporterCode":36,"currency":"AUD","exportConvFactor":"0.664367483","classificationCode":"H6","exportValuation":"FOB","exportPartnerCountry":"Last Known Destination","publicationDate":"2024-02-07T19:06:37.0133333"}]}],"error":""}';
+  const preview = parseComtradeApiJson(previewRaw, 'preview');
+  const availability = parseComtradeApiJson(availabilityRaw, 'availability');
+  const metadata = parseComtradeApiJson(metadataRaw, 'metadata');
+  const expected = { reporterCode: 36, period: 2023, partnerCode: 0, flowCode: 'X', cmdCode: 'TOTAL', typeCode: 'C', freqCode: 'A', clCode: 'HS', classificationSearchCode: 'HS' };
+  const candidate = parseUnComtradeCandidate(preview, metadata, availability, expected, '2026-11-30T11:02:14Z');
+  assert.equal(candidate.status, 'validated_candidate_only');
+  assert.equal(candidate.publishable, false);
+  assert.equal(candidate.raw.primaryValue, 369235124159.052);
+  assert.equal(candidate.raw.currency, 'AUD');
+  assert.equal(candidate.raw.isAggregate, true);
+  assert.equal(candidate.raw.isReported, false);
+  assert.equal(candidate.sourceVintage.datasetCode, '20036202301202100');
+  assert.equal(candidate.sourceVintage.totalRecords, 678496);
+  assert.equal(candidate.sourceVintage.datasetChecksum, -1405316983);
+  assert.equal(candidate.provenance.publicationDate, '2024-02-07T19:06:37.0133333');
+});
