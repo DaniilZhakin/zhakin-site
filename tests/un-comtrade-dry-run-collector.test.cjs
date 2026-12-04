@@ -46,15 +46,23 @@ function mockFetch(payloads, calls = []) {
   };
 }
 
-test('builds only official HTTPS Preview, Metadata and getDA endpoints', () => {
+test('builds only official HTTPS Preview, Metadata and getDA endpoints with bounded dataset filters', () => {
   const urls = buildRequestUrls(query);
   assert.equal(Object.keys(urls).length, 3);
   assert.ok(Object.values(urls).every((url) => url.startsWith('https://comtradeapi.un.org/public/v1/')));
-  assert.match(urls.preview, /partnerCode=0/);
-  assert.ok(urls.metadata.endsWith('/getMetadata/C/A/HS'));
-  assert.ok(urls.availability.endsWith('/getDA/C/A/HS'));
-  assert.doesNotMatch(urls.metadata, /reporterCode|period=/);
-  assert.doesNotMatch(urls.availability, /reporterCode|period=/);
+  const preview = new URL(urls.preview);
+  const metadata = new URL(urls.metadata);
+  const availability = new URL(urls.availability);
+  assert.equal(preview.searchParams.get('reporterCode'), '36');
+  assert.equal(preview.searchParams.get('period'), '2023');
+  assert.equal(preview.searchParams.get('partnerCode'), '0');
+  assert.equal(metadata.searchParams.get('reporterCode'), '36');
+  assert.equal(metadata.searchParams.get('period'), '2023');
+  assert.equal(availability.searchParams.get('reportercode'), '36');
+  assert.equal(availability.searchParams.get('period'), '2023');
+  assert.equal(availability.searchParams.has('reporterCode'), false);
+  assert.equal(metadata.pathname, '/public/v1/getMetadata/C/A/HS');
+  assert.equal(availability.pathname, '/public/v1/getDa/C/A/HS');
 });
 
 test('dry-run makes exactly three sequential GETs and never writes or publishes', async () => {
@@ -117,3 +125,33 @@ test('sets redirect policy to error on every public request', async () => {
   assert.ok(calls.every((call) => call.redirect === 'error'));
 });
 
+test('accepts a captured official Australia 2023 response with lossless datasetCode parsing', async () => {
+  const rawResponses = [
+    '{"elapsedTime":"0.03 secs","count":1,"data":[{"typeCode":"C","freqCode":"A","period":"2023","reporterCode":36,"flowCode":"X","partnerCode":0,"classificationCode":"H6","classificationSearchCode":"HS","cmdCode":"TOTAL","primaryValue":369235124159.052,"isAggregate":true,"isReported":false}],"error":""}',
+    '{"elapsedTime":"0.06 secs","count":1,"data":[{"reporterCode":36,"period":2023,"typeCode":"C","freqCode":"A","datasetCode":20036202301202100,"notes":[{"datasetCode":20036202301202100,"typeCode":"C","freqCode":"A","period":2023,"reporterCode":36,"reporterDescription":"Australia","currency":"AUD","importConvFactor":"0.664367483","exportConvFactor":"0.664367483","tradeSystem":"General","classificationCode":"H6","importValuation":"CIF/FOB","exportValuation":"FOB","importPartnerCountry":"Origin","exportPartnerCountry":"Last Known Destination","publicationDate":"2024-02-07T19:06:37.0133333","publicationDateShort":"2024-02-07"}]}],"error":""}',
+    '{"elapsedTime":"0.16 secs","count":1,"data":[{"datasetCode":20036202301202100,"typeCode":"C","freqCode":"A","period":2023,"reporterCode":36,"reporterISO":"AUS","reporterDesc":"Australia","classificationCode":"H6","classificationSearchCode":"HS","totalRecords":678496,"datasetChecksum":-1405316983,"firstReleased":"2024-02-07T18:11:49.53","lastReleased":"2024-02-07T18:11:49.53"}],"error":""}'
+  ];
+  const calls = [];
+  const report = await collectUnComtradeDryRun(query, {
+    fetchImpl: async (url, options) => {
+      calls.push({ url, method: options.method, redirect: options.redirect });
+      const raw = rawResponses[calls.length - 1];
+      return { ok: true, status: 200, text: async () => raw };
+    },
+    retrievedAt: '2026-12-04T20:45:00.000Z'
+  });
+  assert.equal(calls.length, 3);
+  assert.equal(report.candidate.status, 'validated_candidate_only');
+  assert.equal(report.candidate.publishable, false);
+  assert.equal(report.candidate.sourceVintage.datasetCode, '20036202301202100');
+  assert.equal(report.candidate.sourceVintage.totalRecords, 678496);
+  assert.equal(report.candidate.sourceVintage.datasetChecksum, -1405316983);
+  assert.equal(report.candidate.raw.currency, 'AUD');
+  assert.equal(report.candidate.raw.exportValuation, 'FOB');
+  assert.equal(report.candidate.raw.isReported, false);
+  assert.equal(report.candidate.raw.isAggregate, true);
+  assert.equal(report.candidate.query.reporterCode, 36);
+  assert.equal(report.candidate.query.period, '2023');
+  assert.equal(report.candidate.query.classificationCode, 'H6');
+  assert.equal(report.candidate.raw.primaryValue, 369235124159.052);
+});
