@@ -168,6 +168,32 @@ Together with Australia (reporter 36), the tested month has availability for Aus
 ### Phase A conclusion
 
 Australia provides evidence that both annual and monthly aggregate Preview queries can be tested, and that monthly metadata may contain a revision sequence. China January 2025 was unavailable in the tested endpoint response. This small probe set is not sufficient to select the production country universe or assert complete coverage. The next coverage matrix should test multiple reporters and periods, but remain read-only and strictly request-budgeted.
+
+## 6.3 Reporter-period filter verification — 2026-12-04 (read-only)
+
+A second, narrowly scoped live check confirmed the exact filter syntax used by the official Python SDK and the behavior of the public endpoints. Requests were made directly to `https://comtradeapi.un.org`; no production observations were written.
+
+| Endpoint | Query key / route form |
+|---|---|
+| Metadata | `/public/v1/getMetadata/C/A/HS?reporterCode={code}&period=2023` |
+| Data availability | `/public/v1/getDa/C/A/HS?reportercode={code}&period=2023` |
+| Preview | `/public/v1/preview/C/A/HS?reporterCode={code}&period=2023&partnerCode=0&flowCode=X&cmdCode=TOTAL` |
+
+The metadata filter uses the SDK's `reporterCode` spelling. The availability endpoint uses `getDa` and lowercase `reportercode`. The tested endpoint responses demonstrate that these parameters are applied: each request returned exactly one matching dataset/preview record for each reporter, rather than an unfiltered catalog.
+
+| Reporter | Code | Metadata count | Availability count | Preview count | datasetCode | totalRecords | Publication date |
+|---|---:|---:|---:|---:|---|---:|---|
+| Australia | 36 | 1 | 1 | 1 | 20036202301202100 | 678,496 | 2024-02-07 |
+| China | 156 | 1 | 1 | 1 | 20156202301202100 | 832,183 | 2024-04-07 |
+| India | 699 | 1 | 1 | 1 | 20699202301202100 | 1,550,723 | 2024-05-30 |
+
+For all three reporters, metadata and availability returned the same datasetCode and classification H6. Metadata supplied currency, conversion factors and valuation basis; availability supplied record count, signed checksum and release timestamps. The preview aggregate rows carried `isAggregate=true` and `isReported=false`. These flags must be retained as source provenance; an aggregate preview must not be described as an unqualified reporter-reported record.
+
+**Interpretation limits:** these are three annual reporter / World / TOTAL aggregate probes, not evidence of complete partner- or commodity-level extraction. The 2023 publication vintages date from 2024 and are not current-to-today observations. Preview values are expressed in current USD, while the source metadata retains reporter currency and conversion factors. Import/export valuation differences (CIF versus FOB) remain material; do not calculate or present an unqualified trade balance from these values.
+
+**Implementation status:** a bounded three-request, sequential, read-only dry-run collector and exact SDK-compatible URL assertions are under review in Draft PR #212. That branch is not part of `main`; it does not write a ledger, modify published observations, schedule collection or enable a dashboard. A captured-response regression test is being completed and must pass CI after the branch is synchronized with `main`.
+
+
 ## 7. Pipeline boundaries
 
 Proposed future flow:
