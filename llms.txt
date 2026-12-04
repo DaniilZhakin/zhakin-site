@@ -27,6 +27,12 @@
 - [Капитал требует доказательств](https://xn--80alhhq.xn--p1ai/publications/capital-requires-proof.html)
 - [Price Discovery](https://xn--80alhhq.xn--p1ai/publications/price-discovery.html)
 
+- [Макиавелли и архитектура центров влияния](https://xn--80alhhq.xn--p1ai/publications/machiavelli-centers-of-influence.html)
+- [Макиавелли и правда в управлении](https://xn--80alhhq.xn--p1ai/publications/machiavelli-truth-and-governance.html)
+- [Virtù и Fortuna: стратегия в условиях неопределённости](https://xn--80alhhq.xn--p1ai/publications/virtue-fortuna-strategy.html)
+- [Управленческая модернизация и технологии](https://xn--80alhhq.xn--p1ai/publications/management-modernization-technology-era.html)
+- [От Макиавелли к Гоббсу: государство, конфликт и безопасность](https://xn--80alhhq.xn--p1ai/publications/machiavelli-to-hobbes-state-security.html)
+
 ## Технический источник
 - [XML Sitemap](https://xn--80alhhq.xn--p1ai/sitemap.xml)
 - [Robots](https://xn--80alhhq.xn--p1ai/robots.txt)

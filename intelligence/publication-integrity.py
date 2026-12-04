@@ -52,6 +52,9 @@ direction_groups = {
         "paths": {
             "/publications/understanding-state-and-law.html",
             "/publications/legal-architecture.html",
+            "/publications/machiavelli-centers-of-influence.html",
+            "/publications/machiavelli-truth-and-governance.html",
+            "/publications/machiavelli-to-hobbes-state-security.html",
         },
     },
     "infra": {
@@ -76,6 +79,8 @@ direction_groups = {
             "/publications/system-workability.html",
             "/publications/economy-growth-living-standards.html",
             "/publications/future-office-operating-model.html",
+            "/publications/virtue-fortuna-strategy.html",
+            "/publications/management-modernization-technology-era.html",
         },
     },
     "geoeconomics": {
@@ -98,8 +103,8 @@ expected_direction_paths = set().union(*(group["paths"] for group in direction_g
 if not index_paths:
     errors.append("publications.html: no publication links found")
 
-if len(index_paths) != 37:
-    errors.append(f"publication count: expected 37, found {len(index_paths)}")
+if len(index_paths) != 42:
+    errors.append(f"publication count: expected 42, found {len(index_paths)}")
 
 missing_classification = [path for path in index_paths if path not in classified]
 extra_classification = [path for path in classified if path not in index_paths]

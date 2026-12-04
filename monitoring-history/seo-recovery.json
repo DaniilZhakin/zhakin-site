@@ -1,41 +1,5 @@
 [
   {
-    "timestamp": "2026-10-31T11:15:06Z",
-    "source_incident_snapshot": "2026-10-31T11:15:06Z",
-    "state": "stable",
-    "active_incident_count": 0,
-    "recovery_plan_count": 0,
-    "resolved_incident_count": 0,
-    "plans": []
-  },
-  {
-    "timestamp": "2026-11-01T12:03:46Z",
-    "source_incident_snapshot": "2026-11-01T12:03:46Z",
-    "state": "stable",
-    "active_incident_count": 0,
-    "recovery_plan_count": 0,
-    "resolved_incident_count": 0,
-    "plans": []
-  },
-  {
-    "timestamp": "2026-11-02T13:52:15Z",
-    "source_incident_snapshot": "2026-11-02T13:52:15Z",
-    "state": "stable",
-    "active_incident_count": 0,
-    "recovery_plan_count": 0,
-    "resolved_incident_count": 0,
-    "plans": []
-  },
-  {
-    "timestamp": "2026-11-03T13:01:46Z",
-    "source_incident_snapshot": "2026-11-03T13:01:46Z",
-    "state": "stable",
-    "active_incident_count": 0,
-    "recovery_plan_count": 0,
-    "resolved_incident_count": 0,
-    "plans": []
-  },
-  {
     "timestamp": "2026-11-04T13:17:34Z",
     "source_incident_snapshot": "2026-11-04T13:17:34Z",
     "state": "stable",
@@ -285,6 +249,42 @@
   {
     "timestamp": "2026-11-29T14:35:23Z",
     "source_incident_snapshot": "2026-11-29T14:35:23Z",
+    "state": "stable",
+    "active_incident_count": 0,
+    "recovery_plan_count": 0,
+    "resolved_incident_count": 0,
+    "plans": []
+  },
+  {
+    "timestamp": "2026-11-29T14:35:23Z",
+    "source_incident_snapshot": "2026-11-29T14:35:23Z",
+    "state": "stable",
+    "active_incident_count": 0,
+    "recovery_plan_count": 0,
+    "resolved_incident_count": 0,
+    "plans": []
+  },
+  {
+    "timestamp": "2026-12-02T00:27:20Z",
+    "source_incident_snapshot": "2026-12-02T00:27:20Z",
+    "state": "stable",
+    "active_incident_count": 0,
+    "recovery_plan_count": 0,
+    "resolved_incident_count": 0,
+    "plans": []
+  },
+  {
+    "timestamp": "2026-12-03T05:39:17Z",
+    "source_incident_snapshot": "2026-12-03T05:39:17Z",
+    "state": "stable",
+    "active_incident_count": 0,
+    "recovery_plan_count": 0,
+    "resolved_incident_count": 0,
+    "plans": []
+  },
+  {
+    "timestamp": "2026-12-04T06:23:05Z",
+    "source_incident_snapshot": "2026-12-04T06:23:05Z",
     "state": "stable",
     "active_incident_count": 0,
     "recovery_plan_count": 0,
