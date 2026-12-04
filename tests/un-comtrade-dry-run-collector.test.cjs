@@ -124,3 +124,30 @@ test('sets redirect policy to error on every public request', async () => {
   assert.equal(report.requestsMade, 3);
   assert.ok(calls.every((call) => call.redirect === 'error'));
 });
+
+test('accepts a captured official Australia 2023 response with lossless datasetCode parsing', async () => {
+  const rawResponses = [
+    '{"elapsedTime":"0.06 secs","count":1,"data":[{"reporterCode":36,"period":2023,"typeCode":"C","freqCode":"A","datasetCode":20036202301202100,"notes":[{"datasetCode":20036202301202100,"typeCode":"C","freqCode":"A","period":2023,"reporterCode":36,"reporterDescription":"Australia","currency":"AUD","importConvFactor":"0.664367483","exportConvFactor":"0.664367483","tradeSystem":"General","classificationCode":"H6","importValuation":"CIF/FOB","exportValuation":"FOB","importPartnerCountry":"Origin","exportPartnerCountry":"Last Known Destination","publicationDate":"2024-02-07T19:06:37.0133333","publicationDateShort":"2024-02-07"}]}],"error":""}',
+    '{"elapsedTime":"0.16 secs","count":1,"data":[{"datasetCode":20036202301202100,"typeCode":"C","freqCode":"A","period":2023,"reporterCode":36,"reporterISO":"AUS","reporterDesc":"Australia","classificationCode":"H6","classificationSearchCode":"HS","totalRecords":678496,"datasetChecksum":-1405316983,"firstReleased":"2024-02-07T18:11:49.53","lastReleased":"2024-02-07T18:11:49.53"}],"error":""}',
+    '{"elapsedTime":"0.03 secs","count":1,"data":[{"typeCode":"C","freqCode":"A","period":"2023","reporterCode":36,"flowCode":"X","partnerCode":0,"classificationCode":"H6","classificationSearchCode":"HS","cmdCode":"TOTAL","primaryValue":369235124159.052,"isReported":false,"isAggregate":true}],"error":""}'
+  ];
+  const calls = [];
+  const report = await collectUnComtradeDryRun(query, {
+    fetchImpl: async (url, options) => {
+      calls.push({ url, method: options.method, redirect: options.redirect });
+      const raw = rawResponses[calls.length - 1];
+      return { ok: true, status: 200, text: async () => raw };
+    },
+    retrievedAt: '2026-12-04T20:45:00.000Z'
+  });
+  assert.equal(calls.length, 3);
+  assert.equal(report.candidate.status, 'validated_candidate_only');
+  assert.equal(report.candidate.publishable, false);
+  assert.equal(report.candidate.sourceVintage.datasetCode, '20036202301202100');
+  assert.equal(report.candidate.sourceVintage.totalRecords, 678496);
+  assert.equal(report.candidate.sourceVintage.datasetChecksum, -1405316983);
+  assert.equal(report.candidate.raw.currency, 'AUD');
+  assert.equal(report.candidate.raw.exportValuation, 'FOB');
+  assert.equal(report.candidate.raw.isReported, false);
+  assert.equal(report.candidate.raw.isAggregate, true);
+});
