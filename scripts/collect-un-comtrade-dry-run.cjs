@@ -61,11 +61,12 @@ function buildRequestUrls(input) {
   // API returns the exact reporter-period vintage rather than multi-megabyte
   // global catalogs; the parser still verifies identity and uniqueness.
   const metadata = new URL(root + 'getMetadata/' + query.typeCode + '/' + query.freqCode + '/' + query.clCode);
-  const availability = new URL(root + 'getDA/' + query.typeCode + '/' + query.freqCode + '/' + query.clCode);
-  for (const url of [metadata, availability]) {
-    url.searchParams.set('reporterCode', String(query.reporterCode));
-    url.searchParams.set('period', String(query.period));
-  }
+  const availability = new URL(root + 'getDa/' + query.typeCode + '/' + query.freqCode + '/' + query.clCode);
+  metadata.searchParams.set('reporterCode', String(query.reporterCode));
+  metadata.searchParams.set('period', String(query.period));
+  // Match the official SDK's exact getDA casing for the query key.
+  availability.searchParams.set('reportercode', String(query.reporterCode));
+  availability.searchParams.set('period', String(query.period));
   return { preview: preview.toString(), metadata: metadata.toString(), availability: availability.toString() };
 }
 
