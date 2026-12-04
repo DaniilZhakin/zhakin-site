@@ -150,4 +150,8 @@ test('accepts a captured official Australia 2023 response with lossless datasetC
   assert.equal(report.candidate.raw.exportValuation, 'FOB');
   assert.equal(report.candidate.raw.isReported, false);
   assert.equal(report.candidate.raw.isAggregate, true);
+  assert.equal(report.candidate.query.reporterCode, 36);
+  assert.equal(report.candidate.query.period, '2023');
+  assert.equal(report.candidate.query.classificationCode, 'H6');
+  assert.equal(report.candidate.raw.primaryValue, 369235124159.052);
 });
