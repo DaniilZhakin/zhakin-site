@@ -58,10 +58,11 @@ test('builds only official HTTPS Preview, Metadata and getDA endpoints with boun
   assert.equal(preview.searchParams.get('partnerCode'), '0');
   assert.equal(metadata.searchParams.get('reporterCode'), '36');
   assert.equal(metadata.searchParams.get('period'), '2023');
-  assert.equal(availability.searchParams.get('reporterCode'), '36');
+  assert.equal(availability.searchParams.get('reportercode'), '36');
   assert.equal(availability.searchParams.get('period'), '2023');
+  assert.equal(availability.searchParams.has('reporterCode'), false);
   assert.equal(metadata.pathname, '/public/v1/getMetadata/C/A/HS');
-  assert.equal(availability.pathname, '/public/v1/getDA/C/A/HS');
+  assert.equal(availability.pathname, '/public/v1/getDa/C/A/HS');
 });
 
 test('dry-run makes exactly three sequential GETs and never writes or publishes', async () => {
