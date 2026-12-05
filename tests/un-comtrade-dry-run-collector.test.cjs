@@ -155,3 +155,40 @@ test('accepts a captured official Australia 2023 response with lossless datasetC
   assert.equal(report.candidate.query.classificationCode, 'H6');
   assert.equal(report.candidate.raw.primaryValue, 369235124159.052);
 });
+
+
+test('uses import-specific metadata for import observations rather than export metadata', async () => {
+  const payloads = fixtures();
+  const importQuery = { ...query, flowCode: 'M' };
+  payloads[0].data[0].flowCode = 'M';
+  payloads[0].data[0].primaryValue = 234.56;
+  const note = payloads[1].data[0].notes[0];
+  note.importConvFactor = '0.5';
+  note.importValuation = 'CIF';
+  note.importPartnerCountry = 'Origin';
+  // Deliberately different export metadata: it must not leak into the import candidate.
+  note.exportConvFactor = '9';
+  note.exportValuation = 'FOB';
+  note.exportPartnerCountry = 'Last Known Destination';
+
+  const report = await collectUnComtradeDryRun(importQuery, {
+    fetchImpl: mockFetch(payloads),
+    retrievedAt: '2026-12-05T19:00:00.000Z'
+  });
+  assert.equal(report.candidate.raw.tradeDirection, 'import');
+  assert.equal(report.candidate.raw.conversionFactor, 0.5);
+  assert.equal(report.candidate.raw.valuationBasis, 'CIF');
+  assert.equal(report.candidate.raw.partnerCountryInterpretation, 'Origin');
+  assert.equal(report.candidate.raw.primaryValue, 234.56);
+  assert.equal(Object.hasOwn(report.candidate.raw, 'exportConvFactor'), false);
+});
+
+test('rejects trade flows without a defined import/export metadata direction', async () => {
+  const payloads = fixtures();
+  const unusualQuery = { ...query, flowCode: 'FM' };
+  payloads[0].data[0].flowCode = 'FM';
+  await assert.rejects(
+    () => collectUnComtradeDryRun(unusualQuery, { fetchImpl: mockFetch(payloads) }),
+    /unsupported trade-flow direction for metadata selection/
+  );
+});
