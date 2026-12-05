@@ -189,7 +189,7 @@ test('uses import-specific metadata for import observations rather than export m
 test('classifies FM foreign imports with import-specific metadata', async () => {
   const payloads = fixtures();
   const foreignImportQuery = { ...query, flowCode: 'FM' };
-  payloads[0].data[0].flowCode = 'ZZ';
+  payloads[0].data[0].flowCode = 'FM';
   const note = payloads[1].data[0].notes[0];
   note.importConvFactor = '0.75';
   note.importValuation = 'CIF';
@@ -207,7 +207,7 @@ test('classifies FM foreign imports with import-specific metadata', async () => 
 test('rejects trade flows without a defined import/export metadata direction', async () => {
   const payloads = fixtures();
   const unusualQuery = { ...query, flowCode: 'ZZ' };
-  payloads[0].data[0].flowCode = 'FM';
+  payloads[0].data[0].flowCode = 'ZZ';
   await assert.rejects(
     () => collectUnComtradeDryRun(unusualQuery, { fetchImpl: mockFetch(payloads) }),
     /unsupported trade-flow direction for metadata selection/
