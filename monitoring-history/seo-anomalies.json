@@ -1,13 +1,5 @@
 [
   {
-    "timestamp": "2026-10-30T07:07:30Z",
-    "history_points": 30,
-    "persistent_anomaly_count": 0,
-    "transient_signal_count": 0,
-    "anomalies": [],
-    "transient_signals": []
-  },
-  {
     "timestamp": "2026-10-31T11:15:06Z",
     "history_points": 30,
     "persistent_anomaly_count": 0,
@@ -247,6 +239,14 @@
   },
   {
     "timestamp": "2026-12-04T06:23:05Z",
+    "history_points": 30,
+    "persistent_anomaly_count": 0,
+    "transient_signal_count": 0,
+    "anomalies": [],
+    "transient_signals": []
+  },
+  {
+    "timestamp": "2026-12-05T14:43:59Z",
     "history_points": 30,
     "persistent_anomaly_count": 0,
     "transient_signal_count": 0,
