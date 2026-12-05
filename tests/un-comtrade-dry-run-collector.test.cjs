@@ -186,9 +186,27 @@ test('uses import-specific metadata for import observations rather than export m
   assert.equal(Object.hasOwn(report.candidate.raw, 'exportConvFactor'), false);
 });
 
+test('classifies FM foreign imports with import-specific metadata', async () => {
+  const payloads = fixtures();
+  const foreignImportQuery = { ...query, flowCode: 'FM' };
+  payloads[0].data[0].flowCode = 'ZZ';
+  const note = payloads[1].data[0].notes[0];
+  note.importConvFactor = '0.75';
+  note.importValuation = 'CIF';
+  note.importPartnerCountry = 'Origin';
+  const report = await collectUnComtradeDryRun(foreignImportQuery, {
+    fetchImpl: mockFetch(payloads),
+    retrievedAt: '2026-12-05T20:00:00.000Z'
+  });
+  assert.equal(report.candidate.raw.tradeDirection, 'import');
+  assert.equal(report.candidate.raw.conversionFactor, 0.75);
+  assert.equal(report.candidate.raw.valuationBasis, 'CIF');
+  assert.equal(report.candidate.raw.partnerCountryInterpretation, 'Origin');
+});
+
 test('rejects trade flows without a defined import/export metadata direction', async () => {
   const payloads = fixtures();
-  const unusualQuery = { ...query, flowCode: 'FM' };
+  const unusualQuery = { ...query, flowCode: 'ZZ' };
   payloads[0].data[0].flowCode = 'FM';
   await assert.rejects(
     () => collectUnComtradeDryRun(unusualQuery, { fetchImpl: mockFetch(payloads) }),
