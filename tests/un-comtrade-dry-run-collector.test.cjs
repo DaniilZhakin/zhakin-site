@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { buildRequestUrls, collectUnComtradeDryRun } = require('../scripts/collect-un-comtrade-dry-run.cjs');
+const { parseUnComtradeCandidate } = require('../scripts/parse-un-comtrade-preview.cjs');
 
 const query = {
   reporterCode: 36, period: '2023', partnerCode: 0, flowCode: 'X',
@@ -204,12 +205,14 @@ test('classifies FM foreign imports with import-specific metadata', async () => 
   assert.equal(report.candidate.raw.partnerCountryInterpretation, 'Origin');
 });
 
-test('rejects trade flows without a defined import/export metadata direction', async () => {
+test('parser rejects trade flows without a defined import/export metadata direction', () => {
   const payloads = fixtures();
   const unusualQuery = { ...query, flowCode: 'ZZ' };
   payloads[0].data[0].flowCode = 'ZZ';
-  await assert.rejects(
-    () => collectUnComtradeDryRun(unusualQuery, { fetchImpl: mockFetch(payloads) }),
+  assert.throws(
+    () => parseUnComtradeCandidate(
+      payloads[0], payloads[1], payloads[2], unusualQuery, '2026-12-05T20:00:00.000Z'
+    ),
     /unsupported trade-flow direction for metadata selection/
   );
 });
