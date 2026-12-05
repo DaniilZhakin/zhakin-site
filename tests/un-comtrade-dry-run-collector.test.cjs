@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { buildRequestUrls, collectUnComtradeDryRun } = require('../scripts/collect-un-comtrade-dry-run.cjs');
+const { parseUnComtradeCandidate } = require('../scripts/parse-un-comtrade-preview.cjs');
 
 const query = {
   reporterCode: 36, period: '2023', partnerCode: 0, flowCode: 'X',
@@ -147,11 +148,71 @@ test('accepts a captured official Australia 2023 response with lossless datasetC
   assert.equal(report.candidate.sourceVintage.totalRecords, 678496);
   assert.equal(report.candidate.sourceVintage.datasetChecksum, -1405316983);
   assert.equal(report.candidate.raw.currency, 'AUD');
-  assert.equal(report.candidate.raw.exportValuation, 'FOB');
+  assert.equal(report.candidate.raw.tradeDirection, 'export');
+  assert.equal(report.candidate.raw.conversionFactor, 0.664367483);
+  assert.equal(report.candidate.raw.valuationBasis, 'FOB');
+  assert.equal(report.candidate.raw.partnerCountryInterpretation, 'Last Known Destination');
   assert.equal(report.candidate.raw.isReported, false);
   assert.equal(report.candidate.raw.isAggregate, true);
   assert.equal(report.candidate.query.reporterCode, 36);
   assert.equal(report.candidate.query.period, '2023');
   assert.equal(report.candidate.query.classificationCode, 'H6');
   assert.equal(report.candidate.raw.primaryValue, 369235124159.052);
+});
+
+
+test('uses import-specific metadata for import observations rather than export metadata', async () => {
+  const payloads = fixtures();
+  const importQuery = { ...query, flowCode: 'M' };
+  payloads[0].data[0].flowCode = 'M';
+  payloads[0].data[0].primaryValue = 234.56;
+  const note = payloads[1].data[0].notes[0];
+  note.importConvFactor = '0.5';
+  note.importValuation = 'CIF';
+  note.importPartnerCountry = 'Origin';
+  // Deliberately different export metadata: it must not leak into the import candidate.
+  note.exportConvFactor = '9';
+  note.exportValuation = 'FOB';
+  note.exportPartnerCountry = 'Last Known Destination';
+
+  const report = await collectUnComtradeDryRun(importQuery, {
+    fetchImpl: mockFetch(payloads),
+    retrievedAt: '2026-12-05T19:00:00.000Z'
+  });
+  assert.equal(report.candidate.raw.tradeDirection, 'import');
+  assert.equal(report.candidate.raw.conversionFactor, 0.5);
+  assert.equal(report.candidate.raw.valuationBasis, 'CIF');
+  assert.equal(report.candidate.raw.partnerCountryInterpretation, 'Origin');
+  assert.equal(report.candidate.raw.primaryValue, 234.56);
+  assert.equal(Object.hasOwn(report.candidate.raw, 'exportConvFactor'), false);
+});
+
+test('classifies FM foreign imports with import-specific metadata', async () => {
+  const payloads = fixtures();
+  const foreignImportQuery = { ...query, flowCode: 'FM' };
+  payloads[0].data[0].flowCode = 'FM';
+  const note = payloads[1].data[0].notes[0];
+  note.importConvFactor = '0.75';
+  note.importValuation = 'CIF';
+  note.importPartnerCountry = 'Origin';
+  const report = await collectUnComtradeDryRun(foreignImportQuery, {
+    fetchImpl: mockFetch(payloads),
+    retrievedAt: '2026-12-05T20:00:00.000Z'
+  });
+  assert.equal(report.candidate.raw.tradeDirection, 'import');
+  assert.equal(report.candidate.raw.conversionFactor, 0.75);
+  assert.equal(report.candidate.raw.valuationBasis, 'CIF');
+  assert.equal(report.candidate.raw.partnerCountryInterpretation, 'Origin');
+});
+
+test('parser rejects trade flows without a defined import/export metadata direction', () => {
+  const payloads = fixtures();
+  const unusualQuery = { ...query, flowCode: 'ZZ' };
+  payloads[0].data[0].flowCode = 'ZZ';
+  assert.throws(
+    () => parseUnComtradeCandidate(
+      payloads[0], payloads[1], payloads[2], unusualQuery, '2026-12-05T20:00:00.000Z'
+    ),
+    /unsupported trade-flow direction for metadata selection/
+  );
 });

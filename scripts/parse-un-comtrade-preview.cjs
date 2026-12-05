@@ -144,13 +144,25 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, availabilityP
     if (typeof note.currency !== 'string' || !ISO_CURRENCY.test(note.currency)) {
       fail('metadata currency is missing or invalid');
     }
-    const factor = numeric(note.exportConvFactor);
-    if (factor === null || factor <= 0) fail('metadata export conversion factor is invalid');
-    if (typeof note.exportValuation !== 'string' || !note.exportValuation.trim()) {
-      fail('metadata export valuation basis is missing');
+    // Select metadata by the requested trade-flow direction. Import and export
+    // series can have different conversion factors, valuation bases and partner
+    // interpretation; never attach export metadata to an import observation.
+    const flowCode = String(expected.flowCode);
+    const importFlows = new Set(['M', 'FM', 'RM', 'MIP', 'MOP', 'MIF']);
+    const exportFlows = new Set(['X', 'RX', 'XIP', 'XOP', 'XIF', 'DX']);
+    const tradeDirection = importFlows.has(flowCode) ? 'import' :
+      exportFlows.has(flowCode) ? 'export' : null;
+    if (!tradeDirection) fail('unsupported trade-flow direction for metadata selection');
+    const factorKey = tradeDirection + 'ConvFactor';
+    const valuationKey = tradeDirection + 'Valuation';
+    const partnerKey = tradeDirection + 'PartnerCountry';
+    const factor = numeric(note[factorKey]);
+    if (factor === null || factor <= 0) fail('metadata ' + tradeDirection + ' conversion factor is invalid');
+    if (typeof note[valuationKey] !== 'string' || !note[valuationKey].trim()) {
+      fail('metadata ' + tradeDirection + ' valuation basis is missing');
     }
-    if (typeof note.exportPartnerCountry !== 'string' || !note.exportPartnerCountry.trim()) {
-      fail('metadata export partner interpretation is missing');
+    if (typeof note[partnerKey] !== 'string' || !note[partnerKey].trim()) {
+      fail('metadata ' + tradeDirection + ' partner interpretation is missing');
     }
     const order = publicationOrder(note.publicationDate);
     return { note, order };
@@ -176,7 +188,11 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, availabilityP
 
   const publicationNotes = orderedNotes.map(({ note }) => ({ ...note }));
   const note = publicationNotes[publicationNotes.length - 1];
-  const exportConvFactor = numeric(note.exportConvFactor);
+  const flowCode = String(expected.flowCode);
+  const tradeDirection = new Set(['M', 'FM', 'RM', 'MIP', 'MOP', 'MIF']).has(flowCode) ? 'import' : 'export';
+  const conversionFactor = numeric(note[tradeDirection + 'ConvFactor']);
+  const valuationBasis = note[tradeDirection + 'Valuation'];
+  const partnerCountryInterpretation = note[tradeDirection + 'PartnerCountry'];
 
   // Require dataset availability metadata so a candidate has a verifiable source vintage.
   const availabilityRows = validateEnvelope(availabilityPayload, 'availability');
@@ -250,9 +266,10 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, availabilityP
     raw: {
       primaryValue,
       currency: note.currency,
-      exportConvFactor,
-      exportValuation: note.exportValuation,
-      exportPartnerCountry: note.exportPartnerCountry,
+      tradeDirection,
+      conversionFactor,
+      valuationBasis,
+      partnerCountryInterpretation,
       isAggregate: row.isAggregate,
       isReported: row.isReported
     },

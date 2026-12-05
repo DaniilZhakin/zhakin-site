@@ -149,8 +149,10 @@ test('UN Comtrade parser validates one aggregate preview row against matching da
   assert.equal(candidate.query.classificationCode, 'H6');
   assert.equal(candidate.raw.primaryValue, 123456789.01);
   assert.equal(candidate.raw.currency, 'USD');
-  assert.equal(candidate.raw.exportValuation, 'FOB');
-  assert.equal(candidate.raw.exportPartnerCountry, 'Last Known Destination');
+  assert.equal(candidate.raw.tradeDirection, 'export');
+  assert.equal(candidate.raw.conversionFactor, 1);
+  assert.equal(candidate.raw.valuationBasis, 'FOB');
+  assert.equal(candidate.raw.partnerCountryInterpretation, 'Last Known Destination');
   assert.equal(candidate.raw.isAggregate, true);
   assert.equal(candidate.raw.isReported, true);
   assert.equal(candidate.sourceVintage.datasetChecksum, -1405316983);
