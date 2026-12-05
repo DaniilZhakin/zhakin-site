@@ -189,7 +189,7 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, availabilityP
   const publicationNotes = orderedNotes.map(({ note }) => ({ ...note }));
   const note = publicationNotes[publicationNotes.length - 1];
   const flowCode = String(expected.flowCode);
-  const tradeDirection = new Set(['M', 'RM', 'MIP', 'MOP', 'MIF']).has(flowCode) ? 'import' : 'export';
+  const tradeDirection = new Set(['M', 'FM', 'RM', 'MIP', 'MOP', 'MIF']).has(flowCode) ? 'import' : 'export';
   const conversionFactor = numeric(note[tradeDirection + 'ConvFactor']);
   const valuationBasis = note[tradeDirection + 'Valuation'];
   const partnerCountryInterpretation = note[tradeDirection + 'PartnerCountry'];
