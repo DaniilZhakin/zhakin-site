@@ -147,7 +147,10 @@ test('accepts a captured official Australia 2023 response with lossless datasetC
   assert.equal(report.candidate.sourceVintage.totalRecords, 678496);
   assert.equal(report.candidate.sourceVintage.datasetChecksum, -1405316983);
   assert.equal(report.candidate.raw.currency, 'AUD');
-  assert.equal(report.candidate.raw.exportValuation, 'FOB');
+  assert.equal(report.candidate.raw.tradeDirection, 'export');
+  assert.equal(report.candidate.raw.conversionFactor, 0.664367483);
+  assert.equal(report.candidate.raw.valuationBasis, 'FOB');
+  assert.equal(report.candidate.raw.partnerCountryInterpretation, 'Last Known Destination');
   assert.equal(report.candidate.raw.isReported, false);
   assert.equal(report.candidate.raw.isAggregate, true);
   assert.equal(report.candidate.query.reporterCode, 36);
