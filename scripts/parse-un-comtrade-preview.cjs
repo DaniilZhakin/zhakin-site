@@ -148,7 +148,7 @@ function parseUnComtradeCandidate(previewPayload, metadataPayload, availabilityP
     // series can have different conversion factors, valuation bases and partner
     // interpretation; never attach export metadata to an import observation.
     const flowCode = String(expected.flowCode);
-    const importFlows = new Set(['M', 'RM', 'MIP', 'MOP', 'MIF']);
+    const importFlows = new Set(['M', 'FM', 'RM', 'MIP', 'MOP', 'MIF']);
     const exportFlows = new Set(['X', 'RX', 'XIP', 'XOP', 'XIF', 'DX']);
     const tradeDirection = importFlows.has(flowCode) ? 'import' :
       exportFlows.has(flowCode) ? 'export' : null;
