@@ -27,6 +27,13 @@ test('Analytical Center exposes four defined research directions', () => {
   assert.match(html, /04 · Вывод/);
 });
 
+test('Analytical Center describes the published monitoring snapshot without claiming all indicators are automated', () => {
+  assert.match(html, /датированные наблюдения, прошедшие проверку источника и формата/);
+  assert.match(html, /Остальные остаются в каталоге методик/);
+  assert.match(html, /фактические запуски и результаты обработки подтверждаются журналом GitHub Actions/);
+  assert.doesNotMatch(html, /Автоматическая загрузка данных будет подключаться отдельно после верификации интеграций/);
+});
+
 test('Selected publication links are present in sitemap', () => {
   const links = [...html.matchAll(/href="(\/publications\/[^"]+)"/g)].map(match => match[1]);
   assert.ok(links.length >= 6, 'Expected at least six selected publication links');
