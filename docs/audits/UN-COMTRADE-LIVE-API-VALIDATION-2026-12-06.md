@@ -75,3 +75,19 @@ The dry-run collector remains bounded to three sequential public GET requests an
 
 ---
 Prepared as an isolated engineering validation record. No production release or analytical-data publication is implied.
+
+
+## Import-side live check
+
+A separate read-only request set was run for the same reporter-period and commodity aggregate, with `flowCode=M` (imports). All three official endpoints returned one matching response. Nine additional contract checks passed:
+
+- Preview flow identity was `M` and the record was explicitly aggregate.
+- Reporter and period matched Australia 2023.
+- The exact 17-digit dataset code matched across metadata and availability.
+- Import-specific currency, conversion factor, valuation and partner interpretation were present.
+- Import and export valuation/partner metadata were demonstrably different, confirming that direction-specific selection matters.
+- Dataset vintage fields and the explicit `isReported` provenance flag were retained.
+
+Observed import preview: `287861341163.506 AUD`; import conversion factor `0.664367483`; import valuation `CIF/FOB`; import partner interpretation `Origin`. The corresponding export metadata remains `FOB` / `Last Known Destination`. The preview again returned `isReported=false`.
+
+**Combined live validation:** 21/21 response-contract checks passed across the export and import query cases. Both remain non-publishable source candidates; this is not approval for ingestion or public reporting.
