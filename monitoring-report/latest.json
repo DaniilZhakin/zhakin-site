@@ -1,29 +1,35 @@
 {
-  "timestamp": "2026-12-07T20:13:59Z",
+  "timestamp": "2026-12-07T21:01:31Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
-    "sitemap_urls": 69,
+    "sitemap_urls": 0,
     "sitemap_unique": true,
-    "required_pages": 48,
-    "sitemap_coverage": true,
-    "available_pages": 48,
-    "canonical_ok_pages": 48,
-    "jsonld_pages": 48,
+    "required_pages": 6,
+    "sitemap_coverage": false,
+    "available_pages": 6,
+    "canonical_ok_pages": 6,
+    "jsonld_pages": 6,
     "noindex_pages": 0,
-    "avg_response_time_ms": 20.6,
-    "max_response_time_ms": 49,
-    "health_score": 100.0,
-    "health_grade": "healthy"
+    "avg_response_time_ms": 485.5,
+    "max_response_time_ms": 604,
+    "health_score": 85.0,
+    "health_grade": "warning"
   },
-  "health_score": 100.0,
-  "health_grade": "healthy",
-  "trend_direction": "stable",
-  "trend_delta": 0.0,
-  "baseline_timestamp": "2026-12-07T19:55:09Z",
-  "warnings": [],
+  "health_score": 85.0,
+  "health_grade": "warning",
+  "trend_direction": "declining",
+  "trend_delta": -15.0,
+  "baseline_timestamp": "2026-12-07T20:13:59Z",
+  "warnings": [
+    "sitemap_coverage regressed",
+    "available page count decreased",
+    "canonical coverage decreased",
+    "JSON-LD coverage decreased",
+    "average response time increased from 20.6ms to 485.5ms"
+  ],
   "page_changes": {},
   "critical_pages": [],
   "warning_pages": [],
-  "status": "ok"
+  "status": "critical"
 }
