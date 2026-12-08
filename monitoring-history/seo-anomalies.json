@@ -1,13 +1,5 @@
 [
   {
-    "timestamp": "2026-11-02T13:52:15Z",
-    "history_points": 30,
-    "persistent_anomaly_count": 0,
-    "transient_signal_count": 0,
-    "anomalies": [],
-    "transient_signals": []
-  },
-  {
     "timestamp": "2026-11-03T13:01:46Z",
     "history_points": 30,
     "persistent_anomaly_count": 0,
@@ -251,6 +243,28 @@
     "persistent_anomaly_count": 0,
     "transient_signal_count": 0,
     "anomalies": [],
+    "transient_signals": []
+  },
+  {
+    "timestamp": "2026-12-08T17:13:18Z",
+    "history_points": 30,
+    "persistent_anomaly_count": 1,
+    "transient_signal_count": 0,
+    "anomalies": [
+      {
+        "id": "/publications/food-infrastructure.html:latency",
+        "severity": "warning",
+        "scope": "page",
+        "path": "/publications/food-infrastructure.html",
+        "metric": "response_time_ms",
+        "values": [
+          63,
+          116,
+          2543
+        ],
+        "message": "Page response time has increased across three consecutive snapshots."
+      }
+    ],
     "transient_signals": []
   }
 ]

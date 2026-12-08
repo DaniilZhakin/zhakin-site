@@ -1,8 +1,22 @@
 {
-  "timestamp": "2026-12-07T17:36:06Z",
+  "timestamp": "2026-12-08T17:13:18Z",
   "history_points": 30,
-  "persistent_anomaly_count": 0,
+  "persistent_anomaly_count": 1,
   "transient_signal_count": 0,
-  "anomalies": [],
+  "anomalies": [
+    {
+      "id": "/publications/food-infrastructure.html:latency",
+      "severity": "warning",
+      "scope": "page",
+      "path": "/publications/food-infrastructure.html",
+      "metric": "response_time_ms",
+      "values": [
+        63,
+        116,
+        2543
+      ],
+      "message": "Page response time has increased across three consecutive snapshots."
+    }
+  ],
   "transient_signals": []
 }
