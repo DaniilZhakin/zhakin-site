@@ -1,13 +1,5 @@
 [
   {
-    "timestamp": "2026-11-03T13:01:46Z",
-    "history_points": 30,
-    "persistent_anomaly_count": 0,
-    "transient_signal_count": 0,
-    "anomalies": [],
-    "transient_signals": []
-  },
-  {
     "timestamp": "2026-11-04T13:17:34Z",
     "history_points": 30,
     "persistent_anomaly_count": 0,
@@ -246,12 +238,50 @@
     "transient_signals": []
   },
   {
-    "timestamp": "2026-12-07T17:36:06Z",
+    "timestamp": "2026-12-08T17:13:18Z",
+    "history_points": 30,
+    "persistent_anomaly_count": 1,
+    "transient_signal_count": 0,
+    "anomalies": [
+      {
+        "id": "/publications/food-infrastructure.html:latency",
+        "severity": "warning",
+        "scope": "page",
+        "path": "/publications/food-infrastructure.html",
+        "metric": "response_time_ms",
+        "values": [
+          63,
+          116,
+          2543
+        ],
+        "message": "Page response time has increased across three consecutive snapshots."
+      }
+    ],
+    "transient_signals": []
+  },
+  {
+    "timestamp": "2026-12-08T17:13:18Z",
     "source_history_points": 30,
-    "incident_count": 0,
-    "new_incident_count": 0,
+    "incident_count": 1,
+    "new_incident_count": 1,
     "resolved_incident_count": 0,
-    "incidents": [],
+    "incidents": [
+      {
+        "id": "page:/publications/food-infrastructure.html",
+        "priority": "P2",
+        "severity": "warning",
+        "scope": "page",
+        "path": "/publications/food-infrastructure.html",
+        "metrics": [
+          "response_time_ms"
+        ],
+        "signal_count": 1,
+        "score": 78,
+        "dedupe_key": "page:/publications/food-infrastructure.html",
+        "recommended_action": "Inspect server timing, page dependencies and recent deployment changes; confirm whether latency persists.",
+        "new": true
+      }
+    ],
     "resolved_dedupe_keys": []
   }
 ]
