@@ -1,9 +1,20 @@
 {
-  "timestamp": "2026-12-07T17:36:06Z",
-  "source_incident_snapshot": "2026-12-07T17:36:06Z",
-  "state": "stable",
-  "active_incident_count": 0,
-  "recovery_plan_count": 0,
+  "timestamp": "2026-12-08T17:13:18Z",
+  "source_incident_snapshot": "2026-12-08T17:13:18Z",
+  "state": "recovery_required",
+  "active_incident_count": 1,
+  "recovery_plan_count": 1,
   "resolved_incident_count": 0,
-  "plans": []
+  "plans": [
+    {
+      "dedupe_key": "page:/publications/food-infrastructure.html",
+      "priority": "P2",
+      "severity": "warning",
+      "scope": "page",
+      "path": "/publications/food-infrastructure.html",
+      "action": "Recover performance for `/publications/food-infrastructure.html`: inspect server timing, page dependencies and recent deployment changes; confirm latency returns toward baseline before closing the incident.",
+      "verification": "Run SEO monitoring, robots/sitemap audit and page-level canonical/indexability checks after remediation.",
+      "status": "new"
+    }
+  ]
 }
