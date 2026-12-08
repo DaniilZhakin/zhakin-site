@@ -5,7 +5,7 @@
 **Date:** 2026-11-30  
 **Repository baseline:** `main` at `f025162dc80e008dc7390e43ded5f807ffb64f66`  
 **Upstream:** UN Comtrade Public API  
-**Current capability:** Contract parser and captured-response integration test only. No UN Comtrade ingestion, persistent trade observations, scheduled collection, or public trade dashboard is enabled.
+**Current capability (2026-12-08):** A bounded, sequential, read-only dry-run collector is implemented in `scripts/collect-un-comtrade-dry-run.cjs`, with captured official Australia 2023 response fixtures and deterministic regression tests. It performs no persistence or publication. PR #212 delivered the collector and was merged after synchronization and successful CI. The separate live smoke workflow in Draft PR #217 remains blocked by HTTP 429 on the first Preview request; no retry, ingestion, ledger, schedule, or public dashboard is enabled.
 
 ## 1. Decision
 
@@ -191,7 +191,9 @@ For all three reporters, metadata and availability returned the same datasetCode
 
 **Interpretation limits:** these are three annual reporter / World / TOTAL aggregate probes, not evidence of complete partner- or commodity-level extraction. The 2023 publication vintages date from 2024 and are not current-to-today observations. Preview values are expressed in current USD, while the source metadata retains reporter currency and conversion factors. Import/export valuation differences (CIF versus FOB) remain material; do not calculate or present an unqualified trade balance from these values.
 
-**Implementation status:** a bounded three-request, sequential, read-only dry-run collector and exact SDK-compatible URL assertions are under review in Draft PR #212. That branch is not part of `main`; it does not write a ledger, modify published observations, schedule collection or enable a dashboard. A captured-response regression test is being completed and must pass CI after the branch is synchronized with `main`.
+**Implementation status (updated 2026-12-08):** the bounded three-request, sequential, read-only collector, exact SDK-compatible URL assertions, and captured official Australia 2023 response fixture were delivered by PR #212. GitHub confirms PR #212 was merged; its reported CI run #265 passed both `valuation-calculator` and `analytical-source-smoke`, including the collector tests. The collector remains a dry-run only: it does not write a ledger, modify published observations, schedule collection, or enable a dashboard.
+
+A separate bounded live smoke attempt is tracked in Draft PR #217. Its deterministic collector tests passed 10/10, but the live step failed at the first Preview request with HTTP 429. The workflow correctly stopped without retrying; no candidate was collected and no writes or publication occurred. This is an API rate-limit block, not a successful live validation. Do not rerun until a permitted request window or approved access route is established.
 
 
 ## 7. Pipeline boundaries
@@ -225,14 +227,14 @@ Each stage must have a separately testable contract. The fetch layer must not wr
 
 ## 9. Implementation phases and acceptance gates
 
-### Phase A — Coverage and contract (next)
+### Phase A — Coverage and contract (partially completed; further scope required)
 - Build a read-only query matrix for a small candidate set.
 - Confirm monthly versus annual availability, classifications, flows, currency, valuation and record-count behavior.
 - Produce a machine-readable coverage report; no production writes.
 
 **Gate A:** every candidate query has matching Preview / metadata / availability evidence, documented pagination semantics, and a declared completeness boundary.
 
-### Phase B — Dry-run collector
+### Phase B — Dry-run collector (implemented in bounded form; live smoke blocked)
 - Implement a separate collector with request budget and retry policy.
 - Capture raw response fixtures (redacted only if necessary; public trade data itself is not private).
 - Validate every candidate using the existing pure parser or a versioned extension.
@@ -266,4 +268,4 @@ Each stage must have a separately testable contract. The fetch layer must not wr
 
 This document does not enable ingestion, scheduling, storage, or publication. It does not assert that a candidate country / commodity query is available, complete, or current. It defines the evidence required before implementation proceeds.
 
-**Current status:** parser validated against captured official AUS 2023 responses; production trade pipeline remains not implemented. The next safe action is Phase A coverage study.
+**Current status (2026-12-08):** parser and bounded collector are validated against captured official AUS 2023 responses; PR #212 is merged and its deterministic CI passed. The live Preview smoke remains unverified because GitHub-hosted execution received HTTP 429. Phase A has a limited reporter/period evidence set, not a production coverage matrix. No append-only ledger, scheduled ingestion, current-view projection, or public dashboard is implemented. The next safe action is to complete the documented coverage and access/quota assessment, then obtain a successful, explicitly bounded live dry-run before proposing any persistence or publication stage.
