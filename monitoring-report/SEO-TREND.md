@@ -1,10 +1,10 @@
 # SEO 3.1 — Health & Trend Intelligence
 
-Snapshot: `2026-12-08T07:43:27Z`
+Snapshot: `2026-12-08T17:13:18Z`
 History points: **30**
-Status: **OK**
-Health score: **100.0/100 (HEALTHY)**
-Trend: **STABLE** (+0.0)
+Status: **WARNING**
+Health score: **96.0/100 (HEALTHY)**
+Trend: **DECLINING** (-4.0)
 
 ## Current signals
 
@@ -17,15 +17,17 @@ Trend: **STABLE** (+0.0)
 - `canonical_ok_pages`: **48**
 - `jsonld_pages`: **48**
 - `noindex_pages`: **0**
-- `avg_response_time_ms`: **256.3**
-- `max_response_time_ms`: **942**
-- `health_score`: **100.0**
+- `avg_response_time_ms`: **527.9**
+- `max_response_time_ms`: **2543**
+- `health_score`: **96.0**
 - `health_grade`: **healthy**
 
 ## Page-level intelligence
 
-No page-level change detected.
+### `/publications/food-infrastructure.html`
+- response_time_ms: 116 -> 2543
 
 ## Anomaly detection
 
-No regression detected.
+- average response time increased from 256.3ms to 527.9ms
+- page-level change: /publications/food-infrastructure.html
