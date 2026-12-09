@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-09T09:50:23Z",
+  "timestamp": "2026-12-09T12:19:35Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -7,31 +7,36 @@
     "sitemap_unique": true,
     "required_pages": 48,
     "sitemap_coverage": true,
-    "available_pages": 48,
-    "canonical_ok_pages": 48,
-    "jsonld_pages": 48,
+    "available_pages": 47,
+    "canonical_ok_pages": 47,
+    "jsonld_pages": 47,
     "noindex_pages": 0,
-    "avg_response_time_ms": 197.6,
-    "max_response_time_ms": 1684,
-    "health_score": 99.0,
+    "avg_response_time_ms": 251.0,
+    "max_response_time_ms": 719,
+    "health_score": 94.1,
     "health_grade": "healthy"
   },
-  "health_score": 99.0,
+  "health_score": 94.1,
   "health_grade": "healthy",
-  "trend_direction": "improving",
-  "trend_delta": 2.0,
-  "baseline_timestamp": "2026-12-08T17:13:18Z",
+  "trend_direction": "declining",
+  "trend_delta": -5.9,
+  "baseline_timestamp": "2026-12-09T09:50:23Z",
   "warnings": [
-    "page-level change: /publications/ai-infrastructure.html"
+    "available page count decreased",
+    "canonical coverage decreased",
+    "JSON-LD coverage decreased",
+    "critical page regression: /publications/machiavelli-to-hobbes-state-security.html"
   ],
   "page_changes": {
-    "/publications/ai-infrastructure.html": [
-      "response_time_ms: 511 -> 1684"
+    "/publications/machiavelli-to-hobbes-state-security.html": [
+      "available: True -> False",
+      "canonical_ok: True -> False",
+      "jsonld: True -> False"
     ]
   },
-  "critical_pages": [],
-  "warning_pages": [
-    "/publications/ai-infrastructure.html"
+  "critical_pages": [
+    "/publications/machiavelli-to-hobbes-state-security.html"
   ],
-  "status": "warning"
+  "warning_pages": [],
+  "status": "critical"
 }
