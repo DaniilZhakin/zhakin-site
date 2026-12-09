@@ -14,7 +14,7 @@ const MAX_FETCH_ATTEMPTS = 3;
 
 function retryDelayMs(response, attempt) {
   const retryAfter = response?.headers?.get?.('retry-after');
-  const seconds = Number(retryAfter);
+  const seconds = retryAfter == null || String(retryAfter).trim() === '' ? Number.NaN : Number(retryAfter);
   if (Number.isFinite(seconds) && seconds >= 0) return Math.min(seconds * 1000, 30000);
   return Math.min(1000 * (2 ** attempt), 8000);
 }
