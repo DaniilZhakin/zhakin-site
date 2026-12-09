@@ -165,7 +165,7 @@ async function fetchText(url) {
       const detail = await response.text().catch(() => '');
       lastError = new Error(
         'Source request failed (' + response.status + ' ' + response.statusText + '): ' + url +
-        (detail ? ' — ' + detail.slice(0, 240).replace(/\\s+/g, ' ') : '')
+        (detail ? ' — ' + detail.slice(0, 240).replace(/\s+/g, ' ') : '')
       );
       if (!retryable || attempt === MAX_FETCH_ATTEMPTS - 1) throw lastError;
     } catch (error) {
