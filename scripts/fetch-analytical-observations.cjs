@@ -9,7 +9,15 @@ const OUTPUT = path.join(ROOT, 'data/analytical-monitoring/observations.json');
 const CBR_URL = 'https://www.cbr.ru/scripts/XML_daily.asp';
 const WORLD_BANK_COUNTRIES = ['USA', 'CHN', 'DEU', 'JPN', 'KOR', 'GBR', 'FRA', 'RUS'];
 const WORLD_BANK_URL = 'https://api.worldbank.org/v2/country/' + WORLD_BANK_COUNTRIES.join(';') + '/indicator/GB.XPD.RSDV.GD.ZS?format=json&date=2015:2025&per_page=200';
-const TIMEOUT_MS = 15000;
+const TIMEOUT_MS = 30000;
+const MAX_FETCH_ATTEMPTS = 3;
+
+function retryDelayMs(response, attempt) {
+  const retryAfter = response?.headers?.get?.('retry-after');
+  const seconds = retryAfter == null || String(retryAfter).trim() === '' ? Number.NaN : Number(retryAfter);
+  if (Number.isFinite(seconds) && seconds >= 0) return Math.min(seconds * 1000, 30000);
+  return Math.min(1000 * (2 ** attempt), 8000);
+}
 
 function parseRussianNumber(value) {
   const normalized = String(value ?? '').trim().replace(/\s/g, '').replace(',', '.');
@@ -143,12 +151,37 @@ function parseWorldBankComparisonJson(payload, retrievedAt) {
 }
 
 async function fetchText(url) {
-  const response = await fetch(url, {
-    headers: { 'user-agent': 'ZHAKIN-TEAM-Analytical-Monitoring/1.0', accept: 'application/xml, application/json' },
-    signal: AbortSignal.timeout(TIMEOUT_MS)
-  });
-  if (!response.ok) throw new Error('Source request failed (' + response.status + '): ' + url);
-  return response.text();
+  let lastError;
+  for (let attempt = 0; attempt < MAX_FETCH_ATTEMPTS; attempt += 1) {
+    let response;
+    try {
+      response = await fetch(url, {
+        headers: { 'user-agent': 'ZHAKIN-TEAM-Analytical-Monitoring/1.0', accept: 'application/xml, application/json' },
+        signal: AbortSignal.timeout(TIMEOUT_MS)
+      });
+      if (response.ok) return await response.text();
+
+      const retryable = response.status === 408 || response.status === 429 || response.status >= 500;
+      const detail = await response.text().catch(() => '');
+      lastError = new Error(
+        'Source request failed (' + response.status + ' ' + response.statusText + '): ' + url +
+        (detail ? ' — ' + detail.slice(0, 240).replace(/\s+/g, ' ') : '')
+      );
+      if (!retryable || attempt === MAX_FETCH_ATTEMPTS - 1) throw lastError;
+    } catch (error) {
+      lastError = error;
+      const status = response?.status;
+      const retryable = !response || status === 408 || status === 429 || status >= 500;
+      if (!retryable || attempt === MAX_FETCH_ATTEMPTS - 1) {
+        throw new Error('Unable to fetch official source after ' + (attempt + 1) + ' attempt(s): ' + url + ' — ' + (error?.message || String(error)));
+      }
+    }
+
+    const delay = retryDelayMs(response, attempt);
+    process.stderr.write('Retrying official source in ' + delay + 'ms (attempt ' + (attempt + 2) + '/' + MAX_FETCH_ATTEMPTS + '): ' + url + '\n');
+    await new Promise(resolve => setTimeout(resolve, delay));
+  }
+  throw new Error('Unable to fetch official source: ' + url + ' — ' + (lastError?.message || 'unknown error'));
 }
 
 async function collectObservations() {
@@ -212,4 +245,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { parseRussianNumber, parseCbrXml, parseWorldBankJson, parseWorldBankComparisonJson, stableObservationSignature, WORLD_BANK_COUNTRIES };
+module.exports = { parseRussianNumber, parseCbrXml, parseWorldBankJson, parseWorldBankComparisonJson, stableObservationSignature, fetchText, WORLD_BANK_COUNTRIES };

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { parseRussianNumber, parseCbrXml, parseWorldBankJson, parseWorldBankComparisonJson, stableObservationSignature } = require('../scripts/fetch-analytical-observations.cjs');
+const { parseRussianNumber, parseCbrXml, parseWorldBankJson, parseWorldBankComparisonJson, stableObservationSignature, fetchText } = require('../scripts/fetch-analytical-observations.cjs');
 
 const retrievedAt = '2026-11-20T13:00:00.000Z';
 
@@ -273,4 +273,17 @@ test('UN Comtrade live AUS 2023 responses pass lossless parser end-to-end', () =
   assert.equal(candidate.sourceVintage.totalRecords, 678496);
   assert.equal(candidate.sourceVintage.datasetChecksum, -1405316983);
   assert.equal(candidate.provenance.publicationDate, '2024-02-07T19:06:37.0133333');
+});
+
+
+test('official source fetch retries HTTP 429 when Retry-After permits an immediate retry', async (t) => {
+  let calls = 0;
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls += 1;
+    if (calls === 1) return new Response('rate limited', { status: 429, headers: { 'retry-after': '0' } });
+    return new Response('<ValCurs />', { status: 200 });
+  });
+  const body = await fetchText('https://official-source.example/data');
+  assert.equal(body, '<ValCurs />');
+  assert.equal(calls, 2);
 });
