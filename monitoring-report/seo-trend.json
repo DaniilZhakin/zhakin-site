@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-09T19:28:28Z",
+  "timestamp": "2026-12-09T21:00:05Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -11,29 +11,19 @@
     "canonical_ok_pages": 48,
     "jsonld_pages": 48,
     "noindex_pages": 0,
-    "avg_response_time_ms": 236.8,
-    "max_response_time_ms": 600,
-    "health_score": 99.0,
+    "avg_response_time_ms": 187.4,
+    "max_response_time_ms": 492,
+    "health_score": 100.0,
     "health_grade": "healthy"
   },
-  "health_score": 99.0,
+  "health_score": 100.0,
   "health_grade": "healthy",
   "trend_direction": "stable",
-  "trend_delta": -0.1,
-  "baseline_timestamp": "2026-12-09T12:19:35Z",
-  "warnings": [
-    "page-level change: /publications/machiavelli-to-hobbes-state-security.html"
-  ],
-  "page_changes": {
-    "/publications/machiavelli-to-hobbes-state-security.html": [
-      "available: False -> True",
-      "canonical_ok: False -> True",
-      "jsonld: False -> True"
-    ]
-  },
+  "trend_delta": 0.0,
+  "baseline_timestamp": "2026-12-09T19:28:28Z",
+  "warnings": [],
+  "page_changes": {},
   "critical_pages": [],
-  "warning_pages": [
-    "/publications/machiavelli-to-hobbes-state-security.html"
-  ],
-  "status": "warning"
+  "warning_pages": [],
+  "status": "ok"
 }
