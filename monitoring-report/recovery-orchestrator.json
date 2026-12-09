@@ -1,19 +1,19 @@
 {
-  "timestamp": "2026-12-08T07:43:10Z",
+  "timestamp": "2026-12-09T09:50:08Z",
   "orchestrator": "SEO Intelligence 3.6.1",
   "state": "RECOVERED",
-  "action": "NONE",
-  "reason": "No active correlated incidents and production verification is healthy.",
-  "incident_snapshot": "2026-12-07T17:36:06Z",
-  "verification_timestamp": "2026-12-07T21:00:52Z",
-  "verification_state": "stable",
-  "fingerprint": "f8587a3407760f17",
+  "action": "RECOVERED",
+  "reason": "Safe repair regenerated deterministic recovery artifacts and production verification passed.",
+  "incident_snapshot": "2026-12-08T17:13:18Z",
+  "verification_timestamp": "2026-12-09T09:50:08Z",
+  "verification_state": "verified",
+  "fingerprint": "66d70c9013a266b3",
   "dry_run": false,
   "state_machine_guard": "ENABLED",
   "recovery_loop_protection": {
     "enabled": true,
     "history_file": "monitoring-history/seo-recovery-history.json",
-    "previous_terminal_state": "RECOVERED"
+    "previous_terminal_state": null
   },
   "safe_repair_policy": {
     "allowed": [
@@ -27,6 +27,19 @@
       "change robots/sitemap production content automatically"
     ]
   },
-  "commands": [],
+  "commands": [
+    {
+      "script": "intelligence/seo-recovery-intelligence.py",
+      "returncode": 0,
+      "stdout": "{\"timestamp\": \"2026-12-08T17:13:18Z\", \"source_incident_snapshot\": \"2026-12-08T17:13:18Z\", \"state\": \"recovery_required\", \"active_incident_count\": 1, \"recovery_plan_count\": 1, \"resolved_incident_count\": 0, \"plans\": [{\"dedupe_key\": \"page:/publications/food-infrastructure.html\", \"priority\": \"P2\", \"severity\": \"warning\", \"scope\": \"page\", \"path\": \"/publications/food-infrastructure.html\", \"action\": \"Recover performance for `/publications/food-infrastructure.html`: inspect server timing, page dependencies and recent deployment changes; confirm latency returns toward baseline before closing the incident.\", \"verification\": \"Run SEO monitoring, robots/sitemap audit and page-level canonical/indexability checks after remediation.\", \"status\": \"new\"}]}",
+      "stderr": ""
+    },
+    {
+      "script": "intelligence/seo-recovery-verification.py",
+      "returncode": 0,
+      "stdout": "{\"timestamp\": \"2026-12-09T09:50:08Z\", \"site\": \"https://xn--80alhhq.xn--p1ai\", \"recovery_state\": \"recovery_required\", \"verification_state\": \"verified\", \"verdict\": \"Recovery verified: production SEO surface is healthy.\", \"checks\": [{\"name\": \"robots.txt\", \"ok\": true, \"response_time_ms\": 416, \"error\": \"\"}, {\"name\": \"sitemap.xml\", \"ok\": true, \"response_time_ms\": 357, \"url_count\": 69, \"error\": \"\"}, {\"name\": \"sitemap coverage\", \"ok\": true, \"missing\": []}, {\"name\": \"page SEO signals\", \"ok\": true, \"failed_pages\": []}], \"failed_check_count\": 0}",
+      "stderr": ""
+    }
+  ],
   "escalation_required": false
 }

@@ -1,13 +1,5 @@
 [
   {
-    "timestamp": "2026-11-29T15:38:12Z",
-    "fingerprint": "f8587a3407760f17",
-    "state": "RECOVERED",
-    "action": "NONE",
-    "escalation_required": false,
-    "dry_run": false
-  },
-  {
     "timestamp": "2026-11-29T15:52:14Z",
     "fingerprint": "f8587a3407760f17",
     "state": "RECOVERED",
@@ -396,6 +388,14 @@
     "fingerprint": "f8587a3407760f17",
     "state": "RECOVERED",
     "action": "NONE",
+    "escalation_required": false,
+    "dry_run": false
+  },
+  {
+    "timestamp": "2026-12-09T09:50:08Z",
+    "fingerprint": "66d70c9013a266b3",
+    "state": "RECOVERED",
+    "action": "RECOVERED",
     "escalation_required": false,
     "dry_run": false
   }
