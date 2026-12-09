@@ -89,7 +89,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add monitoring-report/recovery.json monitoring-report/SEO-RECOVERY.md monitoring-report/recovery-verification.json monitoring-report/SEO-RECOVERY-VERIFICATION.md monitoring-report/recovery-orchestrator.json monitoring-report/SEO-RECOVERY-ORCHESTRATOR.md monitoring-history/seo-recovery-history.json
+          git add monitoring-history/seo-recovery.json monitoring-report/recovery.json monitoring-report/SEO-RECOVERY.md monitoring-report/recovery-verification.json monitoring-report/SEO-RECOVERY-VERIFICATION.md monitoring-report/recovery-orchestrator.json monitoring-report/SEO-RECOVERY-ORCHESTRATOR.md monitoring-history/seo-recovery-history.json
           if git diff --cached --quiet; then
             echo 'No orchestrator report changes to commit.'
           else
