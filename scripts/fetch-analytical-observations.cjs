@@ -245,4 +245,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { parseRussianNumber, parseCbrXml, parseWorldBankJson, parseWorldBankComparisonJson, stableObservationSignature, WORLD_BANK_COUNTRIES };
+module.exports = { parseRussianNumber, parseCbrXml, parseWorldBankJson, parseWorldBankComparisonJson, stableObservationSignature, fetchText, WORLD_BANK_COUNTRIES };
