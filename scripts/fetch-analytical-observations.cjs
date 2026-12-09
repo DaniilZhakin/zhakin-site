@@ -178,7 +178,7 @@ async function fetchText(url) {
     }
 
     const delay = retryDelayMs(response, attempt);
-    process.stderr.write('Retrying official source in ' + delay + 'ms (attempt ' + (attempt + 2) + '/' + MAX_FETCH_ATTEMPTS + '): ' + url + '\\n');
+    process.stderr.write('Retrying official source in ' + delay + 'ms (attempt ' + (attempt + 2) + '/' + MAX_FETCH_ATTEMPTS + '): ' + url + '\n');
     await new Promise(resolve => setTimeout(resolve, delay));
   }
   throw new Error('Unable to fetch official source: ' + url + ' — ' + (lastError?.message || 'unknown error'));
