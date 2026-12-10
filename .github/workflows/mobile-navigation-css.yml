@@ -1,0 +1,31 @@
+name: Mobile navigation CSS safeguards
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "assets/css/style.css"
+      - "tests/mobile-navigation-css.test.cjs"
+      - ".github/workflows/mobile-navigation-css.yml"
+  push:
+    branches: [main]
+    paths:
+      - "assets/css/style.css"
+      - "tests/mobile-navigation-css.test.cjs"
+      - ".github/workflows/mobile-navigation-css.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  mobile-navigation-css:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run mobile navigation CSS regression tests
+        run: node --test tests/mobile-navigation-css.test.cjs
