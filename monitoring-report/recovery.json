@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-09T12:19:35Z",
-  "source_incident_snapshot": "2026-12-09T12:19:35Z",
-  "state": "verification",
+  "timestamp": "2026-12-10T21:25:42Z",
+  "source_incident_snapshot": "2026-12-10T21:25:42Z",
+  "state": "stable",
   "active_incident_count": 0,
   "recovery_plan_count": 0,
-  "resolved_incident_count": 1,
+  "resolved_incident_count": 0,
   "plans": []
 }
