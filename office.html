@@ -44,10 +44,15 @@
     .office-footer{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);color:#829389;font-size:.74rem;line-height:1.8}
     @media(max-width:850px){.office-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.office-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.office-guardrails{grid-template-columns:1fr 1fr}}
     @media(max-width:650px){.office-page{padding:27px 15px 60px}.office-hero{grid-template-columns:1fr;gap:18px}.office-grid,.office-flow,.office-guardrails{grid-template-columns:1fr}.office-section-head{align-items:flex-start;flex-direction:column;gap:5px}.office-topline{align-items:flex-start;flex-direction:column}}
+    .office-skip-link{position:absolute;left:12px;top:12px;z-index:10000;padding:10px 14px;transform:translateY(-160%);border:1px solid var(--of-gold);border-radius:8px;background:var(--of-panel);color:var(--of-text);font-weight:700;text-decoration:none}
+    .office-skip-link:focus{transform:translateY(0);outline:2px solid var(--of-gold);outline-offset:3px}
+    .office-flow{margin:0;padding:0;list-style:none}
+    .office-flow-step{min-width:0}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
+<a class="office-skip-link" href="#office-main">Перейти к основному содержанию</a>
 <header class="site-header">
   <div class="header-container">
     <a class="brand" href="/"><span class="brand-title">ЖАКИН</span><span class="brand-subtitle">ZHAKIN TEAM</span></a>
@@ -57,7 +62,7 @@
     </nav>
   </div>
 </header>
-<main class="office-page">
+<main id="office-main" class="office-page" tabindex="-1">
   <div class="office-topline"><span class="office-eyebrow">ZHAKIN TEAM · GOVERNANCE & OPERATIONS</span><span class="office-state">Концепция интерфейса</span></div>
   <section class="office-hero">
     <div><span class="office-eyebrow">УПРАВЛЕНЧЕСКИЙ КОНТУР</span><h1>Офис управления</h1><p>Единое рабочее пространство для руководства и координаторов: стратегические направления, портфель проектов, поручения, решения, контроль исполнения и измеримые результаты. Офис связывает процессы организации, но не подменяет полномочия ответственных лиц.</p></div>
@@ -77,13 +82,13 @@
   </section>
   <section class="office-section" aria-labelledby="office-process-title">
     <div class="office-section-head"><h2 id="office-process-title">Цикл исполнения поручения</h2><span>Единый стандарт процесса</span></div>
-    <div class="office-flow">
-      <div class="office-flow-step"><b>01 · Основание</b><span>Цель, контекст и полномочия</span></div>
-      <div class="office-flow-step"><b>02 · Назначение</b><span>Ответственный и срок</span></div>
-      <div class="office-flow-step"><b>03 · Исполнение</b><span>Промежуточные этапы и риски</span></div>
-      <div class="office-flow-step"><b>04 · Проверка</b><span>Критерии и доказательства результата</span></div>
-      <div class="office-flow-step"><b>05 · Закрытие</b><span>Подтверждение и запись в журнал</span></div>
-    </div>
+    <ol class="office-flow" aria-label="Пять этапов исполнения поручения">
+      <li class="office-flow-step"><b>01 · Основание</b><span>Цель, контекст и полномочия</span></li>
+      <li class="office-flow-step"><b>02 · Назначение</b><span>Ответственный и срок</span></li>
+      <li class="office-flow-step"><b>03 · Исполнение</b><span>Промежуточные этапы и риски</span></li>
+      <li class="office-flow-step"><b>04 · Проверка</b><span>Критерии и доказательства результата</span></li>
+      <li class="office-flow-step"><b>05 · Закрытие</b><span>Подтверждение и запись в журнал</span></li>
+    </ol>
   </section>
   <section class="office-section" aria-labelledby="office-assistant-title">
     <div class="office-section-head"><h2 id="office-assistant-title">Управленческий помощник</h2><span>Отдельный робот офисного контура</span></div>
