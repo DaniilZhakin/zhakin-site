@@ -1,0 +1,32 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const css = fs.readFileSync('assets/css/style.css', 'utf8');
+const start = css.indexOf('@media (min-width:701px) and (max-width:1000px)');
+assert.notEqual(start, -1, 'tablet navigation media query must exist');
+const end = css.indexOf('\n}', start);
+assert.notEqual(end, -1, 'tablet navigation media query must close');
+const tablet = css.slice(start, end + 2);
+
+test('tablet navigation supports dynamic viewport height with a legacy fallback', () => {
+  const fallback = tablet.indexOf('max-height:calc(100vh - 130px)');
+  const dynamic = tablet.indexOf('max-height:calc(100dvh - 130px)');
+  assert.notEqual(fallback, -1, '100vh fallback is required');
+  assert.ok(dynamic > fallback, '100dvh must override the 100vh fallback');
+});
+
+test('tablet navigation contains overscroll and enables iOS momentum scrolling', () => {
+  assert.match(tablet, /overscroll-behavior:\s*contain\s*;/);
+  assert.match(tablet, /-webkit-overflow-scrolling:\s*touch\s*;/);
+  assert.match(tablet, /overflow-y:\s*auto\s*;/);
+});
+
+test('tablet navigation respects the bottom safe area', () => {
+  assert.match(tablet, /padding:\s*24px\s+24px\s+calc\(24px\s*\+\s*env\(safe-area-inset-bottom,\s*0px\)\)\s*;/);
+});
+
+test('tablet navigation remains hidden until activated', () => {
+  assert.match(tablet, /\.main-navigation\s*\{[\s\S]*?display:\s*none\s*;/);
+  assert.match(tablet, /\.main-navigation\.active\s*\{\s*display:\s*flex\s*;/);
+});
