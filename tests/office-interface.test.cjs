@@ -9,7 +9,7 @@ test('office route is a complete responsive page with canonical and viewport met
   assert.match(html, /<html lang="ru">/);
   assert.match(html, /<meta name="viewport"/);
   assert.match(html, /<link rel="canonical" href="https:\/\/xn--80alhhq\.xn--p1ai\/office\.html"/);
-  assert.match(html, /<main class="office-page">/);
+  assert.match(html, /<main id="office-main" class="office-page" tabindex="-1">/);
   assert.match(html, /@media\(max-width:650px\)/);
 });
 
