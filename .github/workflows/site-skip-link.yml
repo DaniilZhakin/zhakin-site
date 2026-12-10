@@ -1,0 +1,43 @@
+name: Site-wide keyboard skip-link checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "centers/index.html"
+      - "centers/asset-valuation/index.html"
+      - "centers/analytical/index.html"
+      - "intelligence.html"
+      - "projects.html"
+      - "assets/css/style.css"
+      - "tests/site-skip-link.test.cjs"
+      - ".github/workflows/site-skip-link.yml"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "centers/index.html"
+      - "centers/asset-valuation/index.html"
+      - "centers/analytical/index.html"
+      - "intelligence.html"
+      - "projects.html"
+      - "assets/css/style.css"
+      - "tests/site-skip-link.test.cjs"
+      - ".github/workflows/site-skip-link.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  site-skip-link:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run site-wide skip-link regression tests
+        run: node --test tests/site-skip-link.test.cjs
