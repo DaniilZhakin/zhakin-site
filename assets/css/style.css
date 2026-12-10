@@ -166,9 +166,12 @@ p { font-size: calc(18px * var(--zhakin-text-scale)); }
     align-items:flex-start;
     gap:16px;
     max-height:calc(100vh - 130px);
+    max-height:calc(100dvh - 130px);
     overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
     background:#102820;
-    padding:24px;
+    padding:24px 24px calc(24px + env(safe-area-inset-bottom, 0px));
     border:1px solid rgba(212,175,55,.3);
     border-radius:14px;
     box-shadow:0 20px 40px rgba(0,0,0,.35);
@@ -254,7 +257,6 @@ p { font-size: calc(18px * var(--zhakin-text-scale)); }
 .platform-tool-status{margin:0 0 12px;padding:9px 10px;border-left:2px solid #d4af37;background:rgba(212,175,55,.06);color:rgba(244,241,232,.67);font-size:11px;line-height:1.5}
 @media(min-width:701px) and (max-width:980px){.platform-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.platform-tools-section{padding:58px 18px}.platform-tools-grid{grid-template-columns:1fr;gap:13px}.platform-tool-card{padding:22px}.platform-tool-card h3{font-size:20px}}
-
 
 /* Site-wide keyboard skip link for primary page navigation. */
 .site-skip-link{
