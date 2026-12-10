@@ -49,3 +49,17 @@ test('sitemap contains office and asset valuation routes exactly once', () => {
   assert.match(sitemap, /<urlset[^>]+sitemaps\.org\/schemas\/sitemap\/0\.9/);
   assert.match(sitemap, /<\/urlset>/);
 });
+
+
+test('office provides a keyboard skip link to the main content', () => {
+  assert.match(html, /<a class="office-skip-link" href="#office-main">Перейти к основному содержанию<\/a>/);
+  assert.match(html, /<main id="office-main" class="office-page" tabindex="-1">/);
+  assert.match(html, /\.office-skip-link:focus\{[^}]*outline:/);
+});
+
+test('task execution stages use an accessible ordered list with five steps', () => {
+  assert.match(html, /<ol class="office-flow" aria-label="Пять этапов исполнения поручения">/);
+  const flow = html.match(/<ol class="office-flow"[\s\S]*?<\/ol>/)?.[0] || '';
+  assert.equal((flow.match(/<li class="office-flow-step">/g) || []).length, 5);
+  assert.doesNotMatch(flow, /<div class="office-flow-step">/);
+});
