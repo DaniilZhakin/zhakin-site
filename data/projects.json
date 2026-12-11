@@ -1,6 +1,6 @@
 {
   "schema_version": "1.3",
-  "updated_at": "2026-09-14",
+  "updated_at": "2026-12-11",
   "source": "official website project registry",
   "operational_routes": {
     "reception": "/reception.html",
@@ -112,6 +112,25 @@
       ],
       "analytical_links": [],
       "international_link": null,
+      "reception_link": "/reception.html"
+    },
+    {
+      "id": "international-trading-group",
+      "name": "INTERNATIONAL TRADING GROUP",
+      "category": "international-trade",
+      "status": "forming",
+      "description": "Формируемое коммерческое направление ZHAKIN TEAM в сфере международной торговли; первое товарное направление — зерновые и продовольственная продукция.",
+      "page": "/international-trading-group.html",
+      "links": [
+        "/international-trading-group.html",
+        "/international-geography.html",
+        "/publications/grain-global-market.html",
+        "/reception.html"
+      ],
+      "analytical_links": [
+        "/publications/grain-global-market.html"
+      ],
+      "international_link": "/international-geography.html",
       "reception_link": "/reception.html"
     }
   ]
