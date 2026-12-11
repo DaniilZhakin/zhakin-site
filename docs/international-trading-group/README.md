@@ -11,6 +11,7 @@
 3. [Buyer Verification](buyer-verification.md) — проверка покупателя, полномочий, бенефициаров и реальности спроса.
 4. [Deal Economics](deal-economics.md) — экономика сделки, формирование цены, сценарии и критерии go/no-go.
 5. [Trade Compliance](trade-compliance.md) — санкции, экспортный контроль, AML/KYC, товарные и транспортные ограничения.
+6. [Deal Control Workflow](deal-control-workflow.md) — жизненный цикл сделки, контрольные ворота, роли, журнал решений и порядок закрытия.
 
 ## Контрольные правила
 
