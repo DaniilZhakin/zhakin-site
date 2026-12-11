@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-11T03:28:59Z",
+  "timestamp": "2026-12-11T17:39:05Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
-    "sitemap_urls": 69,
+    "sitemap_urls": 70,
     "sitemap_unique": true,
     "required_pages": 48,
     "sitemap_coverage": true,
@@ -11,27 +11,19 @@
     "canonical_ok_pages": 48,
     "jsonld_pages": 48,
     "noindex_pages": 0,
-    "avg_response_time_ms": 238.6,
-    "max_response_time_ms": 1111,
-    "health_score": 99.0,
+    "avg_response_time_ms": 262.3,
+    "max_response_time_ms": 598,
+    "health_score": 100.0,
     "health_grade": "healthy"
   },
-  "health_score": 99.0,
+  "health_score": 100.0,
   "health_grade": "healthy",
   "trend_direction": "stable",
-  "trend_delta": -1.0,
-  "baseline_timestamp": "2026-12-10T23:33:37Z",
-  "warnings": [
-    "page-level change: /"
-  ],
-  "page_changes": {
-    "/": [
-      "response_time_ms: 119 -> 1111"
-    ]
-  },
+  "trend_delta": 0.0,
+  "baseline_timestamp": "2026-12-11T03:28:59Z",
+  "warnings": [],
+  "page_changes": {},
   "critical_pages": [],
-  "warning_pages": [
-    "/"
-  ],
-  "status": "warning"
+  "warning_pages": [],
+  "status": "ok"
 }
