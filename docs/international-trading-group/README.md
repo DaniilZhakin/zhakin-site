@@ -26,6 +26,15 @@
 - Не смешивать коммерческую деятельность ZHAKIN TEAM с деятельностью БФ «УСЕРДИЕ».
 - Любой вывод о санкционной допустимости должен быть подтверждён профильным юристом/комплаенс-специалистом по конкретным юрисдикциям и сторонам сделки.
 
+## INTERNATIONAL TRADE CONTROL CENTER — проектирование
+
+Следующий архитектурный пакет описывает целевую систему управления торговыми операциями. Это проектная документация, а не работающий продукт:
+
+11. [Control Center Architecture](control-center-architecture.md) — модули, сквозной процесс, системные границы и принципы.
+12. [Control Center Data Model](control-center-data-model.md) — логические сущности, доказательства и версионирование.
+13. [Control Center Security & Access](control-center-security-access.md) — классификация данных, роли, технические контроли и go-live gates.
+14. [Control Center MVP & Acceptance](control-center-mvp-acceptance.md) — состав MVP, исключения, этапы и критерии приёмки.
+
 ## Управление документами
 
 Владелец направления: координатор INTERNATIONAL TRADING GROUP.  
