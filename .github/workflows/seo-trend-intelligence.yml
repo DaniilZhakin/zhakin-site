@@ -26,6 +26,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Test homepage latency confirmation
+        run: python -m unittest discover -s tests -p 'test_seo_latency_confirmation.py' -v
+
       - name: Analyze production trends
         shell: bash
         env:
