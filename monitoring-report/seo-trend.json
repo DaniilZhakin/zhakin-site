@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T18:23:48Z",
+  "timestamp": "2026-12-11T18:55:13Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -11,19 +11,33 @@
     "canonical_ok_pages": 48,
     "jsonld_pages": 48,
     "noindex_pages": 0,
-    "avg_response_time_ms": 194.6,
-    "max_response_time_ms": 518,
-    "health_score": 100.0,
+    "avg_response_time_ms": 527.2,
+    "max_response_time_ms": 5031,
+    "health_score": 95.0,
     "health_grade": "healthy"
   },
-  "health_score": 100.0,
+  "health_score": 95.0,
   "health_grade": "healthy",
-  "trend_direction": "stable",
-  "trend_delta": 0.0,
-  "baseline_timestamp": "2026-12-11T17:39:05Z",
-  "warnings": [],
-  "page_changes": {},
+  "trend_direction": "declining",
+  "trend_delta": -5.0,
+  "baseline_timestamp": "2026-12-11T18:23:48Z",
+  "warnings": [
+    "average response time increased from 194.6ms to 527.2ms",
+    "page-level change: /publications.html",
+    "page-level change: /publications/economy-growth-living-standards.html"
+  ],
+  "page_changes": {
+    "/publications.html": [
+      "response_time_ms: 113 -> 5031"
+    ],
+    "/publications/economy-growth-living-standards.html": [
+      "response_time_ms: 154 -> 3024"
+    ]
+  },
   "critical_pages": [],
-  "warning_pages": [],
-  "status": "ok"
+  "warning_pages": [
+    "/publications.html",
+    "/publications/economy-growth-living-standards.html"
+  ],
+  "status": "warning"
 }
