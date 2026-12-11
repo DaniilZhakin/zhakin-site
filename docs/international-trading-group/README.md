@@ -13,7 +13,7 @@
 5. [Deal Intake Template](deal-intake-template.md) — единая карточка первичного запроса и решение о допуске к проработке.
 6. [Deal Economics](deal-economics.md) — экономика сделки, формирование цены, сценарии и критерии go/no-go.
 7. [Trade Compliance](trade-compliance.md) — санкции, экспортный контроль, AML/KYC, товарные и транспортные ограничения.
-8. [Deal Control Workflow](deal-control-workflow.md) — жизненный цикл сделки, контрольные ворота, роли, журнал решений и порядок закрытия.
+8. [Deal Control Workflow](deal-control-workflow.md) — жизненный цикл сделки, контрольные ворота, роли, журнал решений и порядок закрытия.\n9. [Supplier Intelligence Database](supplier-intelligence-database.md) — модель данных, доказательная база и статусы проверки поставщиков.\n10. [Financial Deal Calculator](financial-deal-calculator.md) — функциональная спецификация расчёта маржи, денежных потоков, валютных рисков и сценариев.
 
 ## Контрольные правила
 
