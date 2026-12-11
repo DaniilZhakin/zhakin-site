@@ -25,7 +25,7 @@ class ConfirmHomeLatencyTests(unittest.TestCase):
         self.assertEqual(effective, 1280)
         self.assertEqual(samples, [1111, 1280, 1340])
 
-    def test_failed_confirmation_request_does_not_crash_monitor(self):
+    def test_one_failed_confirmation_preserves_initial_anomaly(self):
         values = iter([RuntimeError('network'), 500])
         def sample():
             value = next(values)
@@ -33,8 +33,15 @@ class ConfirmHomeLatencyTests(unittest.TestCase):
                 raise value
             return value
         effective, samples = confirm_home_latency(1111, sample)
-        self.assertEqual(effective, 806)
+        self.assertEqual(effective, 1111)
         self.assertEqual(samples, [1111, 500])
+
+    def test_both_failed_confirmations_preserve_initial_anomaly(self):
+        def fail():
+            raise RuntimeError('network')
+        effective, samples = confirm_home_latency(1111, fail)
+        self.assertEqual(effective, 1111)
+        self.assertEqual(samples, [1111])
 
 
 if __name__ == '__main__':
