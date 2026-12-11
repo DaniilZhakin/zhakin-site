@@ -26,6 +26,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Test homepage latency confirmation
+        run: python -m unittest discover -s tests -p 'test_seo_latency_confirmation.py' -v
+
       - name: Analyze production trends
         shell: bash
         env:
@@ -35,9 +38,11 @@ jobs:
           mkdir -p monitoring-history monitoring-report
 
           python - <<'PY'
-          import json, re, subprocess, time
+          import json, re, subprocess, time, sys
           from pathlib import Path
           from statistics import mean
+          sys.path.insert(0, 'scripts')
+          from seo_latency_confirmation import confirm_home_latency
           from urllib.parse import urljoin
 
           site = 'https://xn--80alhhq.xn--p1ai'
@@ -125,12 +130,21 @@ jobs:
           for path in required:
               url = urljoin(site, path)
               headers, html, elapsed, err = fetch(url)
+              latency_samples = [elapsed]
+              if path == '/' and html and elapsed >= 1000:
+                  def sample_home_latency():
+                      _, sample_html, sample_ms, sample_error = fetch(url)
+                      if sample_error or not sample_html:
+                          raise RuntimeError(sample_error or 'empty homepage response')
+                      return sample_ms
+                  elapsed, latency_samples = confirm_home_latency(elapsed, sample_home_latency)
               canonical = re.findall(r'<link\b(?=[^>]*\brel=["\']canonical["\'])(?=[^>]*\bhref=["\']([^"\']+))[^>]*>', html, flags=re.I)
               header_noindex = bool(re.search(r'^X-Robots-Tag:\s*.*noindex', headers, flags=re.I|re.M))
               html_noindex = bool(re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', html, flags=re.I))
               snapshot['pages'][path] = {
                   'available': bool(html),
                   'response_time_ms': elapsed,
+                  **({'response_time_samples_ms': latency_samples} if path == '/' else {}),
                   'canonical_ok': bool(canonical and canonical[0].rstrip('/') == url.rstrip('/')),
                   'noindex': header_noindex or html_noindex,
                   'x_robots_tag': header_noindex,
