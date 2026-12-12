@@ -49,7 +49,7 @@ jobs:
           site = 'https://xn--80alhhq.xn--p1ai'
           core_paths = [
               '/', '/about.html', '/projects.html', '/publications.html',
-              '/reception.html', '/institutional.html', '/intelligence.html',
+              '/reception.html', '/institutional.html', '/intelligence.html', '/international-trading-group.html',
           ]
           publication_paths = sorted({
               url.replace(site, '', 1)
@@ -70,7 +70,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          files=(index.html about.html projects.html publications.html reception.html publications/*.html)
+          files=(index.html about.html projects.html publications.html reception.html international-trading-group.html publications/*.html)
           for file in "${files[@]}"; do
             test -f "$file"
             grep -q 'rel="canonical"' "$file" || { echo "Missing canonical: $file"; exit 1; }
@@ -97,6 +97,10 @@ jobs:
               fi
             fi
           done
+          if ! grep -q '"@type":"WebPage"' international-trading-group.html || ! grep -q '#website' international-trading-group.html || ! grep -q '#zhakin-team' international-trading-group.html; then
+            echo 'Missing INTERNATIONAL TRADING GROUP WebPage/website/brand graph signal'
+            exit 1
+          fi
           echo 'Authority graph anchors/signals OK'
 
       - name: Validate publication catalog integrity
