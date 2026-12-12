@@ -257,7 +257,7 @@ class GeographyScreeningReferenceTests(unittest.TestCase):
         self.assertEqual(second[0], "REPLAY")
 
     def test_018_block_survives_dependency_failure(self):
-        s = make_snapshot([{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}])
+        s = make_snapshot([{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}], deal_exclusions=["IR"])
         self.assertEqual(screen_deal(s, POLICY, dependency_error=True)["status"], "FAIL")
 
     def test_019_duplicate_event_is_idempotent(self):
