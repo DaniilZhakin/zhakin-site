@@ -1,7 +1,7 @@
 # Geography Screening Service — серверная спецификация
 
 **Документ:** ITG-GEO-SVC-001  
-**Версия:** 0.2 · 12 декабря 2026 года  
+**Версия:** 0.3 · 12 декабря 2026 года  
 **Статус:** проектная техническая спецификация; реализация отсутствует.  
 **Связанные документы:** ITG-GEO-001, Control Center Architecture, Control Center Data Model, Control Center Security & Access.
 
