@@ -115,6 +115,8 @@ def validate_clearance(result, snapshot, policy, now=None):
     now = now or datetime.now(timezone.utc)
     if result.get("status") != "PASS":
         return False
+    if result.get("deal_id") != snapshot.get("deal_id"):
+        return False
     if result.get("deal_version_id") != snapshot.get("deal_version_id"):
         return False
     if result.get("snapshot_hash") != snapshot.get("snapshot_hash"):
@@ -314,6 +316,16 @@ class GeographyScreeningReferenceTests(unittest.TestCase):
         result = screen_deal(s, POLICY)
         self.assertEqual(result["status"], "HOLD")
         self.assertIn("DEAL_EXCLUSION_UNRESOLVED:UNKNOWN_GEO_IDENTIFIER", result["reason_codes"])
+
+    def test_026_clearance_cannot_be_reused_across_deals(self):
+        original = make_snapshot()
+        result = screen_deal(original, POLICY)
+        other_deal_same_version_and_hash = make_snapshot(
+            deal_id="TEST-DEAL-OTHER",
+            deal_version_id=original["deal_version_id"],
+            snapshot_hash=original["snapshot_hash"],
+        )
+        self.assertFalse(validate_clearance(result, other_deal_same_version_and_hash, POLICY))
 
 
 
