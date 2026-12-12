@@ -1,0 +1,26 @@
+name: Trade Geography Reference Tests
+
+on:
+  pull_request:
+    paths:
+      - 'tests/test_geography_screening_reference.py'
+      - 'docs/international-trading-group/geography-screening-*.md'
+      - '.github/workflows/trade-geography-reference-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference-tests:
+    name: Synthetic geography screening tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run synthetic reference tests
+        run: python -m unittest discover -s tests -p 'test_geography_screening_reference.py' -v
