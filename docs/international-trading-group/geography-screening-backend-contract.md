@@ -320,3 +320,31 @@ Before production:
 - obtain written business, security, and compliance sign-off.
 
 **Current implementation status: BACKEND NOT IMPLEMENTED.** This contract is a design artifact only. No endpoint, database, adapter, authentication/authorization flow, queue, or operational screening capability is claimed to exist.
+
+## 14. Machine-readable contract package
+
+The following artifacts are maintained alongside this design contract:
+
+| Artifact | Path | Purpose |
+|---|---|---|
+| OpenAPI 3.1 | `openapi/geography-screening.openapi.yaml` | Internal API paths, operations, headers, request/response schemas, status codes and security scheme |
+| Deal Snapshot JSON Schema | `schemas/deal-snapshot.schema.json` | Immutable authoritative DealVersion shape, including deal-version-scoped exclusions |
+| Clearance Binding JSON Schema | `schemas/clearance-binding.schema.json` | Immutable decision identity and freshness/version binding |
+| Synthetic contract fixtures | `fixtures/geography-screening-contract-fixtures.json` | Positive, negative, replay, fail-closed and deal-scope examples |
+
+The OpenAPI server URL and schema identifiers use reserved placeholder domains and are not deployed service addresses. Replace them only after environment ownership, DNS, TLS, gateway and service discovery have been formally approved.
+
+The JSON files are parsed and checked by `tests/test_geography_screening_contract_artifacts.py`. Those checks validate artifact structure and selected invariants; they are **not** a full JSON Schema validator, OpenAPI conformance validator, API test, or backend integration test. Before implementation, add standards-compliant OpenAPI/JSON Schema linting and runtime contract tests to the build.
+
+### Fixture interpretation
+
+- FIX-001 demonstrates a deal-version-local exclusion and an expected FAIL for that deal version only.
+- FIX-002 deliberately does not prescribe PASS: Iran resolves to canonical IR in the shared registry, then the deal's ordinary market policy and independent legal/compliance gates must be evaluated.
+- FIX-003 demonstrates fail-closed HOLD for an unresolved exclusion reference.
+- FIX-004 rejects client attempts to inject deal exclusions or policy versions.
+- FIX-005 proves that coincidentally equal version identifiers and hashes cannot make a clearance portable across deals.
+- FIX-006 and FIX-007 cover dependency failure and idempotency conflict.
+
+All identifiers, hashes, timestamps and examples are synthetic. They are not live counterparties, transactions, legal findings, or screening evidence.
+
+**Implementation boundary remains unchanged: BACKEND NOT IMPLEMENTED.**
