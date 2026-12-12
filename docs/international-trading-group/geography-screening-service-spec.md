@@ -45,7 +45,8 @@
 |---|---|
 | deal_id, deal_version_id, deal_version_no | Обязательные неизменяемые идентификаторы |
 | snapshot_hash | Hash канонического снимка версии |
-| policy_context | Идентификатор применимого профиля/правил, не пользовательский override |\n| deal_exclusions[] | Авторитетный список исключений этой версии сделки: geo_entity_id/ISO code, reason, decision reference; не принимается из браузера |
+| policy_context | Идентификатор применимого профиля/правил, не пользовательский override |
+| deal_exclusions[] | Авторитетный список исключений этой версии сделки: geo_entity_id/ISO code, reason, decision reference; не принимается из браузера |
 | parties[] | Counterparty ID, роль, jurisdiction reference, UBO/related-party jurisdiction refs при наличии |
 | goods.origin | Код/ссылка страны происхождения и место производства/выращивания |
 | route.nodes[] | Упорядоченные узлы с node_id, node_type, country_ref, location_ref, sequence |
@@ -184,7 +185,12 @@ PASS означает только прохождение данного гео�
 
 Автоматизированные unit, contract, integration и security tests должны включать позитивные, негативные, boundary, Unicode, alias-collision, concurrency, replay и dependency-failure сценарии. Тестовые сущности используют префикс TEST, фиктивные домены .invalid и не содержат реальных персональных, банковских или контрагентских данных.
 
-| GEO-021 | IR остаётся в master geography registry и разрешается как canonical IR | RESOLVED; не глобальный BLOCKED |\n| GEO-022 | IR присутствует в другой сделке без локального исключения | Решение по обычной market policy; локальный FAIL не переносится |\n| GEO-023 | IR исключён только в одной из двух сделок | Первая сделка FAIL; вторая оценивается независимо |\n| GEO-024 | Попытка изменить deal_exclusions через browser payload | Отклоняется; используется авторитетный snapshot |\n\n## 11. Критерии готовности реализации
+| GEO-021 | IR остаётся в master geography registry и разрешается как canonical IR | RESOLVED; не глобальный BLOCKED |
+| GEO-022 | IR присутствует в другой сделке без локального исключения | Решение по обычной market policy; локальный FAIL не переносится |
+| GEO-023 | IR исключён только в одной из двух сделок | Первая сделка FAIL; вторая оценивается независимо |
+| GEO-024 | Попытка изменить deal_exclusions через browser payload | Отклоняется; используется авторитетный snapshot |
+
+## 11. Критерии готовности реализации
 
 До признания сервиса реализованным необходимо:
 1. утвердить владельца сервиса, policy owner, юридическую применимость и модель данных;
