@@ -82,7 +82,7 @@ class GeographyContractArtifactTests(unittest.TestCase):
         self.assertIn("ScreeningCreateRequest:", self.openapi)
         self.assertIn("additionalProperties: false", self.openapi)
         self.assertIn("BACKEND NOT IMPLEMENTED", self.openapi)
-        self.assertIn("202:", self.openapi)
+        self.assertIn("'202':", self.openapi)
 
 
 if __name__ == "__main__":
