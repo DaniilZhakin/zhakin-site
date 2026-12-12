@@ -1,64 +1,53 @@
 # ITG-GEO-TEST-REPORT-001 — отчёт синтетического прогона
 
 **Дата:** 12 декабря 2026 года  
-**Статус:** PREVIOUS MODEL — 20/20 PASS; SCOPED-EXCLUSION REVISION — TEST PENDING  
+**Статус:** PREVIOUS MODEL — GitHub Actions CI SUCCESS, 20/20; DEAL-SCOPED REVISION — 24 tests, first run 23/24, fixture corrected, rerun pending.  
 **Репозиторий:** DaniilZhakin/zhakin-site  
-**Ветка:** feature/trade-control-center-prototype  
-**Коммит с тестовой моделью:** 99d4f5662d83e85033f4de9feafc894f0c6c1eea  
-**Среда исполнения:** Python 3.13.5, локальный изолированный runtime  
-**Набор:** tests/international-trading-group/test_geography_screening_reference.py
+**Базовый успешный прогон:** feature/trade-control-center-prototype / Draft PR #226. Исправленная модель — Draft PR #228.  
+**Проверенный PR merge commit:** 590f8b358963672257d90ac4f5a249c4f044af8f  
+**Workflow run:** 49001063674 · run #8  
+**Job:** Synthetic geography screening tests · job ID 150717684108  
+**Тестовый файл:** tests/test_geography_screening_reference.py  
+**Среда CI:** GitHub-hosted Ubuntu 26.04 · Python 3.12.16
 
 ## 1. Результат
 
-Выполнено 20 тестов; 20 завершились успешно, 0 failures, 0 errors. Время локального прогона — менее 0,01 секунды.
+GitHub Actions завершил workflow со статусом SUCCESS. Выполнено 20 тестовых методов; 20 завершились успешно, 0 failures, 0 errors. Шаг Run synthetic reference tests завершился success; вывод: Ran 20 tests ... OK.
 
 | Группа | Проверки | Результат |
 |---|---|---|
-| Жёсткая блокировка IR и BLOCKED | GEO-001…GEO-006 | 6/6 PASS |
+| Previous model: global IR block + BLOCKED | GEO-001…GEO-006 | 6/6 PASS |
 | Неопределённость и полнота маршрута | GEO-007…GEO-011 | 5/5 PASS |
-| Версии, snapshot и evidence | GEO-012…GEO-014 | 3/3 PASS |
+| Версии, snapshot и expiry | GEO-012…GEO-014 | 3/3 PASS |
 | Положительный контрольный сценарий | GEO-015 | 1/1 PASS |
-| Caller override | GEO-016 | 1/1 PASS |
+| Caller payload allowlist | GEO-016 | 1/1 PASS |
 | Idempotency key | GEO-017 | 1/1 PASS |
 | Сохранение FAIL при сбое зависимости | GEO-018 | 1/1 PASS |
 | Повторная доставка события | GEO-019 | 1/1 PASS |
-| Обнаружение изменения audit payload | GEO-020 | 1/1 PASS |
+| Целостность audit hash chain | GEO-020 | 1/1 PASS |
 
 ## 2. Интерпретация
 
-Reference model демонстрирует ожидаемые базовые инварианты на синтетических входных данных: достоверный BLOCKED имеет приоритет над HOLD; неизвестность и неполнота не дают PASS; clearance связан с версией сделки и snapshot hash; повторные ключи/события обрабатываются идемпотентно в пределах модели.
+Синтетическая reference model демонстрирует ожидаемые базовые инварианты: достоверный BLOCKED имеет приоритет над HOLD; неизвестность и неполнота не дают PASS; clearance связан с версией сделки и snapshot hash; caller payload ограничен allowlist полей; повторные ключи/события обрабатываются идемпотентно; изменение audit payload выявляется hash-chain проверкой.
 
-## 3. Существенные ограничения
+## 3. Границы результата
 
-Этот прогон НЕ является приёмкой backend и не подтверждает промышленную готовность:
+Успешный CI подтверждает только корректное выполнение синтетической reference model. Он НЕ является приёмкой backend и не подтверждает промышленную готовность:
 
 1. Модель работает в памяти процесса; постоянного хранилища, транзакций и конкурентного доступа нет.
-2. Географический справочник и alias set — минимальные искусственные fixtures, не официальный ISO-реестр и не санкционный/юридический список.
-3. GEO-016 проверяет защитную реакцию модели на запрещённые caller fields, но не реальный HTTP/API gateway, аутентификацию или авторизацию.
+2. Географический справочник и alias set — искусственные TEST fixtures, не официальный ISO-реестр и не санкционный/юридический список.
+3. GEO-016 проверяет допустимые поля request payload, но не реальный HTTP/API gateway, аутентификацию или авторизацию.
 4. GEO-017 и GEO-019 проверяют логику в памяти, но не distributed idempotency, очереди, retry или race conditions.
-5. GEO-020 проверяет изменение SHA-256 от payload, но не append-only storage, hash chain, подпись, WORM-хранилище или независимую проверку журнала.
-6. GEO-011 и GEO-018 моделируют отказ зависимости на уровне функции, а не реальный fault injection в распределённой системе.
+5. GEO-020 проверяет hash chain в памяти, но не append-only storage, WORM-хранилище, подпись или независимую проверку журнала.
+6. GEO-011 и GEO-018 моделируют отказ зависимости на уровне функции, а не fault injection в распределённой системе.
 7. Не выполнены contract, integration, concurrency, penetration, privacy, legal или independent security tests.
 
-**Вывод:** результат 20/20 PASS относится только к локальной синтетической reference model. Статус backend остаётся **NOT IMPLEMENTED**; полная программа приёмки остаётся OPEN.
+**Вывод:** GEO-001…GEO-020 пройдены на уровне синтетической reference model в CI. Статус backend остаётся NOT IMPLEMENTED; полная программа приёмки остаётся OPEN.
 
-## 4. Следующий этап
+## 4. Исправление deal-scoped revision\n\n- Глобальная блокировка IR удалена: IR / IRN / 364 и aliases сохраняются в master geography registry как canonical IR / RESOLVED.\n- Исключение хранится в deal_exclusions конкретной immutable deal version; только совпадение в этой сделке даёт FAIL. Другие сделки проходят собственную market policy.\n- В первом CI-прогоне новой модели (run #10, commit 5992ac17ead9d32af797dc8544ad04703fa723ee) завершились успешно 23 из 24 тестов. Единственный сбой GEO-018 вызван старой фикстурой без deal_exclusions. Фикстура исправлена в текущей ветке; повторный CI-прогон ещё не получен.\n- В тест test_023 добавлена проверка той же IR географии во второй сделке: без локального исключения она получает HOLD по синтетической market policy, а не FAIL от чужой сделки. Отдельная контрольная сделка с APPROVED тестовыми странами получает PASS.\n\n## 5. Следующий этап
 
 1. Провести независимый code review reference model и согласовать семантику с ITG-GEO-SVC-001.
-2. Разделить чистую доменную логику, API contract и persistence boundaries.
-3. Спроектировать contract tests для Deal Snapshot Adapter и clearance validation.
+2. Спроектировать contract tests для Deal Snapshot Adapter и clearance validation.
+3. Отдельно определить persistent idempotency, event delivery, audit storage и concurrency tests.
 4. После утверждения владельцами сервиса/политики — реализовать минимальный backend prototype в изолированной ветке.
 5. Не подключать реальные источники, контрагентские данные или production до отдельного security/privacy/legal approval.
-
-
-## Дополнение 12 декабря 2026 года — область действия географического исключения
-
-Предыдущая версия reference model содержала глобальную блокировку IR. Это не соответствует требованию проекта. Исправление вынесено в отдельную ветку: IR/IRN/364 и aliases остаются в общем географическом справочнике; исключение задаётся только в deal_exclusions конкретной версии сделки. До повторного запуска расширенных тестов прежний результат 20/20 не подтверждает новую модель.
-
-
-## Промежуточный CI-прогон исправленной модели
-
-- GitHub Actions run #10, commit 5992ac17ead9d32af797dc8544ad04703fa723ee: 23 из 24 тестов прошли.
-- Единственный сбой — GEO-018 reference test использовал старое ожидание глобальной блокировки IR без deal_exclusions. Это устаревшая фикстура, а не основание возвращать глобальный запрет.
-- Фикстура исправлена: сценарий устойчивости FAIL при недоступности зависимости теперь явно включает локальное исключение IR в snapshot сделки.
-- Исправление находится в текущем HEAD f9a5fb32e894d956f5da0a9010e7eec26825d2c0; повторный CI-прогон для этого HEAD пока не получен. Статус новой версии тестов остаётся PENDING.
