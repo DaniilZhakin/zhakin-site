@@ -1,7 +1,7 @@
 # ITG-GEO-TEST-REPORT-001 — отчёт синтетического прогона
 
 **Дата:** 12 декабря 2026 года  
-**Статус:** PREVIOUS MODEL — GitHub Actions CI 20/20; DEAL-SCOPED REVISION — GitHub Actions CI run #19 SUCCESS, 25/25.  
+**Статус:** PREVIOUS MODEL — GitHub Actions CI 20/20; DEAL-SCOPED REVISION — GitHub Actions CI run #20 SUCCESS, 25/25.  
 **Репозиторий:** DaniilZhakin/zhakin-site  
 **Базовый успешный прогон:** feature/trade-control-center-prototype / Draft PR #226. Исправленная модель — Draft PR #228.  
 **Проверенный PR merge commit:** 590f8b358963672257d90ac4f5a249c4f044af8f  
@@ -48,7 +48,7 @@ GitHub Actions завершил workflow со статусом SUCCESS. Выпо
 
 - Глобальная блокировка IR удалена: IR / IRN / 364 и aliases сохраняются в master geography registry как canonical IR / RESOLVED.
 - Исключение хранится в deal_exclusions конкретной immutable deal version; только совпадение в этой сделке даёт FAIL. Другие сделки проходят собственную market policy.
-- Первый CI-прогон новой модели (run #10, commit 5992ac17ead9d32af797dc8544ad04703fa723ee) завершился результатом 23/24. Единственный сбой GEO-018 вызван старой фикстурой без deal_exclusions; фикстура исправлена. После дополнительного правила fail-closed для неразрешимых deal_exclusions run #18 выявил пропуск фиксации exclusion_errors в reasons. Исправление внесено в commit 9f6cb8559a95ddf69d7d4183cb7f41098cef8aae. GitHub Actions run #19 завершился SUCCESS: 25 tests, 0 failures, 0 errors; job ID 150724770524.
+- Первый CI-прогон новой модели (run #10, commit 5992ac17ead9d32af797dc8544ad04703fa723ee) завершился результатом 23/24. Единственный сбой GEO-018 вызван старой фикстурой без deal_exclusions; фикстура исправлена. После дополнительного правила fail-closed для неразрешимых deal_exclusions run #18 выявил пропуск фиксации exclusion_errors в reasons. Исправление внесено в commit 9f6cb8559a95ddf69d7d4183cb7f41098cef8aae. GitHub Actions run #19 завершился SUCCESS: 25 tests, 0 failures, 0 errors; job ID 150724770524. Повторная проверка после обновления документов: run #20 SUCCESS, 25 tests, 0 failures, 0 errors; job ID 150724960194; HEAD a0d0409529acc98f9d761be4c4c03ef841702503.
 - В тест test_023 добавлена проверка той же IR географии во второй сделке: без локального исключения она получает HOLD по синтетической market policy, а не FAIL от чужой сделки. Отдельная контрольная сделка с APPROVED тестовыми странами получает PASS.
 
 ## 5. Следующий этап
