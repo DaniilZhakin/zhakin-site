@@ -46,7 +46,7 @@
 | deal_id, deal_version_id, deal_version_no | Обязательные неизменяемые идентификаторы |
 | snapshot_hash | Hash канонического снимка версии |
 | policy_context | Идентификатор применимого профиля/правил, не пользовательский override |
-| deal_exclusions[] | Авторитетный список исключений этой версии сделки: geo_entity_id/ISO code, reason, decision reference; не принимается из браузера |
+| deal_exclusions[] | Авторитетный список исключений этой версии сделки: geo_entity_id/ISO code, reason, decision reference; каждая запись должна быть разрешима в master registry, неизвестное/неоднозначное значение приводит к HOLD; не принимается из браузера |
 | parties[] | Counterparty ID, роль, jurisdiction reference, UBO/related-party jurisdiction refs при наличии |
 | goods.origin | Код/ссылка страны происхождения и место производства/выращивания |
 | route.nodes[] | Упорядоченные узлы с node_id, node_type, country_ref, location_ref, sequence |
