@@ -35,7 +35,7 @@
 13. [Control Center Security & Access](control-center-security-access.md) — классификация данных, роли, технические контроли и go-live gates.
 14. [Control Center MVP & Acceptance](control-center-mvp-acceptance.md) — состав MVP, исключения, этапы и критерии приёмки.
 15. [Control Center Dashboard UI](control-center-dashboard-ui.md) — интерфейс внутренней панели, фирменная карточка, десять контрольных блоков и критерии адаптации.
-16. [Geography Allowlist Policy](geography-allowlist-policy.md) — обязательная географическая политика, исключение IR, проверка транзита и fail-closed правила.
+16. [Geography Allowlist Policy](geography-allowlist-policy.md) — географическая политика, локальные исключения конкретной сделки, проверка транзита и fail-closed правила.
 17. [Geography Screening Service Spec](geography-screening-service-spec.md) — серверный API-контракт, нормализация геоданных, version binding, аудит и тестовая матрица GEO-001…GEO-020.
 18. [Geography Screening Test Plan](geography-screening-test-plan.md) — уровни испытаний, критерии приёмки и проверка всех GEO-001…GEO-020.
 19. [Geography Screening Reference Tests](../../tests/test_geography_screening_reference.py) — исполняемая синтетическая модель и 20 unit-сценариев; не production-код.
