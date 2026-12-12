@@ -1,13 +1,13 @@
 # ITG-GEO-TEST-REPORT-001 — отчёт синтетического прогона
 
 **Дата:** 12 декабря 2026 года  
-**Статус:** DEAL-SCOPED REVISION — GitHub Actions run #21 SUCCESS, 25/25; previous global-IR-block model superseded.  
+**Статус:** DEAL-SCOPED REVISION — GitHub Actions run #23 SUCCESS, 25/25; previous global-IR-block model superseded.  
 **Репозиторий:** DaniilZhakin/zhakin-site  
 **Базовый успешный прогон:** feature/trade-control-center-prototype / Draft PR #226. Исправленная модель — Draft PR #228.  
-**Проверенный PR merge commit:** 50bd1df317c829ef67ff7250079830951ef119e1  
-**PR head SHA:** 05d5d34645687737e1d69ebf8d94e426b0ac7742  
-**Workflow run:** 49005242265 · run #22  
-**Job:** Synthetic geography screening tests · job ID 150731168259  
+**Проверенный PR merge commit:** 447c99be0f5f545718f7b0f770155dcdef85f5e4  
+**PR head SHA:** 13c64a702ffce3cd45ba6fd2d5c431645ceca8c5  
+**Workflow run:** 49005327482 · run #23  
+**Job:** Synthetic geography screening tests · job ID 150731439843  
 **Тестовый файл:** tests/test_geography_screening_reference.py  
 **Среда CI:** GitHub-hosted Ubuntu 26.04 · Python 3.12.16
 
@@ -62,4 +62,4 @@ GitHub Actions завершил workflow со статусом SUCCESS. Выпо
 
 ## 6. Последний подтверждённый CI-прогон
 
-Run #22 (`49005242265`) проверил PR merge commit `50bd1df317c829ef67ff7250079830951ef119e1`, включающий head `05d5d34645687737e1d69ebf8d94e426b0ac7742` и base `42a66cbc37843dfec068bc6f6c41761ee2adfcc8`. Job `150731168259` завершился SUCCESS. Логи подтверждают GEO-001…GEO-025: 25 tests, 0 failures, 0 errors. В частности, подтверждены сохранение IR в справочнике, отсутствие наследования локального исключения между сделками, привязка исключения к версии и HOLD при неразрешимом исключении.
+Run #23 (`49005327482`) проверил PR merge commit `447c99be0f5f545718f7b0f770155dcdef85f5e4`, включающий head `13c64a702ffce3cd45ba6fd2d5c431645ceca8c5` и base `42a66cbc37843dfec068bc6f6c41761ee2adfcc8`. Job `150731439843` завершился SUCCESS. Логи подтверждают GEO-001…GEO-025: 25 tests, 0 failures, 0 errors. В частности, подтверждены сохранение IR в справочнике, отсутствие наследования локального исключения между сделками, привязка исключения к версии и HOLD при неразрешимом исключении.
