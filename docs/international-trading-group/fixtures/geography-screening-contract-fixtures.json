@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Geography Screening Contract Fixtures",
+  "description": "Synthetic examples for future contract tests. These are fixtures, not live API responses or evidence.",
+  "fixtures": [
+    {
+      "id": "FIX-001",
+      "scenario": "valid deal-scoped exclusion",
+      "deal_snapshot": {
+        "deal_id": "deal-demo-001",
+        "deal_version_id": "deal-demo-001-v3",
+        "deal_version_no": 3,
+        "created_at": "2026-12-12T18:00:00Z",
+        "route": {
+          "origin": {
+            "node_id": "origin-1",
+            "node_type": "origin",
+            "raw_value": "DE"
+          },
+          "destination": {
+            "node_id": "destination-1",
+            "node_type": "destination",
+            "raw_value": "AE"
+          },
+          "transit": [
+            {
+              "node_id": "transit-1",
+              "node_type": "transit",
+              "raw_value": "IR"
+            }
+          ]
+        },
+        "deal_exclusions": [
+          {
+            "reference": "IR",
+            "scope": "THIS_DEAL_VERSION",
+            "reason": "Excluded for this transaction only"
+          }
+        ],
+        "snapshot_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected": {
+        "screening_status": "FAIL",
+        "reason_code": "DEAL_VERSION_EXCLUSION_MATCH",
+        "global_registry_mutation": false,
+        "other_deals_affected": false
+      }
+    },
+    {
+      "id": "FIX-002",
+      "scenario": "Iran remains in shared registry and no exclusion applies",
+      "deal_snapshot": {
+        "deal_id": "deal-demo-002",
+        "deal_version_id": "deal-demo-002-v1",
+        "deal_version_no": 1,
+        "created_at": "2026-12-12T18:00:00Z",
+        "route": {
+          "origin": {
+            "node_id": "origin-1",
+            "node_type": "origin",
+            "raw_value": "DE"
+          },
+          "destination": {
+            "node_id": "destination-1",
+            "node_type": "destination",
+            "raw_value": "AE"
+          },
+          "transit": [
+            {
+              "node_id": "transit-1",
+              "node_type": "transit",
+              "raw_value": "IRN"
+            }
+          ]
+        },
+        "deal_exclusions": [],
+        "snapshot_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "expected": {
+        "screening_status": "POLICY_EVALUATION_REQUIRED",
+        "registry_resolves_to": "IR",
+        "global_registry_mutation": false,
+        "note": "Apply this deal's market policy and independent legal/compliance gates; do not infer PASS from this fixture."
+      }
+    },
+    {
+      "id": "FIX-003",
+      "scenario": "unknown exclusion reference",
+      "deal_snapshot": {
+        "deal_id": "deal-demo-003",
+        "deal_version_id": "deal-demo-003-v1",
+        "deal_version_no": 1,
+        "created_at": "2026-12-12T18:00:00Z",
+        "route": {
+          "origin": {
+            "node_id": "origin-1",
+            "node_type": "origin",
+            "raw_value": "DE"
+          },
+          "destination": {
+            "node_id": "destination-1",
+            "node_type": "destination",
+            "raw_value": "AE"
+          },
+          "transit": []
+        },
+        "deal_exclusions": [
+          {
+            "reference": "UNKNOWN-ALIAS",
+            "scope": "THIS_DEAL_VERSION",
+            "reason": "Synthetic ambiguity test"
+          }
+        ],
+        "snapshot_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "expected": {
+        "screening_status": "HOLD",
+        "reason_code": "EXCLUSION_REFERENCE_UNRESOLVED",
+        "fail_closed": true
+      }
+    },
+    {
+      "id": "FIX-004",
+      "scenario": "browser attempts to override authoritative exclusions",
+      "request": {
+        "reason": "initial-review",
+        "force_refresh": false,
+        "deal_exclusions": [
+          "IR"
+        ],
+        "policy_version": "attacker-selected"
+      },
+      "expected": {
+        "http_status": 400,
+        "error_code": "INVALID_REQUEST",
+        "screening_created": false
+      }
+    },
+    {
+      "id": "FIX-005",
+      "scenario": "clearance replay across deals with coincidentally equal version/hash",
+      "stored_binding": {
+        "screening_id": "scr-demo-005",
+        "deal_id": "deal-A",
+        "deal_version_id": "version-1",
+        "snapshot_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "status": "PASS"
+      },
+      "validation_path": {
+        "deal_id": "deal-B",
+        "deal_version_id": "version-1"
+      },
+      "expected": {
+        "valid": false,
+        "status": "HOLD",
+        "reason_code": "CLEARANCE_BINDING_MISMATCH"
+      }
+    },
+    {
+      "id": "FIX-006",
+      "scenario": "dependency unavailable while screening",
+      "expected": {
+        "screening_status": "HOLD",
+        "reason_code": "DEPENDENCY_UNAVAILABLE",
+        "pass_issued": false
+      }
+    },
+    {
+      "id": "FIX-007",
+      "scenario": "idempotency key reused with different request body",
+      "expected": {
+        "http_status": 409,
+        "error_code": "IDEMPOTENCY_CONFLICT",
+        "second_resource_created": false
+      }
+    }
+  ]
+}
