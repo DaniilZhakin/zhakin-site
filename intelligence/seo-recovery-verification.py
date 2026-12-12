@@ -53,7 +53,7 @@ def main():
     checks.append({'name': 'sitemap.xml', 'ok': bool(urls and len(urls) == len(set(urls)) and all(u.startswith(SITE + '/') or u == SITE + '/' for u in urls)), 'response_time_ms': elapsed, 'url_count': len(urls), 'error': err})
 
     core_pages = [
-        '/', '/about.html', '/projects.html', '/publications.html', '/reception.html', '/institutional.html',
+        '/', '/about.html', '/projects.html', '/publications.html', '/reception.html', '/institutional.html', '/international-trading-group.html',
     ]
     strategic_pages = [
         '/political-analysis.html', '/political-objects.html', '/political-object.html',
