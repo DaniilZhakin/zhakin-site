@@ -57,10 +57,14 @@ def normalize_geo(value):
 
 def screen_deal(snapshot, policy, dependency_error=False):
     required = {"origin", "destination"} | set(snapshot.get("required_node_types", []))
-    exclusions = {
-        resolved["code"] for item in snapshot.get("deal_exclusions", [])
-        if (resolved := normalize_geo(item))["status"] == "RESOLVED"
-    }
+    exclusions = set()
+    exclusion_errors = []
+    for item in snapshot.get("deal_exclusions", []):
+        resolved_exclusion = normalize_geo(item)
+        if resolved_exclusion["status"] == "RESOLVED":
+            exclusions.add(resolved_exclusion["code"])
+        else:
+            exclusion_errors.append(resolved_exclusion["reason"])
     nodes = snapshot.get("nodes") or []
     seen = {node.get("type") for node in nodes}
     reasons, evaluated, blocked = [], [], False
@@ -297,10 +301,18 @@ class GeographyScreeningReferenceTests(unittest.TestCase):
         self.assertEqual(screen_deal(independent_approved, POLICY)["status"], "PASS")
 
     def test_024_deal_exclusion_is_version_bound(self):
-        s = make_snapshot([{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}], deal_exclusions=["IR"])
+        s = make_snapshot(deal_exclusions=["IR"])
         result = screen_deal(s, POLICY)
+        self.assertEqual(result["status"], "PASS")
         newer = make_snapshot([{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}], deal_version_id="TEST-DEAL-001-V2", snapshot_hash="test-hash-v2")
+        self.assertEqual(screen_deal(newer, POLICY)["status"], "HOLD")
         self.assertFalse(validate_clearance(result, newer, POLICY))
+
+    def test_025_unresolvable_deal_exclusion_fails_closed(self):
+        s = make_snapshot(deal_exclusions=["UNKNOWN-GEO"])
+        result = screen_deal(s, POLICY)
+        self.assertEqual(result["status"], "HOLD")
+        self.assertIn("DEAL_EXCLUSION_UNRESOLVED:UNKNOWN_GEO_IDENTIFIER", result["reason_codes"])
 
 
 
