@@ -1,18 +1,18 @@
 # Geography Screening Service — план испытаний и приёмки
 
 **Документ:** ITG-GEO-TEST-001  
-**Версия:** 0.3 · 12 декабря 2026 года  
-**Статус:** локальная synthetic reference-model проверка выполнена (20/20); GitHub Actions CI не подтверждён; backend не реализован.  
+**Версия:** 0.4 · 12 декабря 2026 года  
+**Статус:** synthetic reference-model CI — 20/20 PASS; backend не реализован; contract/integration/security acceptance не проводились.  
 **Основание:** ITG-GEO-001 и ITG-GEO-SVC-001.  
-**Среда:** локальная Python TEST-среда, только синтетические данные.
+**Среда:** GitHub Actions, Ubuntu 26.04, Python 3.12.16; только синтетические данные.
 
 ## 1. Назначение
 
 Документ переводит сценарии GEO-001…GEO-020 в проверяемую программу приёмки. Он разделяет проверки чистой логики, API-контракта, интеграций и безопасности, чтобы результат unit-теста не выдавался за подтверждение работы всей системы.
 
-**Текущий статус:** REFERENCE MODEL TESTED / CI NOT CONFIRMED / BACKEND NOT IMPLEMENTED. Наличие этой матрицы и успешный локальный прогон reference model не подтверждают существование backend, базы данных, интеграций, действующего allowlist или юридического clearance.
+**Текущий статус:** REFERENCE MODEL CI PASS / BACKEND NOT IMPLEMENTED. Успешный workflow run 49001063674 подтверждает выполнение 20 синтетических тестовых методов. Он не подтверждает существование backend, базы данных, интеграций, действующего allowlist или юридического clearance.
 
-**Последнее испытание:** 12 декабря 2026 года; 20 локальных синтетических тестовых методов завершились успешно. GitHub Actions run не подтверждён. Подробности и ограничения — в ITG-GEO-TEST-REPORT-001.
+**Последнее испытание:** 12 декабря 2026 года; GitHub Actions job Synthetic geography screening tests завершился success: 20 tests, 0 failures, 0 errors. Подробности и границы результата — в ITG-GEO-TEST-REPORT-001.
 
 ## 2. Общие условия испытаний
 
