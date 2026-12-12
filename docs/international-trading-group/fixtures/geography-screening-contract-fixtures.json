@@ -1,5 +1,4 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Geography Screening Contract Fixtures",
   "description": "Synthetic examples for future contract tests. These are fixtures, not live API responses or evidence.",
   "fixtures": [
