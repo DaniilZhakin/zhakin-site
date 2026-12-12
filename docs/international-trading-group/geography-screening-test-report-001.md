@@ -1,7 +1,7 @@
 # ITG-GEO-TEST-REPORT-001 — отчёт синтетического прогона
 
 **Дата:** 12 декабря 2026 года  
-**Статус:** REFERENCE MODEL TESTED — 20/20 PASS  
+**Статус:** PREVIOUS MODEL — 20/20 PASS; SCOPED-EXCLUSION REVISION — TEST PENDING  
 **Репозиторий:** DaniilZhakin/zhakin-site  
 **Ветка:** feature/trade-control-center-prototype  
 **Коммит с тестовой моделью:** 99d4f5662d83e85033f4de9feafc894f0c6c1eea  
