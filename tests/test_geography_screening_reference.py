@@ -48,7 +48,6 @@ def normalize_geo(value):
         "UNITED STATES": "US", "UNITED KINGDOM": "GB", "GERMANY": "DE",
         "FRANCE": "FR", "NETHERLANDS": "NL", "UNITED ARAB EMIRATES": "AE",
         "TURKEY": "TR", "IRAN": "IR", "ISLAMIC REPUBLIC OF IRAN": "IR",
-        "ИРАН": "IR", "ИСЛАМСКАЯ РЕСПУБЛИКА ИРАН": "IR", "IRAN": "IR", "ISLAMIC REPUBLIC OF IRAN": "IR",
         "ИРАН": "IR", "ИСЛАМСКАЯ РЕСПУБЛИКА ИРАН": "IR",
     }
     if upper in names:
@@ -58,10 +57,6 @@ def normalize_geo(value):
 
 def screen_deal(snapshot, policy, dependency_error=False):
     required = {"origin", "destination"} | set(snapshot.get("required_node_types", []))
-    exclusions = {
-        resolved["code"] for item in snapshot.get("deal_exclusions", [])
-        if (resolved := normalize_geo(item))["status"] == "RESOLVED"
-    }
     exclusions = {
         resolved["code"] for item in snapshot.get("deal_exclusions", [])
         if (resolved := normalize_geo(item))["status"] == "RESOLVED"
@@ -305,30 +300,6 @@ class GeographyScreeningReferenceTests(unittest.TestCase):
         self.assertFalse(validate_clearance(result, newer, POLICY))
 
 
-    def test_021_ir_remains_in_shared_geography_registry(self):
-        for value in ("IR", "IRN", "364", "Iran", "Иран"):
-            with self.subTest(value=value):
-                result = normalize_geo(value)
-                self.assertEqual(result["code"], "IR")
-                self.assertEqual(result["status"], "RESOLVED")
-
-    def test_022_ir_without_deal_exclusion_uses_market_policy(self):
-        s = make_snapshot([{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}])
-        result = screen_deal(s, POLICY)
-        self.assertEqual(result["status"], "HOLD")
-        self.assertNotIn("DEAL_SCOPE_GEO_EXCLUSION:o:IR", result["reason_codes"])
-
-    def test_023_exclusion_is_isolated_to_one_deal(self):
-        excluded = make_snapshot([{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}], deal_exclusions=["IR"])
-        independent = make_snapshot(deal_id="TEST-DEAL-002", deal_version_id="TEST-DEAL-002-V1", nodes=[{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"GB"}])
-        self.assertEqual(screen_deal(excluded, POLICY)["status"], "FAIL")
-        self.assertEqual(screen_deal(independent, POLICY)["status"], "PASS")
-
-    def test_024_deal_exclusion_is_version_bound(self):
-        s = make_snapshot([{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}], deal_exclusions=["IR"])
-        result = screen_deal(s, POLICY)
-        newer = make_snapshot([{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}], deal_version_id="TEST-DEAL-001-V2", snapshot_hash="test-hash-v2")
-        self.assertFalse(validate_clearance(result, newer, POLICY))
 
 
 if __name__ == "__main__":
