@@ -4,10 +4,10 @@
 **Статус:** DEAL-SCOPED REVISION — GitHub Actions run #21 SUCCESS, 25/25; previous global-IR-block model superseded.  
 **Репозиторий:** DaniilZhakin/zhakin-site  
 **Базовый успешный прогон:** feature/trade-control-center-prototype / Draft PR #226. Исправленная модель — Draft PR #228.  
-**Проверенный PR merge commit:** a000b27b1812e827181a321ed7089add84f00e2b  
-**PR head SHA:** c0664fc3de62d2509db0e582c3edbd448f0d96b9  
-**Workflow run:** 49003374656 · run #21  
-**Job:** Synthetic geography screening tests · job ID 150725130327  
+**Проверенный PR merge commit:** 50bd1df317c829ef67ff7250079830951ef119e1  
+**PR head SHA:** 05d5d34645687737e1d69ebf8d94e426b0ac7742  
+**Workflow run:** 49005242265 · run #22  
+**Job:** Synthetic geography screening tests · job ID 150731168259  
 **Тестовый файл:** tests/test_geography_screening_reference.py  
 **Среда CI:** GitHub-hosted Ubuntu 26.04 · Python 3.12.16
 
@@ -62,4 +62,4 @@ GitHub Actions завершил workflow со статусом SUCCESS. Выпо
 
 ## 6. Последний подтверждённый CI-прогон
 
-Run #21 (`49003374656`) проверил PR merge commit `a000b27b1812e827181a321ed7089add84f00e2b`, включающий head `c0664fc3de62d2509db0e582c3edbd448f0d96b9` и base `42a66cbc37843dfec068bc6f6c41761ee2adfcc8`. Job `150725130327` завершился SUCCESS. Логи подтверждают GEO-001…GEO-025: 25 tests, 0 failures, 0 errors. В частности, подтверждены сохранение IR в справочнике, отсутствие наследования локального исключения между сделками, привязка исключения к версии и HOLD при неразрешимом исключении.
+Run #22 (`49005242265`) проверил PR merge commit `50bd1df317c829ef67ff7250079830951ef119e1`, включающий head `05d5d34645687737e1d69ebf8d94e426b0ac7742` и base `42a66cbc37843dfec068bc6f6c41761ee2adfcc8`. Job `150731168259` завершился SUCCESS. Логи подтверждают GEO-001…GEO-025: 25 tests, 0 failures, 0 errors. В частности, подтверждены сохранение IR в справочнике, отсутствие наследования локального исключения между сделками, привязка исключения к версии и HOLD при неразрешимом исключении.
