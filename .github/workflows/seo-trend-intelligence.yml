@@ -42,7 +42,7 @@ jobs:
 
           site = 'https://xn--80alhhq.xn--p1ai'
           core_pages = [
-              '/', '/about.html', '/projects.html', '/publications.html', '/reception.html', '/institutional.html',
+              '/', '/about.html', '/projects.html', '/publications.html', '/reception.html', '/institutional.html', '/international-trading-group.html',
           ]
 
           def fetch(url):
