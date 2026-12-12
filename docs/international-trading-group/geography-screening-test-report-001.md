@@ -1,23 +1,24 @@
 # ITG-GEO-TEST-REPORT-001 — отчёт синтетического прогона
 
 **Дата:** 12 декабря 2026 года  
-**Статус:** PREVIOUS MODEL — GitHub Actions CI 20/20; DEAL-SCOPED REVISION — GitHub Actions CI run #20 SUCCESS, 25/25.  
+**Статус:** DEAL-SCOPED REVISION — GitHub Actions run #21 SUCCESS, 25/25; previous global-IR-block model superseded.  
 **Репозиторий:** DaniilZhakin/zhakin-site  
 **Базовый успешный прогон:** feature/trade-control-center-prototype / Draft PR #226. Исправленная модель — Draft PR #228.  
-**Проверенный PR merge commit:** 590f8b358963672257d90ac4f5a249c4f044af8f  
-**Workflow run:** 49001063674 · run #8  
-**Job:** Synthetic geography screening tests · job ID 150717684108  
+**Проверенный PR merge commit:** a000b27b1812e827181a321ed7089add84f00e2b  
+**PR head SHA:** c0664fc3de62d2509db0e582c3edbd448f0d96b9  
+**Workflow run:** 49003374656 · run #21  
+**Job:** Synthetic geography screening tests · job ID 150725130327  
 **Тестовый файл:** tests/test_geography_screening_reference.py  
 **Среда CI:** GitHub-hosted Ubuntu 26.04 · Python 3.12.16
 
 ## 1. Результат
 
-GitHub Actions завершил workflow со статусом SUCCESS. Выполнено 20 тестовых методов; 20 завершились успешно, 0 failures, 0 errors. Шаг Run synthetic reference tests завершился success; вывод: Ran 20 tests ... OK.
+GitHub Actions завершил workflow со статусом SUCCESS. Выполнено 25 тестовых методов; 25 завершились успешно, 0 failures, 0 errors. Шаг Run synthetic reference tests завершился success; вывод: `Ran 25 tests ... OK`.
 
 | Группа | Проверки | Результат |
 |---|---|---|
-| Previous model: global IR block + BLOCKED | GEO-001…GEO-006 | 6/6 PASS |
-| Неопределённость и полнота маршрута | GEO-007…GEO-011 | 5/5 PASS |
+| Географическая нормализация и локальное исключение | GEO-001…GEO-005, GEO-021…GEO-025 | 10/10 PASS |
+| Неопределённость и полнота маршрута | GEO-006…GEO-011 | 6/6 PASS |
 | Версии, snapshot и expiry | GEO-012…GEO-014 | 3/3 PASS |
 | Положительный контрольный сценарий | GEO-015 | 1/1 PASS |
 | Caller payload allowlist | GEO-016 | 1/1 PASS |
@@ -25,7 +26,6 @@ GitHub Actions завершил workflow со статусом SUCCESS. Выпо
 | Сохранение FAIL при сбое зависимости | GEO-018 | 1/1 PASS |
 | Повторная доставка события | GEO-019 | 1/1 PASS |
 | Целостность audit hash chain | GEO-020 | 1/1 PASS |
-
 ## 2. Интерпретация
 
 Синтетическая reference model демонстрирует ожидаемые базовые инварианты: достоверный BLOCKED имеет приоритет над HOLD; неизвестность и неполнота не дают PASS; clearance связан с версией сделки и snapshot hash; caller payload ограничен allowlist полей; повторные ключи/события обрабатываются идемпотентно; изменение audit payload выявляется hash-chain проверкой.
@@ -42,7 +42,7 @@ GitHub Actions завершил workflow со статусом SUCCESS. Выпо
 6. GEO-011 и GEO-018 моделируют отказ зависимости на уровне функции, а не fault injection в распределённой системе.
 7. Не выполнены contract, integration, concurrency, penetration, privacy, legal или independent security tests.
 
-**Вывод:** GEO-001…GEO-020 пройдены на уровне синтетической reference model в CI. Статус backend остаётся NOT IMPLEMENTED; полная программа приёмки остаётся OPEN.
+**Вывод:** GEO-001…GEO-025 пройдены на уровне синтетической reference model в CI. Статус backend остаётся NOT IMPLEMENTED; полная программа приёмки остаётся OPEN.
 
 ## 4. Исправление deal-scoped revision
 
@@ -58,3 +58,8 @@ GitHub Actions завершил workflow со статусом SUCCESS. Выпо
 3. Отдельно определить persistent idempotency, event delivery, audit storage и concurrency tests.
 4. После утверждения владельцами сервиса/политики — реализовать минимальный backend prototype в изолированной ветке.
 5. Не подключать реальные источники, контрагентские данные или production до отдельного security/privacy/legal approval.
+
+
+## 6. Последний подтверждённый CI-прогон
+
+Run #21 (`49003374656`) проверил PR merge commit `a000b27b1812e827181a321ed7089add84f00e2b`, включающий head `c0664fc3de62d2509db0e582c3edbd448f0d96b9` и base `42a66cbc37843dfec068bc6f6c41761ee2adfcc8`. Job `150725130327` завершился SUCCESS. Логи подтверждают GEO-001…GEO-025: 25 tests, 0 failures, 0 errors. В частности, подтверждены сохранение IR в справочнике, отсутствие наследования локального исключения между сделками, привязка исключения к версии и HOLD при неразрешимом исключении.
