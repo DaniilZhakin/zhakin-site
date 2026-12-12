@@ -36,7 +36,7 @@ def normalize_geo(value):
         return code or name or {"code": None, "status": "NOT_FOUND", "reason": "GEO_IDENTIFIER_MISSING"}
 
     raw = unicodedata.normalize("NFC", str(value or "")).strip()
-    folded = re.sub(r"\\s+", " ", raw.casefold())
+    folded = re.sub(r"\s+", " ", raw.casefold())
     upper = raw.upper()
     if upper in IR_CODES or folded in IR_ALIASES:
         return {"code": "IR", "status": "BLOCKED", "reason": "IR_HARD_BLOCK"}
