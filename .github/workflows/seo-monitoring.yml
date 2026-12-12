@@ -78,7 +78,7 @@ jobs:
 
           core_paths = [
               '/', '/about.html', '/projects.html', '/publications.html', '/reception.html',
-              '/institutional.html', '/intelligence.html',
+              '/institutional.html', '/intelligence.html', '/international-trading-group.html',
           ]
           publication_paths = sorted({
               u.replace(site, '', 1)
