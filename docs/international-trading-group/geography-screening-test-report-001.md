@@ -63,3 +63,16 @@ GitHub Actions завершил workflow со статусом SUCCESS. Выпо
 ## 6. Последний подтверждённый CI-прогон
 
 Run #23 (`49005327482`) проверил PR merge commit `447c99be0f5f545718f7b0f770155dcdef85f5e4`, включающий head `13c64a702ffce3cd45ba6fd2d5c431645ceca8c5` и base `42a66cbc37843dfec068bc6f6c41761ee2adfcc8`. Job `150731439843` завершился SUCCESS. Логи подтверждают GEO-001…GEO-025: 25 tests, 0 failures, 0 errors. В частности, подтверждены сохранение IR в справочнике, отсутствие наследования локального исключения между сделками, привязка исключения к версии и HOLD при неразрешимом исключении.
+
+
+## 7. Дополнительная проверка после независимого аудита — GEO-026
+
+12 декабря 2026 года reference model дополнена проверкой запрета повторного использования clearance между разными сделками при совпадающих `deal_version_id`, `snapshot_hash` и `policy_version`. Проверка `deal_id` включена в `validate_clearance()`.
+
+- GitHub Actions run #28: SUCCESS.
+- Run ID: 49008406960; job ID: 150741390952.
+- Проверенный PR head SHA: `39080f1286adb463e371bd7e45d9093e4d0ca78b`.
+- Логи подтверждают: `test_026_clearance_cannot_be_reused_across_deals ... ok`; `Ran 26 tests`; `OK`.
+- Результат: 26/26 синтетических тестов, 0 failures, 0 errors.
+
+Этот прогон по-прежнему подтверждает только reference model. Backend и полная программа контрактной/интеграционной приёмки остаются NOT IMPLEMENTED / OPEN.
