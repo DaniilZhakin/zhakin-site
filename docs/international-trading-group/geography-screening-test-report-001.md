@@ -76,3 +76,14 @@ Run #23 (`49005327482`) проверил PR merge commit `447c99be0f5f545718f7b0
 - Результат: 26/26 синтетических тестов, 0 failures, 0 errors.
 
 Этот прогон по-прежнему подтверждает только reference model. Backend и полная программа контрактной/интеграционной приёмки остаются NOT IMPLEMENTED / OPEN.
+
+
+## 8. Повторный CI после синхронизации полного комплекта документов
+
+- GitHub Actions run #30: SUCCESS.
+- Run ID: 49008534015; job ID: 150741811840.
+- Проверенный PR head SHA: `55a9df298616f7d4dd7efb9ee60d732fbe17cbb2`.
+- Лог подтверждает GEO-026: `test_026_clearance_cannot_be_reused_across_deals ... ok`; `Ran 26 tests`; `OK`.
+- Результат: 26/26, 0 failures, 0 errors.
+
+Прогон охватывает актуальный head PR после синхронизации README, спецификации, плана испытаний и отчёта аудита. Backend по-прежнему NOT IMPLEMENTED.
