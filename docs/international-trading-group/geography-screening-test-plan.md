@@ -2,9 +2,9 @@
 
 **Документ:** ITG-GEO-TEST-001  
 **Версия:** 0.7 · 12 декабря 2026 года  
-**Статус:** deal-scoped reference model — GitHub Actions CI 26/26 PASS на PR head SHA `fd53097ce434c86fe892c5d9843078a671c11fa6`; backend не реализован, contract/integration/security acceptance не проводились.  
+**Статус:** deal-scoped reference model — GitHub Actions CI 26/26 PASS на PR head SHA `b23d81b18d0bb30d13c9a4c5cf292e9a26bf3e1b` (run #36); backend не реализован, backend contract/integration/security acceptance не проводились.  
 **Основание:** ITG-GEO-001 и ITG-GEO-SVC-001.  
-**Среда:** GitHub Actions, Ubuntu 26.04, Python 3.12.16; только синтетические данные. Последний подтверждённый успешный прогон: GitHub Actions run #32, run ID 49008622777, job ID 150742108200; PR head SHA `fd53097ce434c86fe892c5d9843078a671c11fa6`.
+**Среда:** GitHub Actions, Ubuntu 26.04, Python 3.12.16; только синтетические данные. Последний подтверждённый успешный прогон на момент этой редакции: GitHub Actions run #36, run ID 49010070895, job ID 150746819137; PR head SHA `b23d81b18d0bb30d13c9a4c5cf292e9a26bf3e1b`.
 
 ## 1. Назначение
 
@@ -12,7 +12,7 @@
 
 **Текущий статус:** DEAL-SCOPED REFERENCE MODEL CI PASS / BACKEND NOT IMPLEMENTED. Актуальный GitHub Actions run #32 подтвердил 26 синтетических тестовых методов, 26/26 PASS, 0 failures, 0 errors. Проверенный PR head SHA: `fd53097ce434c86fe892c5d9843078a671c11fa6`. Это подтверждает только синтетическую reference model и не является приёмкой backend, интеграций или юридическим clearance. После run #32 в PR добавлены только проектные документы ITG-GEO-BE-001 и синхронизация документации; тестовый Python-файл и workflow не менялись. Для этих documentation-only commits новый CI run не зарегистрирован; run #32 не следует трактовать как проверку новых текстовых документов.
 
-**Предыдущие успешные прогоны:** run #28 и #30. Они сохранены как исторические результаты; актуальным считается run #32 на SHA `fd53097ce434c86fe892c5d9843078a671c11fa6`.
+**Предыдущие успешные прогоны:** run #28, #30 и #32. Они сохранены как исторические результаты; run #36 — последний подтверждённый на момент этой редакции.
 
 ## 2. Общие условия испытаний
 
@@ -104,3 +104,10 @@
 ## 7. Открытые зависимости
 
 До исполнения полной программы необходимо реализовать и отдельно утвердить: Deal Service snapshot contract, versioned geography registry, alias registry, policy bundle lifecycle, screening engine, audit storage, idempotency store, event handling и тестовые адаптеры зависимостей. Целевой API/security contract описан в ITG-GEO-BE-001; сам документ не означает, что перечисленные компоненты реализованы. Ни один из этих компонентов не считается существующим только на основании данного плана или reference model.
+
+
+## 8. Backend contract acceptance — NOT RUN
+
+Целевые требования BE-001…BE-018 определены в ITG-GEO-BE-001 (`geography-screening-backend-contract.md`). Они охватывают authoritative snapshot, запрет browser override, deal-level authorization, snapshot binding, idempotency, concurrency, stale evidence, dependency failure, replay, audit integrity и privacy.
+
+**Статус всех BE-001…BE-018: NOT RUN / NOT IMPLEMENTED.** Backend, API, Deal Snapshot Adapter, authorization service, persistence, queue и integration fixtures отсутствуют. Успешные GEO reference tests не могут засчитываться как backend contract или security acceptance. После реализации backend каждый BE-сценарий должен получить отдельный воспроизводимый результат и артефакт.
