@@ -4,7 +4,7 @@
 **Версия:** 0.7 · 12 декабря 2026 года  
 **Статус:** deal-scoped reference model — GitHub Actions CI 26/26 PASS; backend не реализован, contract/integration/security acceptance не проводились.  
 **Основание:** ITG-GEO-001 и ITG-GEO-SVC-001.  
-**Среда:** GitHub Actions, Ubuntu 26.04, Python 3.12.16; только синтетические данные. Последний подтверждённый успешный прогон: GitHub Actions run #28, run ID 49008406960, job ID 150741390952; PR head SHA 39080f1286adb463e371bd7e45d9093e4d0ca78b.
+**Среда:** GitHub Actions, Ubuntu 26.04, Python 3.12.16; только синтетические данные. Последний подтверждённый успешный прогон: GitHub Actions run #30, run ID 49008534015, job ID 150741811840; PR head SHA 39080f1286adb463e371bd7e45d9093e4d0ca78b.
 
 ## 1. Назначение
 
@@ -12,7 +12,7 @@
 
 **Текущий статус:** DEAL-SCOPED REFERENCE MODEL CI PASS / BACKEND NOT IMPLEMENTED. GitHub Actions run #23 подтвердил 26 синтетических тестовых методов, 26/26 PASS, 0 failures, 0 errors. Проверенный PR merge commit: 447c99be0f5f545718f7b0f770155dcdef85f5e4; head SHA: 13c64a702ffce3cd45ba6fd2d5c431645ceca8c5. Это подтверждает только синтетическую reference model и не является приёмкой backend, интеграций или юридическим clearance.
 
-**Последнее подтверждённое испытание:** 12 декабря 2026 года; GitHub Actions run #28, run ID 49008406960, job ID 150741390952, 26 tests, 0 failures, 0 errors. Проверенный PR head SHA: 39080f1286adb463e371bd7e45d9093e4d0ca78b.
+**Последнее подтверждённое испытание:** 12 декабря 2026 года; GitHub Actions run #28, run ID 49008406960, job ID 150741390952, 26 tests, 0 failures, 0 errors. Проверенный PR head SHA: 55a9df298616f7d4dd7efb9ee60d732fbe17cbb2.
 
 ## 2. Общие условия испытаний
 
