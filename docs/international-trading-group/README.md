@@ -39,7 +39,7 @@
 17. [Geography Screening Service Spec](geography-screening-service-spec.md) — серверный API-контракт, нормализация геоданных, version binding, аудит и тестовая матрица GEO-001…GEO-026.
 18. [Geography Screening Test Plan](geography-screening-test-plan.md) — уровни испытаний, критерии приёмки и проверка всех GEO-001…GEO-026.
 19. [Geography Screening Reference Tests](../../tests/test_geography_screening_reference.py) — исполняемая синтетическая модель и 26 unit-сценариев; не production-код.
-20. [Geography Screening Contract Audit](geography-screening-contract-audit-001.md) — независимая сверка спецификации, reference model, тест-плана и UI; фиксация GEO-026.
+20. [Geography Screening Contract Audit](geography-screening-contract-audit-001.md) — независимая сверка спецификации, reference model, тест-плана и UI; фиксация GEO-026.\n21. [Geography Screening Backend Contract](geography-screening-backend-contract.md) — целевой контракт Deal Snapshot Adapter, API, авторизации, clearance binding, idempotency, аудита и backend-тестов; backend не реализован.
 
 ## Управление документами
 
