@@ -3,7 +3,7 @@
 **Документ:** ITG-GEO-SVC-001  
 **Версия:** 0.3 · 12 декабря 2026 года  
 **Статус:** проектная техническая спецификация; реализация отсутствует.  
-**Связанные документы:** ITG-GEO-001, Control Center Architecture, Control Center Data Model, Control Center Security & Access.
+**Связанные документы:** ITG-GEO-001, ITG-GEO-BE-001 (целевой backend contract), Control Center Architecture, Control Center Data Model, Control Center Security & Access.
 
 ## 1. Цель и границы
 
@@ -80,7 +80,7 @@ country_ref должен содержать канонический ISO-код 
 
 PASS означает только прохождение данного географического gate по конкретному снимку и версии политики. Это не разрешение сделки, не legal clearance и не санкционное заключение.
 
-## 7. Проект API-контракта
+## 7. Проект API-контракта\n\nДетализированные границы доверия, Deal Snapshot Adapter, server-side authorization, idempotency/concurrency, clearance binding и BE-001…BE-018 определены в ITG-GEO-BE-001 (`geography-screening-backend-contract.md`). Настоящий раздел фиксирует базовый сервисный интерфейс; при расхождении применяются согласованные версии обоих документов после формального утверждения.
 
 ### 7.1 Запуск проверки
 
