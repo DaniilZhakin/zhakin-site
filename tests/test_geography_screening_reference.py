@@ -68,6 +68,7 @@ def screen_deal(snapshot, policy, dependency_error=False):
     nodes = snapshot.get("nodes") or []
     seen = {node.get("type") for node in nodes}
     reasons, evaluated, blocked = [], [], False
+    reasons.extend("DEAL_EXCLUSION_UNRESOLVED:" + reason for reason in exclusion_errors)
 
     if not snapshot.get("deal_id") or not snapshot.get("deal_version_id") or not snapshot.get("snapshot_hash"):
         reasons.append("DEAL_SNAPSHOT_INCOMPLETE")
