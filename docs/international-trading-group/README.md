@@ -37,6 +37,7 @@
 15. [Control Center Dashboard UI](control-center-dashboard-ui.md) — интерфейс внутренней панели, фирменная карточка, десять контрольных блоков и критерии адаптации.
 16. [Geography Allowlist Policy](geography-allowlist-policy.md) — обязательная географическая политика, исключение IR, проверка транзита и fail-closed правила.
 17. [Geography Screening Service Spec](geography-screening-service-spec.md) — серверный API-контракт, нормализация геоданных, version binding, аудит и тестовая матрица GEO-001…GEO-020.
+18. [Geography Screening Test Plan](geography-screening-test-plan.md) — уровни испытаний, критерии приёмки и проверка всех GEO-001…GEO-020.
 
 ## Управление документами
 
