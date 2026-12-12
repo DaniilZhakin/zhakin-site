@@ -13,7 +13,7 @@ button,input,select{font:inherit}.shell{max-width:1440px;margin:auto;padding:24p
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:20px 0 22px}.identity{display:flex;align-items:center;gap:16px;min-width:0}.brand-slot{width:190px;min-height:82px;display:grid;place-items:center;padding:12px;border:1px dashed rgba(212,175,55,.48);border-radius:12px;background:linear-gradient(145deg,#102820,#071a16);color:var(--gold2);text-align:center;font-size:11px;line-height:1.4}.brand-slot strong{display:block;font-size:12px;letter-spacing:.12em}.title h1{margin:0;font-size:clamp(22px,3vw,32px);letter-spacing:.02em}.title p{margin:4px 0 0;color:var(--muted);font-size:13px}.userbox{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.avatar{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;color:var(--gold2);font-weight:800}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:28px 0 14px}.section-head h2{margin:0;font-size:18px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.stamp{color:var(--muted);font-size:11px}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.kpi,.module,.panel{border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(16,43,33,.94),rgba(9,29,22,.96));box-shadow:0 10px 26px rgba(0,0,0,.12)}.kpi{padding:17px}.kpi-label{color:var(--muted);font-size:11px}.kpi-value{margin-top:6px;font-size:28px;font-weight:800;color:var(--gold2)}.kpi-note{margin-top:4px;color:var(--muted);font-size:10px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.toolbar input,.toolbar select{min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#091c16;color:var(--text)}.toolbar input{flex:1 1 240px}.toolbar select{flex:0 1 190px}.toolbar input::placeholder{color:#82968b}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.toolbar input,.toolbar select{min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#091c16;color:var(--text)}.toolbar input{flex:1 1 240px}.toolbar select{flex:0 1 190px}.toolbar input::placeholder{color:#82968b}.toolbar input:focus-visible,.toolbar select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.module[hidden]{display:none}.results-note{margin:0 0 12px;color:var(--muted);font-size:11px}.no-results{padding:18px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:12px;text-align:center}
 .modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.module{display:flex;gap:14px;padding:17px;min-width:0}.module-index{flex:0 0 38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;color:var(--gold);font-weight:800;font-size:12px}.module-body{min-width:0;flex:1}.module-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.module h3{margin:0;font-size:15px}.module p{margin:5px 0 11px;color:var(--muted);font-size:12px}.module-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#91a79a;font-size:10px}.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line);border-radius:99px;color:var(--gold2);font-size:10px;white-space:nowrap}.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.pill.pending{color:var(--amber)}.pill.demo{color:var(--green)}
 .bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:13px;margin-top:18px}.panel{padding:18px}.panel h2{margin:0 0 12px;font-size:15px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:540px;font-size:12px}th,td{padding:11px 9px;border-bottom:1px solid rgba(212,175,55,.13);text-align:left;white-space:nowrap}th{color:var(--gold2);font-weight:700}td{color:#d4ded7}.empty{padding:20px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:12px;text-align:center}.guard-list{display:grid;gap:10px}.guard{display:flex;gap:10px;color:#c6d3cb;font-size:12px}.guard b{color:var(--gold2)}.guard-icon{color:var(--green)}
 footer{margin:24px 0 4px;padding-top:16px;border-top:1px solid var(--line);color:#8fa398;font-size:10px;line-height:1.6}
@@ -49,6 +49,7 @@ footer{margin:24px 0 4px;padding-top:16px;border-top:1px solid var(--line);color
     <input id="moduleSearch" type="search" placeholder="Найти модуль…" aria-label="Поиск по модулям">
     <select id="moduleFilter" aria-label="Фильтр модулей"><option value="all">Все модули</option><option value="planned">Ожидают реализации</option><option value="control">Контрольные функции</option></select>
   </div>
+  <p class="results-note" id="moduleResults" aria-live="polite">Показаны все 10 модулей</p>
   <section class="modules" id="modules">
     <article class="module" data-kind="planned"><span class="module-index">01</span><div class="module-body"><div class="module-top"><h3>Deal Pipeline</h3><span class="pill pending">Планируется</span></div><p>Реестр запросов, Deal ID, этап, владелец, версия, срок следующего действия.</p><div class="module-foot"><span>Воронка сделок</span><span>Модуль 01 / 10</span></div></div></article>
     <article class="module" data-kind="control"><span class="module-index">02</span><div class="module-body"><div class="module-top"><h3>Buyer Verification</h3><span class="pill pending">Планируется</span></div><p>Проверка юридической идентичности, полномочий, бенефициаров и подтверждения спроса.</p><div class="module-foot"><span>Counterparty gate</span><span>Модуль 02 / 10</span></div></div></article>
@@ -61,6 +62,7 @@ footer{margin:24px 0 4px;padding-top:16px;border-top:1px solid var(--line);color
     <article class="module" data-kind="planned"><span class="module-index">09</span><div class="module-body"><div class="module-top"><h3>Logistics & Execution</h3><span class="pill pending">Планируется</span></div><p>Этапы перевозки, инспекции, транспортные документы, приёмка и претензионная работа.</p><div class="module-foot"><span>Execution control</span><span>Модуль 09 / 10</span></div></div></article>
     <article class="module" data-kind="control"><span class="module-index">10</span><div class="module-body"><div class="module-top"><h3>Approvals & Audit Trail</h3><span class="pill pending">Планируется</span></div><p>Полномочия, решения по версиям сделки, условия согласования и журнал действий.</p><div class="module-foot"><span>Governance & audit</span><span>Модуль 10 / 10</span></div></div></article>
   </section>
+  <div class="no-results" id="noResults" hidden>По заданным параметрам модули не найдены. Измените поисковый запрос или фильтр.</div>
 
   <div class="bottom-grid">
     <section class="panel"><h2>Реестр сделок</h2><div class="empty">Реальные сделки не подключены. После утверждения защищённого backend здесь появятся только записи, доступные текущей роли.</div></section>
@@ -68,7 +70,7 @@ footer{margin:24px 0 4px;padding-top:16px;border-top:1px solid var(--line);color
       <div class="guard"><span class="guard-icon">●</span><span><b>HOLD / FAIL блокируют переход.</b> Положительная маржа не отменяет контрольный запрет.</span></div>
       <div class="guard"><span class="guard-icon">●</span><span><b>Новая версия — новая проверка.</b> Изменение стороны, товара, происхождения, маршрута или банка требует повторного review.</span></div>
       <div class="guard"><span class="guard-icon">●</span><span><b>Минимальные права доступа.</b> Чувствительные досье должны храниться отдельно от панели.</span></div>
-      <div class="guard"><span class="guard-icon">●</span><span><b>География — allowlist.</b> Отбор рынков выполняется по утверждённому перечню и отдельному clearance сделки.</span></div>
+      <div class="guard"><span class="guard-icon">●</span><span><b>География — allowlist.</b> Код IR исключён из допустимого перечня проекта. До появления серверного контроля это зафиксированное требование, а не технически исполняемый запрет.</span></div>
     </div></section>
   </div>
   <footer>Прототип интерфейса. Не содержит аутентификации, реальных записей, внешних API или функций проведения сделок. Не использовать для загрузки персональных, банковских, договорных или иных конфиденциальных документов. Production-запуск запрещён до отдельной реализации backend, MFA/RBAC, аудита, privacy/security review и письменного допуска.</footer>
@@ -78,14 +80,20 @@ footer{margin:24px 0 4px;padding-top:16px;border-top:1px solid var(--line);color
   const search = document.getElementById('moduleSearch');
   const filter = document.getElementById('moduleFilter');
   const cards = [...document.querySelectorAll('.module')];
+  const results = document.getElementById('moduleResults');
+  const empty = document.getElementById('noResults');
   function apply() {
     const q = search.value.trim().toLocaleLowerCase('ru');
     const f = filter.value;
+    let visible = 0;
     cards.forEach(card => {
       const matchesText = card.innerText.toLocaleLowerCase('ru').includes(q);
       const matchesFilter = f === 'all' || (f === 'control' ? card.dataset.kind === 'control' : card.dataset.kind === 'planned');
       card.hidden = !(matchesText && matchesFilter);
+      if (!card.hidden) visible += 1;
     });
+    results.textContent = 'Показано модулей: ' + visible + ' из ' + cards.length;
+    empty.hidden = visible !== 0;
   }
   search.addEventListener('input', apply);
   filter.addEventListener('change', apply);
