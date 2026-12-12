@@ -289,9 +289,12 @@ class GeographyScreeningReferenceTests(unittest.TestCase):
 
     def test_023_exclusion_is_isolated_to_one_deal(self):
         excluded = make_snapshot([{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}], deal_exclusions=["IR"])
-        independent = make_snapshot(deal_id="TEST-DEAL-002", deal_version_id="TEST-DEAL-002-V1", nodes=[{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"GB"}])
+        independent_same_geo = make_snapshot(deal_id="TEST-DEAL-002", deal_version_id="TEST-DEAL-002-V1", nodes=[{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}])
+        independent_approved = make_snapshot(deal_id="TEST-DEAL-003", deal_version_id="TEST-DEAL-003-V1", nodes=[{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"GB"}])
         self.assertEqual(screen_deal(excluded, POLICY)["status"], "FAIL")
-        self.assertEqual(screen_deal(independent, POLICY)["status"], "PASS")
+        self.assertEqual(screen_deal(independent_same_geo, POLICY)["status"], "HOLD")
+        self.assertNotIn("DEAL_SCOPE_GEO_EXCLUSION:o:IR", screen_deal(independent_same_geo, POLICY)["reason_codes"])
+        self.assertEqual(screen_deal(independent_approved, POLICY)["status"], "PASS")
 
     def test_024_deal_exclusion_is_version_bound(self):
         s = make_snapshot([{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}], deal_exclusions=["IR"])
