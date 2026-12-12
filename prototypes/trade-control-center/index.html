@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a16">
+<title>Trade Control Center — прототип | ZHAKIN TEAM</title>
+<style>
+:root{color-scheme:dark;--bg:#071a16;--panel:#0d241c;--panel2:#102b21;--line:rgba(212,175,55,.22);--gold:#d4af37;--gold2:#e8d49a;--text:#f4f1e8;--muted:#aebfb4;--green:#75c69a;--amber:#e8bd62;--red:#e28a7d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,rgba(212,175,55,.08),transparent 26%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}.shell{max-width:1440px;margin:auto;padding:24px}
+.demo-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 15px;border:1px solid rgba(232,189,98,.42);border-radius:10px;background:rgba(232,189,98,.08);color:#f2d99b;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:20px 0 22px}.identity{display:flex;align-items:center;gap:16px;min-width:0}.brand-slot{width:190px;min-height:82px;display:grid;place-items:center;padding:12px;border:1px dashed rgba(212,175,55,.48);border-radius:12px;background:linear-gradient(145deg,#102820,#071a16);color:var(--gold2);text-align:center;font-size:11px;line-height:1.4}.brand-slot strong{display:block;font-size:12px;letter-spacing:.12em}.title h1{margin:0;font-size:clamp(22px,3vw,32px);letter-spacing:.02em}.title p{margin:4px 0 0;color:var(--muted);font-size:13px}.userbox{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.avatar{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;color:var(--gold2);font-weight:800}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:28px 0 14px}.section-head h2{margin:0;font-size:18px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.stamp{color:var(--muted);font-size:11px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.kpi,.module,.panel{border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(16,43,33,.94),rgba(9,29,22,.96));box-shadow:0 10px 26px rgba(0,0,0,.12)}.kpi{padding:17px}.kpi-label{color:var(--muted);font-size:11px}.kpi-value{margin-top:6px;font-size:28px;font-weight:800;color:var(--gold2)}.kpi-note{margin-top:4px;color:var(--muted);font-size:10px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.toolbar input,.toolbar select{min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#091c16;color:var(--text)}.toolbar input{flex:1 1 240px}.toolbar select{flex:0 1 190px}.toolbar input::placeholder{color:#82968b}
+.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.module{display:flex;gap:14px;padding:17px;min-width:0}.module-index{flex:0 0 38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;color:var(--gold);font-weight:800;font-size:12px}.module-body{min-width:0;flex:1}.module-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.module h3{margin:0;font-size:15px}.module p{margin:5px 0 11px;color:var(--muted);font-size:12px}.module-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#91a79a;font-size:10px}.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line);border-radius:99px;color:var(--gold2);font-size:10px;white-space:nowrap}.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.pill.pending{color:var(--amber)}.pill.demo{color:var(--green)}
+.bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:13px;margin-top:18px}.panel{padding:18px}.panel h2{margin:0 0 12px;font-size:15px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:540px;font-size:12px}th,td{padding:11px 9px;border-bottom:1px solid rgba(212,175,55,.13);text-align:left;white-space:nowrap}th{color:var(--gold2);font-weight:700}td{color:#d4ded7}.empty{padding:20px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:12px;text-align:center}.guard-list{display:grid;gap:10px}.guard{display:flex;gap:10px;color:#c6d3cb;font-size:12px}.guard b{color:var(--gold2)}.guard-icon{color:var(--green)}
+footer{margin:24px 0 4px;padding-top:16px;border-top:1px solid var(--line);color:#8fa398;font-size:10px;line-height:1.6}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.bottom-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.shell{padding:14px}.topbar{align-items:flex-start;flex-direction:column}.identity{align-items:flex-start;flex-direction:column;width:100%}.brand-slot{width:100%;min-height:68px}.userbox{align-self:flex-end}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:13px}.kpi-value{font-size:24px}.modules{grid-template-columns:1fr}.module{padding:14px}.section-head{align-items:flex-start;flex-direction:column}.stamp{font-size:10px}.demo-banner{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="demo-banner"><span>DEMO ENVIRONMENT · TEST DATA ONLY</span><span>Не является рабочей торговой системой</span></div>
+  <header class="topbar">
+    <div class="identity">
+      <div class="brand-slot" aria-label="Место для оригинальной фирменной панели INTERNATIONAL TRADING GROUP">
+        <div><strong>INTERNATIONAL TRADING GROUP</strong>Оригинальная бренд-панель<br>подключается из утверждённого файла</div>
+      </div>
+      <div class="title"><h1>Trade Control Center</h1><p>Внутренняя панель координации торговых операций · ZHAKIN TEAM</p></div>
+    </div>
+    <div class="userbox"><span>ПРОТОТИП · ДОСТУП НЕ ПОДКЛЮЧЁН</span><span class="avatar">TG</span></div>
+  </header>
+
+  <div class="section-head"><div><h2>Управленческий обзор</h2><p>Показатели демонстрационного контура; реальные сделки и участники не загружены.</p></div><span class="stamp">Обновление: демонстрационные данные</span></div>
+  <section class="kpis" aria-label="Демонстрационные показатели">
+    <article class="kpi"><div class="kpi-label">Активные сделки</div><div class="kpi-value">—</div><div class="kpi-note">Нет подключённых данных</div></article>
+    <article class="kpi"><div class="kpi-label">Ожидают доказательств</div><div class="kpi-value">—</div><div class="kpi-note">Реестр не подключён</div></article>
+    <article class="kpi"><div class="kpi-label">Открытые HOLD</div><div class="kpi-value">—</div><div class="kpi-note">Контрольные решения не загружены</div></article>
+    <article class="kpi"><div class="kpi-label">Проверки истекают</div><div class="kpi-value">—</div><div class="kpi-note">Нет сроков проверки</div></article>
+    <article class="kpi"><div class="kpi-label">Ожидают утверждения</div><div class="kpi-value">—</div><div class="kpi-note">Workflow не подключён</div></article>
+  </section>
+
+  <div class="section-head"><div><h2>Десять операционных блоков</h2><p>Структура будущей панели. Каждый модуль связан с контрольными воротами сделки.</p></div></div>
+  <div class="toolbar" role="search">
+    <input id="moduleSearch" type="search" placeholder="Найти модуль…" aria-label="Поиск по модулям">
+    <select id="moduleFilter" aria-label="Фильтр модулей"><option value="all">Все модули</option><option value="planned">Ожидают реализации</option><option value="control">Контрольные функции</option></select>
+  </div>
+  <section class="modules" id="modules">
+    <article class="module" data-kind="planned"><span class="module-index">01</span><div class="module-body"><div class="module-top"><h3>Deal Pipeline</h3><span class="pill pending">Планируется</span></div><p>Реестр запросов, Deal ID, этап, владелец, версия, срок следующего действия.</p><div class="module-foot"><span>Воронка сделок</span><span>Модуль 01 / 10</span></div></div></article>
+    <article class="module" data-kind="control"><span class="module-index">02</span><div class="module-body"><div class="module-top"><h3>Buyer Verification</h3><span class="pill pending">Планируется</span></div><p>Проверка юридической идентичности, полномочий, бенефициаров и подтверждения спроса.</p><div class="module-foot"><span>Counterparty gate</span><span>Модуль 02 / 10</span></div></div></article>
+    <article class="module" data-kind="control"><span class="module-index">03</span><div class="module-body"><div class="module-top"><h3>Supplier Verification</h3><span class="pill pending">Планируется</span></div><p>Проверка поставщика, полномочий, доступности товара и документального подтверждения предложения.</p><div class="module-foot"><span>Supply validation</span><span>Модуль 03 / 10</span></div></div></article>
+    <article class="module" data-kind="planned"><span class="module-index">04</span><div class="module-body"><div class="module-top"><h3>Product & Specification</h3><span class="pill pending">Планируется</span></div><p>Товар, классификация, происхождение, качество, спецификация и документы.</p><div class="module-foot"><span>Product gate</span><span>Модуль 04 / 10</span></div></div></article>
+    <article class="module" data-kind="planned"><span class="module-index">05</span><div class="module-body"><div class="module-top"><h3>Market & Route</h3><span class="pill pending">Планируется</span></div><p>Допустимые рынки, маршрут, транзитные точки, перевозчики и сервисные участники.</p><div class="module-foot"><span>Route validation</span><span>Модуль 05 / 10</span></div></div></article>
+    <article class="module" data-kind="control"><span class="module-index">06</span><div class="module-body"><div class="module-top"><h3>Compliance Control</h3><span class="pill pending">Планируется</span></div><p>KYC/KYB, санкции, экспортный контроль, конечное использование и юридическое заключение.</p><div class="module-foot"><span>Compliance hard gate</span><span>Модуль 06 / 10</span></div></div></article>
+    <article class="module" data-kind="control"><span class="module-index">07</span><div class="module-body"><div class="module-top"><h3>Banking & Funds</h3><span class="pill pending">Планируется</span></div><p>Плательщик и получатель, банки, источник средств, прозрачность платёжного маршрута.</p><div class="module-foot"><span>Banking review</span><span>Модуль 07 / 10</span></div></div></article>
+    <article class="module" data-kind="planned"><span class="module-index">08</span><div class="module-body"><div class="module-top"><h3>Deal Economics</h3><span class="pill pending">Планируется</span></div><p>Цена, затраты, валютные курсы, оборотный капитал, маржа и стресс-сценарии.</p><div class="module-foot"><span>Financial model</span><span>Модуль 08 / 10</span></div></div></article>
+    <article class="module" data-kind="planned"><span class="module-index">09</span><div class="module-body"><div class="module-top"><h3>Logistics & Execution</h3><span class="pill pending">Планируется</span></div><p>Этапы перевозки, инспекции, транспортные документы, приёмка и претензионная работа.</p><div class="module-foot"><span>Execution control</span><span>Модуль 09 / 10</span></div></div></article>
+    <article class="module" data-kind="control"><span class="module-index">10</span><div class="module-body"><div class="module-top"><h3>Approvals & Audit Trail</h3><span class="pill pending">Планируется</span></div><p>Полномочия, решения по версиям сделки, условия согласования и журнал действий.</p><div class="module-foot"><span>Governance & audit</span><span>Модуль 10 / 10</span></div></div></article>
+  </section>
+
+  <div class="bottom-grid">
+    <section class="panel"><h2>Реестр сделок</h2><div class="empty">Реальные сделки не подключены. После утверждения защищённого backend здесь появятся только записи, доступные текущей роли.</div></section>
+    <section class="panel"><h2>Обязательные ограничения</h2><div class="guard-list">
+      <div class="guard"><span class="guard-icon">●</span><span><b>HOLD / FAIL блокируют переход.</b> Положительная маржа не отменяет контрольный запрет.</span></div>
+      <div class="guard"><span class="guard-icon">●</span><span><b>Новая версия — новая проверка.</b> Изменение стороны, товара, происхождения, маршрута или банка требует повторного review.</span></div>
+      <div class="guard"><span class="guard-icon">●</span><span><b>Минимальные права доступа.</b> Чувствительные досье должны храниться отдельно от панели.</span></div>
+      <div class="guard"><span class="guard-icon">●</span><span><b>География — allowlist.</b> Отбор рынков выполняется по утверждённому перечню и отдельному clearance сделки.</span></div>
+    </div></section>
+  </div>
+  <footer>Прототип интерфейса. Не содержит аутентификации, реальных записей, внешних API или функций проведения сделок. Не использовать для загрузки персональных, банковских, договорных или иных конфиденциальных документов. Production-запуск запрещён до отдельной реализации backend, MFA/RBAC, аудита, privacy/security review и письменного допуска.</footer>
+</div>
+<script>
+(() => {
+  const search = document.getElementById('moduleSearch');
+  const filter = document.getElementById('moduleFilter');
+  const cards = [...document.querySelectorAll('.module')];
+  function apply() {
+    const q = search.value.trim().toLocaleLowerCase('ru');
+    const f = filter.value;
+    cards.forEach(card => {
+      const matchesText = card.innerText.toLocaleLowerCase('ru').includes(q);
+      const matchesFilter = f === 'all' || (f === 'control' ? card.dataset.kind === 'control' : card.dataset.kind === 'planned');
+      card.hidden = !(matchesText && matchesFilter);
+    });
+  }
+  search.addEventListener('input', apply);
+  filter.addEventListener('change', apply);
+})();
+</script>
+</body>
+</html>
