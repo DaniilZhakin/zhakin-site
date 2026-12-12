@@ -44,7 +44,14 @@ GitHub Actions завершил workflow со статусом SUCCESS. Выпо
 
 **Вывод:** GEO-001…GEO-020 пройдены на уровне синтетической reference model в CI. Статус backend остаётся NOT IMPLEMENTED; полная программа приёмки остаётся OPEN.
 
-## 4. Исправление deal-scoped revision\n\n- Глобальная блокировка IR удалена: IR / IRN / 364 и aliases сохраняются в master geography registry как canonical IR / RESOLVED.\n- Исключение хранится в deal_exclusions конкретной immutable deal version; только совпадение в этой сделке даёт FAIL. Другие сделки проходят собственную market policy.\n- В первом CI-прогоне новой модели (run #10, commit 5992ac17ead9d32af797dc8544ad04703fa723ee) завершились успешно 23 из 24 тестов. Единственный сбой GEO-018 вызван старой фикстурой без deal_exclusions. Фикстура исправлена в текущей ветке; повторный CI-прогон ещё не получен.\n- В тест test_023 добавлена проверка той же IR географии во второй сделке: без локального исключения она получает HOLD по синтетической market policy, а не FAIL от чужой сделки. Отдельная контрольная сделка с APPROVED тестовыми странами получает PASS.\n\n## 5. Следующий этап
+## 4. Исправление deal-scoped revision
+
+- Глобальная блокировка IR удалена: IR / IRN / 364 и aliases сохраняются в master geography registry как canonical IR / RESOLVED.
+- Исключение хранится в deal_exclusions конкретной immutable deal version; только совпадение в этой сделке даёт FAIL. Другие сделки проходят собственную market policy.
+- В первом CI-прогоне новой модели (run #10, commit 5992ac17ead9d32af797dc8544ad04703fa723ee) завершились успешно 23 из 24 тестов. Единственный сбой GEO-018 вызван старой фикстурой без deal_exclusions. Фикстура исправлена в текущей ветке; повторный CI-прогон ещё не получен.
+- В тест test_023 добавлена проверка той же IR географии во второй сделке: без локального исключения она получает HOLD по синтетической market policy, а не FAIL от чужой сделки. Отдельная контрольная сделка с APPROVED тестовыми странами получает PASS.
+
+## 5. Следующий этап
 
 1. Провести независимый code review reference model и согласовать семантику с ITG-GEO-SVC-001.
 2. Спроектировать contract tests для Deal Snapshot Adapter и clearance validation.
