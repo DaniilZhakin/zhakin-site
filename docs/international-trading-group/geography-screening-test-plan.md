@@ -111,3 +111,22 @@
 Целевые требования BE-001…BE-018 определены в ITG-GEO-BE-001 (`geography-screening-backend-contract.md`). Они охватывают authoritative snapshot, запрет browser override, deal-level authorization, snapshot binding, idempotency, concurrency, stale evidence, dependency failure, replay, audit integrity и privacy.
 
 **Статус всех BE-001…BE-018: NOT RUN / NOT IMPLEMENTED.** Backend, API, Deal Snapshot Adapter, authorization service, persistence, queue и integration fixtures отсутствуют. Успешные GEO reference tests не могут засчитываться как backend contract или security acceptance. После реализации backend каждый BE-сценарий должен получить отдельный воспроизводимый результат и артефакт.
+
+
+## 9. Machine-readable contract artifact checks
+
+Workflow scope has been expanded to run both the 26 geography reference tests and structural checks for the OpenAPI/JSON Schema/fixture package.
+
+The new artifact test module is `tests/test_geography_screening_contract_artifacts.py`. It checks:
+- JSON parsing and JSON Schema draft declarations;
+- required deal/version and clearance-binding fields;
+- deal-version-only exclusion scope;
+- synthetic fixture uniqueness and core deal-scope invariants;
+- Iran's continued presence in the shared registry when no deal exclusion is present;
+- rejection of browser-supplied overrides;
+- cross-deal clearance replay rejection;
+- required OpenAPI 3.1 paths and closed request schema.
+
+These are structural guardrails only. They do not perform full OpenAPI validation, standards-compliant JSON Schema evaluation, API execution, backend integration, authorization testing, or security acceptance.
+
+**Backend requirements BE-001…BE-018 remain NOT RUN / NOT IMPLEMENTED.** The machine-readable package is a design and test-fixture baseline, not evidence that the API or backend exists.
