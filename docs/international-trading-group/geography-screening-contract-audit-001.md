@@ -58,7 +58,7 @@ HTML-прототип не подключён к сервису и коррек�
 
 ## 6. Итоговый статус
 
-- Reference model: исправление GEO-026 внесено; ожидается CI на новом commit SHA.
+- Reference model: исправление GEO-026 внесено; GitHub Actions run #28 завершился SUCCESS — 26 tests, 0 failures, 0 errors; проверенный PR head SHA 39080f1286adb463e371bd7e45d9093e4d0ca78b.
 - Документация: синхронизирована до GEO-026.
 - UI: только демонстрационный прототип.
 - Backend: NOT IMPLEMENTED.
