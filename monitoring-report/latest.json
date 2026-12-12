@@ -1,29 +1,37 @@
 {
-  "timestamp": "2026-12-12T11:07:57Z",
+  "timestamp": "2026-12-12T16:58:28Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
     "sitemap_urls": 70,
     "sitemap_unique": true,
-    "required_pages": 48,
+    "required_pages": 49,
     "sitemap_coverage": true,
-    "available_pages": 48,
-    "canonical_ok_pages": 48,
-    "jsonld_pages": 48,
+    "available_pages": 49,
+    "canonical_ok_pages": 49,
+    "jsonld_pages": 49,
     "noindex_pages": 0,
-    "avg_response_time_ms": 138.2,
-    "max_response_time_ms": 441,
-    "health_score": 100.0,
+    "avg_response_time_ms": 183.9,
+    "max_response_time_ms": 624,
+    "health_score": 99.0,
     "health_grade": "healthy"
   },
-  "health_score": 100.0,
+  "health_score": 99.0,
   "health_grade": "healthy",
   "trend_direction": "stable",
-  "trend_delta": 0.0,
-  "baseline_timestamp": "2026-12-12T09:48:51Z",
-  "warnings": [],
-  "page_changes": {},
+  "trend_delta": -1.0,
+  "baseline_timestamp": "2026-12-12T11:07:57Z",
+  "warnings": [
+    "page-level change: /international-trading-group.html"
+  ],
+  "page_changes": {
+    "/international-trading-group.html": [
+      "new page in monitored baseline"
+    ]
+  },
   "critical_pages": [],
-  "warning_pages": [],
-  "status": "ok"
+  "warning_pages": [
+    "/international-trading-group.html"
+  ],
+  "status": "warning"
 }
