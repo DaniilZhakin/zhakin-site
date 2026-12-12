@@ -199,7 +199,7 @@ PASS означает только прохождение данного гео�
 2. реализовать авторитетную загрузку immutable DealVersion и запрет доверия к браузерному payload;
 3. реализовать нормализатор, policy engine и whole-chain validator;
 4. обеспечить version binding, idempotency, audit integrity и безопасную обработку ошибок;
-5. выполнить автоматизированные unit/contract/integration/security tests, включая всю GEO-001…GEO-025 матрицу;
+5. выполнить автоматизированные unit/contract/integration/security tests, включая всю GEO-001…GEO-026 матрицу;
 6. провести threat modeling, code review, независимый security/privacy/legal review;
 7. подтвердить, что клиентский интерфейс не может обойти серверный gate;
 8. получить письменный sign-off владельцев бизнеса, security и compliance.
