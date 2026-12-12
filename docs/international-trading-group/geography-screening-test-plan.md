@@ -10,7 +10,7 @@
 
 Документ переводит сценарии GEO-001…GEO-026 в проверяемую программу приёмки. Он разделяет проверки чистой логики, API-контракта, интеграций и безопасности, чтобы результат unit-теста не выдавался за подтверждение работы всей системы.
 
-**Текущий статус:** DEAL-SCOPED REFERENCE MODEL CI PASS / BACKEND NOT IMPLEMENTED. Актуальный GitHub Actions run #32 подтвердил 26 синтетических тестовых методов, 26/26 PASS, 0 failures, 0 errors. Проверенный PR head SHA: `fd53097ce434c86fe892c5d9843078a671c11fa6`. Это подтверждает только синтетическую reference model и не является приёмкой backend, интеграций или юридическим clearance.
+**Текущий статус:** DEAL-SCOPED REFERENCE MODEL CI PASS / BACKEND NOT IMPLEMENTED. Актуальный GitHub Actions run #32 подтвердил 26 синтетических тестовых методов, 26/26 PASS, 0 failures, 0 errors. Проверенный PR head SHA: `fd53097ce434c86fe892c5d9843078a671c11fa6`. Это подтверждает только синтетическую reference model и не является приёмкой backend, интеграций или юридическим clearance. После run #32 в PR добавлены только проектные документы ITG-GEO-BE-001 и синхронизация документации; тестовый Python-файл и workflow не менялись. Для этих documentation-only commits новый CI run не зарегистрирован; run #32 не следует трактовать как проверку новых текстовых документов.
 
 **Предыдущие успешные прогоны:** run #28 и #30. Они сохранены как исторические результаты; актуальным считается run #32 на SHA `fd53097ce434c86fe892c5d9843078a671c11fa6`.
 
@@ -103,4 +103,4 @@
 
 ## 7. Открытые зависимости
 
-До исполнения полной программы необходимо реализовать и отдельно утвердить: Deal Service snapshot contract, versioned geography registry, alias registry, policy bundle lifecycle, screening engine, audit storage, idempotency store, event handling и тестовые адаптеры зависимостей. Ни один из этих компонентов не считается существующим только на основании данного плана или reference model.
+До исполнения полной программы необходимо реализовать и отдельно утвердить: Deal Service snapshot contract, versioned geography registry, alias registry, policy bundle lifecycle, screening engine, audit storage, idempotency store, event handling и тестовые адаптеры зависимостей. Целевой API/security contract описан в ITG-GEO-BE-001; сам документ не означает, что перечисленные компоненты реализованы. Ни один из этих компонентов не считается существующим только на основании данного плана или reference model.
