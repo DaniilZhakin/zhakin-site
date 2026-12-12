@@ -33,7 +33,7 @@
 11. [Control Center Architecture](control-center-architecture.md) — модули, сквозной процесс, системные границы и принципы.
 12. [Control Center Data Model](control-center-data-model.md) — логические сущности, доказательства и версионирование.
 13. [Control Center Security & Access](control-center-security-access.md) — классификация данных, роли, технические контроли и go-live gates.
-14. [Control Center MVP & Acceptance](control-center-mvp-acceptance.md) — состав MVP, исключения, этапы и критерии приёмки.
+14. [Control Center MVP & Acceptance](control-center-mvp-acceptance.md) — состав MVP, исключения, этапы и критерии приёмки.\n15. [Control Center Dashboard UI](control-center-dashboard-ui.md) — интерфейс внутренней панели, фирменная карточка, десять контрольных блоков, географические ограничения и критерии адаптации.
 
 ## Управление документами
 
