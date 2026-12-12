@@ -38,7 +38,6 @@
 16. [Geography Allowlist Policy](geography-allowlist-policy.md) — обязательная географическая политика, исключение IR, проверка транзита и fail-closed правила.
 17. [Geography Screening Service Spec](geography-screening-service-spec.md) — серверный API-контракт, нормализация геоданных, version binding, аудит и тестовая матрица GEO-001…GEO-020.
 18. [Geography Screening Test Plan](geography-screening-test-plan.md) — уровни испытаний, критерии приёмки и проверка всех GEO-001…GEO-020.
-19. [Geography Screening Reference Tests](../../tests/test_geography_screening_reference.py) — синтетическая исполняемая модель и 20 unit-сценариев; не production-код.
 19. [Geography Screening Reference Tests](../../tests/test_geography_screening_reference.py) — исполняемая синтетическая модель и 20 unit-сценариев; не production-код.
 
 ## Управление документами
