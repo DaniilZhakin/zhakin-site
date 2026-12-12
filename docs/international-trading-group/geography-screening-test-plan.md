@@ -4,15 +4,15 @@
 **Версия:** 0.6 · 12 декабря 2026 года  
 **Статус:** deal-scoped reference model — GitHub Actions CI 25/25 PASS; backend не реализован, contract/integration/security acceptance не проводились.  
 **Основание:** ITG-GEO-001 и ITG-GEO-SVC-001.  
-**Среда:** GitHub Actions, Ubuntu 26.04, Python 3.12.16; только синтетические данные. Последний подтверждённый успешный прогон: GitHub Actions run #22 на PR merge commit 50bd1df317c829ef67ff7250079830951ef119e1; head SHA 05d5d34645687737e1d69ebf8d94e426b0ac7742.
+**Среда:** GitHub Actions, Ubuntu 26.04, Python 3.12.16; только синтетические данные. Последний подтверждённый успешный прогон: GitHub Actions run #23 на PR merge commit 447c99be0f5f545718f7b0f770155dcdef85f5e4; head SHA 13c64a702ffce3cd45ba6fd2d5c431645ceca8c5.
 
 ## 1. Назначение
 
 Документ переводит сценарии GEO-001…GEO-025 в проверяемую программу приёмки. Он разделяет проверки чистой логики, API-контракта, интеграций и безопасности, чтобы результат unit-теста не выдавался за подтверждение работы всей системы.
 
-**Текущий статус:** DEAL-SCOPED REFERENCE MODEL CI PASS / BACKEND NOT IMPLEMENTED. GitHub Actions run #21 подтвердил 25 синтетических тестовых методов, 25/25 PASS, 0 failures, 0 errors. Проверенный PR merge commit: a000b27b1812e827181a321ed7089add84f00e2b; head SHA: c0664fc3de62d2509db0e582c3edbd448f0d96b9. Это подтверждает только синтетическую reference model и не является приёмкой backend, интеграций или юридическим clearance.
+**Текущий статус:** DEAL-SCOPED REFERENCE MODEL CI PASS / BACKEND NOT IMPLEMENTED. GitHub Actions run #23 подтвердил 25 синтетических тестовых методов, 25/25 PASS, 0 failures, 0 errors. Проверенный PR merge commit: 447c99be0f5f545718f7b0f770155dcdef85f5e4; head SHA: 13c64a702ffce3cd45ba6fd2d5c431645ceca8c5. Это подтверждает только синтетическую reference model и не является приёмкой backend, интеграций или юридическим clearance.
 
-**Последнее подтверждённое испытание:** 12 декабря 2026 года; GitHub Actions run #22, run ID 49005242265, job ID 150731168259, 25 tests, 0 failures, 0 errors.
+**Последнее подтверждённое испытание:** 12 декабря 2026 года; GitHub Actions run #23, run ID 49005327482, job ID 150731439843, 25 tests, 0 failures, 0 errors.
 
 ## 2. Общие условия испытаний
 
