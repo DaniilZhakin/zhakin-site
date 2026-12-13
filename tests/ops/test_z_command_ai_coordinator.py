@@ -35,6 +35,19 @@ class CoordinatorTests(unittest.TestCase):
         self.assertEqual(result["status"], "STALE")
         self.assertEqual(result["severity"], "warning")
 
+    def test_old_event_driven_success_is_healthy(self):
+        workflow = {"id": 1, "state": "active"}
+        run = {"status": "completed", "conclusion": "success", "updated_at": (self.now - timedelta(days=14)).isoformat()}
+        result = coordinator.assess_workflow("digital-profile-integrity.yml", workflow, run, self.now, cadence_hours=None)
+        self.assertEqual(result["status"], "HEALTHY")
+        self.assertEqual(result["severity"], "ok")
+
+    def test_event_driven_workflow_without_run_is_not_yet_triggered(self):
+        workflow = {"id": 1, "state": "active"}
+        result = coordinator.assess_workflow("digital-profile-integrity.yml", workflow, None, self.now, cadence_hours=None)
+        self.assertEqual(result["status"], "NOT_YET_TRIGGERED")
+        self.assertEqual(result["severity"], "warning")
+
     def test_recent_success_is_healthy(self):
         workflow = {"id": 1, "state": "active"}
         run = {"status": "completed", "conclusion": "success", "updated_at": self.now.isoformat()}
