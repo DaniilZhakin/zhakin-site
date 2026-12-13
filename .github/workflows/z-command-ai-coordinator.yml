@@ -1,0 +1,47 @@
+name: ZHAKIN COMMAND AI — Robot Coordinator
+
+on:
+  schedule:
+    - cron: '47 7 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/ops/z_command_ai_coordinator.py'
+      - 'tests/ops/test_z_command_ai_coordinator.py'
+      - '.github/workflows/z-command-ai-coordinator.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: zhak-command-ai-coordinator
+  cancel-in-progress: false
+
+jobs:
+  observe-robots:
+    name: Read-only robot health coordination
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile coordinator and run tests
+        run: |
+          python3 -m py_compile scripts/ops/z_command_ai_coordinator.py
+          python3 -m unittest discover -s tests/ops -p 'test_*.py' -v
+      - name: Inspect registered automation workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/ops/z_command_ai_coordinator.py
+      - name: Upload coordinator report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zhak-command-ai-robot-status
+          path: command-ai-report/
+          if-no-files-found: warn
+          retention-days: 30
