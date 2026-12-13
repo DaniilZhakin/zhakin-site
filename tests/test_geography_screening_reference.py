@@ -39,7 +39,7 @@ def normalize_geo(value):
     folded = re.sub(r"\s+", " ", raw.casefold())
     upper = raw.upper()
     if upper in IR_CODES or folded in IR_ALIASES:
-        return {"code": "IR", "status": "BLOCKED", "reason": "IR_HARD_BLOCK"}
+        return {"code": "IR", "status": "RESOLVED", "reason": "ISO_OR_CONFIRMED_ALIAS"}
     if "iran" in folded or "иран" in folded:
         return {"code": None, "status": "REVIEW_REQUIRED", "reason": "POSSIBLE_IR_ALIAS"}
     if upper in TEST_CODES:
@@ -59,6 +59,7 @@ def screen_deal(snapshot, policy, dependency_error=False):
     nodes = snapshot.get("nodes") or []
     seen = {node.get("type") for node in nodes}
     reasons, evaluated, blocked = [], [], False
+    deal_restrictions = {str(x.get("geo_code", "")).upper() for x in snapshot.get("transaction_restrictions", [])}
 
     if not snapshot.get("deal_id") or not snapshot.get("deal_version_id") or not snapshot.get("snapshot_hash"):
         reasons.append("DEAL_SNAPSHOT_INCOMPLETE")
@@ -72,7 +73,11 @@ def screen_deal(snapshot, policy, dependency_error=False):
         if status == "BLOCKED":
             blocked = True
         elif status == "RESOLVED":
-            status = policy.get("countries", {}).get(code, "NOT_APPROVED")
+            if code in deal_restrictions:
+                status = "BLOCKED"
+                blocked = True
+            else:
+                status = policy.get("countries", {}).get(code, "NOT_APPROVED")
             if status == "BLOCKED":
                 blocked = True
             elif status != "APPROVED":
@@ -174,27 +179,50 @@ def make_snapshot(nodes=None, **overrides):
 
 
 class GeographyScreeningReferenceTests(unittest.TestCase):
-    def test_001_ir_destination_fails(self):
+    def test_001_ir_destination_is_not_globally_blocked(self):
         s = make_snapshot([{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"IR"}])
-        self.assertEqual(screen_deal(s, POLICY)["status"], "FAIL")
+        self.assertEqual(screen_deal(s, POLICY)["status"], "HOLD")
 
-    def test_002_irn_origin_fails(self):
+    def test_002_irn_origin_is_not_globally_blocked(self):
         s = make_snapshot([{"id":"o","type":"origin","country":"IRN"},{"id":"d","type":"destination","country":"GB"}])
-        self.assertEqual(screen_deal(s, POLICY)["status"], "FAIL")
+        self.assertEqual(screen_deal(s, POLICY)["status"], "HOLD")
 
-    def test_003_numeric_364_transit_fails(self):
+    def test_003_numeric_364_transit_is_not_globally_blocked(self):
         s = make_snapshot([{"id":"o","type":"origin","country":"US"},{"id":"t","type":"transit","country":"364"},{"id":"d","type":"destination","country":"GB"}])
-        self.assertEqual(screen_deal(s, POLICY)["status"], "FAIL")
+        self.assertEqual(screen_deal(s, POLICY)["status"], "HOLD")
 
-    def test_004_confirmed_alias_fails(self):
+    def test_004_confirmed_alias_is_not_globally_blocked(self):
         s = make_snapshot([{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"GB"},{"id":"w","type":"warehouse","country":"Иран"}])
-        self.assertEqual(screen_deal(s, POLICY)["status"], "FAIL")
+        self.assertEqual(screen_deal(s, POLICY)["status"], "HOLD")
 
-    def test_005_ir_party_bank_carrier_end_user_fails(self):
+    def test_005_ir_party_bank_carrier_end_user_not_globally_blocked(self):
         for kind in ("party", "bank", "carrier", "end_user"):
             with self.subTest(kind=kind):
                 s = make_snapshot([{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"GB"},{"id":"x","type":kind,"country":"IR"}])
-                self.assertEqual(screen_deal(s, POLICY)["status"], "FAIL")
+                self.assertEqual(screen_deal(s, POLICY)["status"], "HOLD")
+
+    def test_021_ir_restriction_applies_only_to_named_deal_version(self):
+        restricted = make_snapshot(
+            [{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}],
+            transaction_restrictions=[{"geo_code":"IR","scope":"ALL_NODES","reason":"USER_DEFINED_DEAL_RESTRICTION","decision_reference":"TEST-DECISION-001"}]
+        )
+        unrestricted = make_snapshot(
+            [{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}],
+            deal_id="TEST-DEAL-002", deal_version_id="TEST-DEAL-002-V1",
+            transaction_restrictions=[]
+        )
+        self.assertEqual(screen_deal(restricted, POLICY)["status"], "FAIL")
+        self.assertEqual(screen_deal(unrestricted, POLICY)["status"], "HOLD")
+
+    def test_022_ir_restriction_does_not_mutate_shared_policy(self):
+        before = dict(POLICY["countries"])
+        s = make_snapshot(
+            [{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}],
+            transaction_restrictions=[{"geo_code":"IR","scope":"ALL_NODES","reason":"USER_DEFINED_DEAL_RESTRICTION","decision_reference":"TEST-DECISION-002"}]
+        )
+        screen_deal(s, POLICY)
+        self.assertEqual(POLICY["countries"], before)
+        self.assertNotIn("IR", POLICY["countries"])
 
     def test_006_blocked_transit_fails(self):
         p = {"version": POLICY["version"], "countries": {**POLICY["countries"], "TR":"BLOCKED"}}
@@ -250,7 +278,7 @@ class GeographyScreeningReferenceTests(unittest.TestCase):
         self.assertEqual(second[0], "REPLAY")
 
     def test_018_block_survives_dependency_failure(self):
-        s = make_snapshot([{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}])
+        s = make_snapshot([{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}], transaction_restrictions=[{"geo_code":"IR","scope":"ALL_NODES","reason":"TEST","decision_reference":"TEST-DECISION-003"}])
         self.assertEqual(screen_deal(s, POLICY, dependency_error=True)["status"], "FAIL")
 
     def test_019_duplicate_event_is_idempotent(self):
