@@ -1,0 +1,73 @@
+name: ZHAKIN Autonomous Site Audit
+
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: zhakin-autonomous-site-audit
+  cancel-in-progress: false
+
+jobs:
+  production-audit:
+    name: Read-only production audit robot
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run read-only audit
+        id: audit
+        continue-on-error: true
+        env:
+          SITE_URL: https://xn--80alhhq.xn--p1ai
+        run: python3 scripts/ops/autonomous_site_audit.py
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zhakin-autonomous-site-audit
+          path: autonomous-audit-report/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Open or update a single incident issue
+        if: steps.audit.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          title='[AUTOMATED] Жакин.рф production audit requires attention'
+          body_file=autonomous-audit-report/LATEST.md
+          marker='<!-- zhakin-autonomous-audit-incident -->'
+          body="$marker
+          Автоматический read-only аудит обнаружил критические ошибки. Отчёт приложен ниже.
+          Повторные запуски обновляют эту задачу, а не создают дубликаты.
+
+          $(cat "$body_file")"
+          issue_number=$(gh issue list --repo "$REPOSITORY" --state open --search 'AUTOMATED Жакин.рф production audit' --json number,title --jq '.[] | select(.title == "[AUTOMATED] Жакин.рф production audit requires attention") | .number' | head -n 1)
+          if [ -n "$issue_number" ]; then
+            gh issue comment "$issue_number" --repo "$REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$REPOSITORY" --title "$title" --body "$body" --label "bug"
+          fi
+
+      - name: Fail visibly when critical checks fail
+        if: steps.audit.outcome == 'failure'
+        run: |
+          echo 'Autonomous audit found critical production checks. See artifact and incident issue.'
+          exit 1
