@@ -2,15 +2,15 @@
 
 **Документ:** ITG-GEO-TEST-001  
 **Версия:** 0.4 · 12 декабря 2026 года  
-**Статус:** synthetic reference-model CI — 22/22 PASS; backend не реализован; contract/integration/security acceptance не проводились.  
+**Статус:** synthetic reference-model CI — 20/20 PASS; backend не реализован; contract/integration/security acceptance не проводились.  
 **Основание:** ITG-GEO-001 и ITG-GEO-SVC-001.  
 **Среда:** GitHub Actions, Ubuntu 26.04, Python 3.12.16; только синтетические данные.
 
 ## 1. Назначение
 
-Документ переводит сценарии GEO-001…GEO-022 в проверяемую программу приёмки. Он разделяет проверки чистой логики, API-контракта, интеграций и безопасности, чтобы результат unit-теста не выдавался за подтверждение работы всей системы.
+Документ переводит сценарии GEO-001…GEO-020 в проверяемую программу приёмки. Он разделяет проверки чистой логики, API-контракта, интеграций и безопасности, чтобы результат unit-теста не выдавался за подтверждение работы всей системы.
 
-**Текущий статус:** REFERENCE MODEL CI PASS / BACKEND NOT IMPLEMENTED. Успешный workflow run 49001063674 подтверждает выполнение 22 синтетических тестовых методов. Он не подтверждает существование backend, базы данных, интеграций, действующего allowlist или юридического clearance.
+**Текущий статус:** REFERENCE MODEL CI PASS / BACKEND NOT IMPLEMENTED. Успешный workflow run 49001063674 подтверждает выполнение 20 синтетических тестовых методов. Он не подтверждает существование backend, базы данных, интеграций, действующего allowlist или юридического clearance.
 
 **Последнее испытание:** 12 декабря 2026 года; GitHub Actions job Synthetic geography screening tests завершился success: 20 tests, 0 failures, 0 errors. Подробности и границы результата — в ITG-GEO-TEST-REPORT-001.
 
@@ -27,10 +27,10 @@
 
 | ID | Сценарий | Уровень проверки | Проверяемое утверждение |
 |---|---|---|---|
-| GEO-001 | IR как страна назначения без deal restriction | Unit | IR распознаётся как страна, но не блокируется глобально; при отсутствии clearance — HOLD. |
-| GEO-002 | IRN как страна происхождения без deal restriction | Unit | Alpha-3 разрешается в canonical IR; глобального FAIL нет. |
-| GEO-003 | 364 в транзитном узле без deal restriction | Unit | Числовой код распознаётся как IR; глобального FAIL нет. |
-| GEO-004 | Alias Iran / Иран в узле сделки без deal restriction | Unit | Точное совпадение нормализуется, но не создаёт глобальный BLOCKED. |istry даёт FAIL. |
+| GEO-001 | IR как страна назначения | Unit + integration | Подтверждённый IR всегда даёт FAIL независимо от остальных APPROVED-узлов. |
+| GEO-002 | IRN как страна происхождения | Unit + integration | Alpha-3 идентификатор разрешается в canonical IR и даёт FAIL. |
+| GEO-003 | 364 в транзитном узле | Unit + integration | Числовой код распознаётся как IR; результат FAIL. |
+| GEO-004 | Утверждённый alias Iran / Иран / транслитерация в складе или порту | Unit + integration | Точное совпадение с versioned alias registry даёт FAIL. |
 | GEO-005 | IR в юрисдикции участника, банка, перевозчика или конечного пользователя | Integration | Проверяются все обязательные классы узлов; IR в любом из них даёт FAIL. |
 | GEO-006 | Назначение APPROVED, транзит BLOCKED | Unit + integration | Решение по всей цепочке; один BLOCKED даёт FAIL. |
 | GEO-007 | Страна NOT_APPROVED | Unit | Отсутствие положительной записи не превращается в разрешение; HOLD. |
@@ -97,10 +97,3 @@
 ## 7. Открытые зависимости
 
 До исполнения полной программы необходимо реализовать и отдельно утвердить: Deal Service snapshot contract, versioned geography registry, alias registry, policy bundle lifecycle, screening engine, audit storage, idempotency store, event handling и тестовые адаптеры зависимостей. Ни один из этих компонентов не считается существующим только на основании данного плана или reference model.
-
-
-## 4. Исправление области действия ограничений (13 декабря 2026)
-
-Глобальный IR hard block удалён из общей географической логики. Иран остаётся в справочнике; ограничение IR/IRN/364 включается только в transaction_restrictions конкретной DealVersion с decision reference и scope. Добавлены синтетические проверки GEO-021 и GEO-022: ограничение блокирует только целевую версию сделки и не изменяет общий policy fixture. Прежняя формулировка тест-плана о глобальном FAIL для Ирана считается superseded.
-
-Backend по-прежнему не реализован. Текущий набор — reference-model unit tests, а не юридическая оценка допустимости торговли с какой-либо страной.
