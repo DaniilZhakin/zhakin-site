@@ -87,3 +87,19 @@ Run #23 (`49005327482`) проверил PR merge commit `447c99be0f5f545718f7b0
 - Результат: 26/26, 0 failures, 0 errors.
 
 Прогон охватывает актуальный head PR после синхронизации README, спецификации, плана испытаний и отчёта аудита. Backend по-прежнему NOT IMPLEMENTED.
+
+
+## 9. Расширенная проверка артефактов контракта — 13 декабря 2026 года
+
+Текущий workflow PR #228 расширен: теперь он запускает оба набора файлов по шаблону `test_geography_screening_*.py`.
+
+- GitHub Actions workflow: **Trade Geography Reference Tests**, run #45.
+- Run ID: `49010950014`; job ID: `150749803198`.
+- Проверенный head SHA: `3253ecf7ee994a048381fb462a70703706e47426`.
+- Результат workflow/job: **SUCCESS**.
+- Состав набора: 26 методов reference model + 10 структурных проверок контрактных артефактов = **36 тестовых методов**.
+- Контрактные проверки охватывают JSON Schema, обязательные поля deal/version binding, локальную область исключения, synthetic fixtures, запрет browser override и наличие основных OpenAPI endpoints.
+
+Граница результата: 10 дополнительных проверок подтверждают структуру и согласованность черновых файлов OpenAPI/JSON Schema/fixtures, но не являются полной валидацией спецификаций внешними валидаторами и не заменяют API/backend integration tests.
+
+**Итог:** текущий CI PR #228 успешно проверяет 36 тестовых методов. Backend остаётся NOT IMPLEMENTED; contract runtime, integration, security, privacy и legal acceptance остаются OPEN.
