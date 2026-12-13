@@ -1,6 +1,6 @@
 # ZHAKIN Autonomous Site Operations Robot
 
-**Status:** implementation proposal in an isolated feature branch; not yet active on the default branch.
+**Status:** merged into `main` on 13 December 2026 (PR #231).
 **Mode:** read-only production audit, daily schedule, manual dispatch, evidence artifact, deduplicated incident issue.
 **Production mutations:** disabled.
 
@@ -16,15 +16,15 @@
 
 ## Schedule and activation
 
-- Scheduled daily at 07:23 UTC after the workflow is merged into `main`.
-- Can be started manually through GitHub Actions after merge.
-- Pull request checks validate the script and workflow before merge.
-- The schedule is not active while this workflow exists only on a feature branch.
+- Scheduled daily at 07:23 UTC on `main`.
+- Can be started manually through GitHub Actions.
+- Unit tests and PR CI passed before merge.
+- A production run and its artifact still need to be observed before the robot is described as operational.
 
 ## Safety boundaries
 
 - No writes to the production website.
-- No deployment, DNS, Cloudflare, secrets, permissions, Wallet, trading or financial operations.
+- No deployment, DNS, Cloudflare, Wallet, trading or financial operations.
 - No automatic code repair or merge.
 - Reports distinguish failed checks from warnings.
 - All incidents remain reviewable by a human maintainer.
@@ -32,7 +32,11 @@
 ## Acceptance criteria
 
 - Unit tests pass.
-- Workflow syntax and permissions are reviewed.
-- A manual run after merge produces an artifact.
+- Workflow permissions remain least-privilege.
+- A manual or scheduled run produces an artifact.
 - A deliberately induced test failure is verified in a non-production test, not by damaging the live site.
-- Only after the first successful scheduled run is the robot described as operational.
+- Only after the first successful production run is the robot described as operational.
+
+## Coordination
+
+The separate `ZHAKIN COMMAND AI` coordinator is being developed to observe the health and freshness of the existing automation workflows. It does not replace this audit robot or dispatch other workflows.
