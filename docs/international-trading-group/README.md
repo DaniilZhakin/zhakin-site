@@ -17,6 +17,9 @@
 9. [Supplier Intelligence Database](supplier-intelligence-database.md) — модель данных, доказательная база и статусы проверки поставщиков.
 10. [Financial Deal Calculator](financial-deal-calculator.md) — функциональная спецификация расчёта маржи, денежных потоков, валютных рисков и сценариев.
 
+- [Protected Registers Backend Architecture](protected-registers-backend-architecture.md) — целевая архитектура, RBAC/MFA, безопасность документов, аудит и условия go-live; не развёрнута.
+- [Protected Registers OpenAPI](openapi/itg-registers.openapi.yaml) — черновой API-контракт для каталога, контрагентов, запросов, версий сделок и транзакционных ограничений.
+
 ## Контрольные правила
 
 - Направление находится в стадии формирования; не заявлять о действующей торговой инфраструктуре, заключённых контрактах или гарантированных поставках без подтверждающих документов.
