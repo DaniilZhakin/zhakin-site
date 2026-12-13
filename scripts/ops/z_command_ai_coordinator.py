@@ -28,6 +28,13 @@ EXPECTED = {
     "zhak-knowledge-integrity.yml": "Knowledge integrity",
 }
 STALE_AFTER = timedelta(hours=36)
+EVENT_DRIVEN = {
+    "digital-profile-integrity.yml",
+    "institutional-registry-integrity.yml",
+    "project-registry-integrity.yml",
+    "publication-integrity.yml",
+    "zhak-knowledge-integrity.yml",
+}
 
 
 def api_get(path: str) -> dict:
@@ -39,13 +46,15 @@ def api_get(path: str) -> dict:
         return json.loads(response.read().decode("utf-8"))
 
 
-def assess_workflow(filename: str, workflow: dict | None, latest_run: dict | None, now: datetime) -> dict:
+def assess_workflow(filename: str, workflow: dict | None, latest_run: dict | None, now: datetime, cadence_hours: int | None = 36) -> dict:
     if workflow is None:
         return {"file": filename, "status": "MISSING", "severity": "critical", "detail": "Workflow file not found in GitHub Actions inventory."}
     if workflow.get("state") != "active":
         return {"file": filename, "id": workflow.get("id"), "status": "DISABLED", "severity": "critical", "detail": f"Workflow state: {workflow.get('state')}."}
     if latest_run is None:
-        return {"file": filename, "id": workflow.get("id"), "status": "NO_RUN", "severity": "warning", "detail": "No workflow run is recorded yet."}
+        state = "NOT_YET_TRIGGERED" if cadence_hours is None else "NO_RUN"
+        detail = "Event-driven validator has no recorded trigger yet." if cadence_hours is None else "No workflow run is recorded yet."
+        return {"file": filename, "id": workflow.get("id"), "status": state, "severity": "warning", "detail": detail}
     status = latest_run.get("status", "unknown")
     conclusion = latest_run.get("conclusion")
     updated = latest_run.get("updated_at")
@@ -56,8 +65,10 @@ def assess_workflow(filename: str, workflow: dict | None, latest_run: dict | Non
         return {"file": filename, "id": workflow.get("id"), "status": "RUNNING", "severity": "warning", "detail": f"Latest run is {status}.", "run_url": latest_run.get("html_url")}
     if conclusion not in ("success", "neutral", "skipped"):
         return {"file": filename, "id": workflow.get("id"), "status": "FAILED", "severity": "critical", "detail": f"Latest run conclusion: {conclusion}.", "run_url": latest_run.get("html_url")}
-    if age is not None and age > STALE_AFTER:
-        return {"file": filename, "id": workflow.get("id"), "status": "STALE", "severity": "warning", "detail": f"Last run is older than {STALE_AFTER.total_seconds() / 3600:.0f} hours.", "run_url": latest_run.get("html_url")}
+    if cadence_hours is None:
+        return {"file": filename, "id": workflow.get("id"), "status": "HEALTHY", "severity": "ok", "detail": f"Latest event-triggered validation: {conclusion}; no recurring schedule is configured.", "run_url": latest_run.get("html_url")}
+    if age is not None and age > timedelta(hours=cadence_hours):
+        return {"file": filename, "id": workflow.get("id"), "status": "STALE", "severity": "warning", "detail": f"Last run is older than {cadence_hours} hours.", "run_url": latest_run.get("html_url")}
     return {"file": filename, "id": workflow.get("id"), "status": "HEALTHY", "severity": "ok", "detail": f"Latest run: {conclusion}.", "run_url": latest_run.get("html_url")}
 
 
@@ -65,7 +76,8 @@ def build_report(now: datetime, workflows: list[dict], latest_runs: dict[str, di
     by_path = {item.get("path", "").rsplit("/", 1)[-1]: item for item in workflows}
     results = []
     for filename, label in EXPECTED.items():
-        item = assess_workflow(filename, by_path.get(filename), latest_runs.get(filename), now)
+        cadence = None if filename in EVENT_DRIVEN else 36
+        item = assess_workflow(filename, by_path.get(filename), latest_runs.get(filename), now, cadence_hours=cadence)
         item["name"] = label
         results.append(item)
     return {
