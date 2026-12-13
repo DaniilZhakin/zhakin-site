@@ -1,0 +1,191 @@
+openapi: 3.1.0
+info:
+  title: INTERNATIONAL TRADING GROUP — Protected Registers API
+  version: 0.1.0
+  description: >
+    Draft contract only. No backend is deployed. All internal operations require
+    authenticated staff identity, server-side RBAC and object/deal-level scope checks.
+servers:
+  - url: https://api.example.invalid/itg/v1
+    description: Reserved placeholder; not a live endpoint.
+security:
+  - staffBearer: []
+tags:
+  - name: Products
+  - name: Counterparties
+  - name: TradeRequests
+  - name: Deals
+paths:
+  /products:
+    get:
+      tags: [Products]
+      summary: List restricted product records
+      responses:
+        '200': { description: Authorized product records }
+        '401': { description: Authentication required }
+        '403': { description: Insufficient scope }
+    post:
+      tags: [Products]
+      summary: Create a product record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProductCreate' }
+      responses:
+        '201': { description: Created; server assigns ID and audit event }
+        '400': { description: Invalid schema }
+        '401': { description: Authentication required }
+        '403': { description: Insufficient scope }
+  /counterparties:
+    get:
+      tags: [Counterparties]
+      summary: List counterparties visible to the current role
+      responses:
+        '200': { description: Authorized counterparty records }
+        '401': { description: Authentication required }
+        '403': { description: Insufficient scope }
+    post:
+      tags: [Counterparties]
+      summary: Create a counterparty lead
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CounterpartyCreate' }
+      responses:
+        '201': { description: Created in NEW state; not verified }
+        '400': { description: Invalid schema }
+        '401': { description: Authentication required }
+        '403': { description: Insufficient scope }
+  /trade-requests:
+    get:
+      tags: [TradeRequests]
+      summary: List requests assigned to or visible by role
+      responses:
+        '200': { description: Authorized request records }
+        '401': { description: Authentication required }
+        '403': { description: Insufficient scope }
+    post:
+      tags: [TradeRequests]
+      summary: Register a trade request from an authenticated staff workflow
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TradeRequestCreate' }
+      responses:
+        '201': { description: Created in RECEIVED state; no commercial commitment }
+        '400': { description: Invalid schema }
+        '401': { description: Authentication required }
+        '403': { description: Insufficient scope }
+  /deals/{dealId}/versions:
+    post:
+      tags: [Deals]
+      summary: Create an immutable deal version
+      parameters:
+        - $ref: '#/components/parameters/DealId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DealVersionCreate' }
+      responses:
+        '201': { description: Version created; prior clearances are not reusable }
+        '409': { description: Version conflict }
+        '401': { description: Authentication required }
+        '403': { description: Insufficient scope }
+  /deals/{dealId}/versions/{versionId}/restrictions:
+    post:
+      tags: [Deals]
+      summary: Add a deal-version-scoped geographic restriction
+      parameters:
+        - $ref: '#/components/parameters/DealId'
+        - in: path
+          name: versionId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DealRestrictionCreate' }
+      responses:
+        '201': { description: Restriction recorded for this version only }
+        '400': { description: Invalid or ambiguous restriction; no silent ignore }
+        '401': { description: Authentication required }
+        '403': { description: Insufficient scope }
+        '409': { description: Version conflict }
+components:
+  securitySchemes:
+    staffBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    DealId:
+      in: path
+      name: dealId
+      required: true
+      schema: { type: string }
+  schemas:
+    ProductCreate:
+      type: object
+      additionalProperties: false
+      required: [category_code, product_name]
+      properties:
+        category_code:
+          type: string
+          enum: [GRAIN, OILSEEDS, PULSES, MILLING, FOOD_INGREDIENTS, AGRI_INPUTS]
+        product_name: { type: string, minLength: 1, maxLength: 180 }
+        product_variant: { type: string, maxLength: 180 }
+        unit_of_measure: { type: string, maxLength: 16 }
+        specification: { type: object, additionalProperties: true }
+    CounterpartyCreate:
+      type: object
+      additionalProperties: false
+      required: [legal_name, jurisdiction_of_registration, counterparty_role]
+      properties:
+        legal_name: { type: string, minLength: 2, maxLength: 240 }
+        trading_name: { type: string, maxLength: 240 }
+        jurisdiction_of_registration: { type: string, pattern: '^[A-Z]{2}$' }
+        registration_number: { type: string, maxLength: 120 }
+        counterparty_role:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            enum: [SUPPLIER, BUYER, PRODUCER, PROCESSOR, EXPORTER, TRADER, AGENT, CARRIER, INSURER, TERMINAL, OTHER]
+    TradeRequestCreate:
+      type: object
+      additionalProperties: false
+      required: [request_direction, submitting_organization, requested_product]
+      properties:
+        request_direction: { type: string, enum: [BUY_REQUEST, SELL_OFFER] }
+        submitting_organization: { type: string, minLength: 2, maxLength: 240 }
+        requested_product: { type: string, minLength: 1, maxLength: 180 }
+        specification: { type: object, additionalProperties: true }
+        quantity: { type: number, exclusiveMinimum: 0 }
+        unit: { type: string, maxLength: 16 }
+        origin_country: { type: string, pattern: '^[A-Z]{2}$' }
+        destination_country: { type: string, pattern: '^[A-Z]{2}$' }
+        incoterms_edition: { type: string, enum: ['2020'] }
+        named_place: { type: string, maxLength: 240 }
+    DealVersionCreate:
+      type: object
+      additionalProperties: false
+      required: [change_reason, snapshot]
+      properties:
+        change_reason: { type: string, minLength: 3, maxLength: 500 }
+        snapshot: { type: object, description: Canonical deal snapshot validated server-side }
+    DealRestrictionCreate:
+      type: object
+      additionalProperties: false
+      required: [geo_code, scope, reason, decision_reference]
+      properties:
+        geo_code: { type: string, pattern: '^[A-Z]{2}$' }
+        scope:
+          type: string
+          enum: [ORIGIN, DESTINATION, TRANSIT, PARTIES, BANKS, CARRIERS, END_USER, ALL_RELEVANT_NODES]
+        reason: { type: string, minLength: 3, maxLength: 500 }
+        decision_reference: { type: string, minLength: 3, maxLength: 120 }
