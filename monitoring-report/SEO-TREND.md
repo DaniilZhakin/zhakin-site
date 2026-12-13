@@ -1,6 +1,6 @@
 # SEO 3.1 — Health & Trend Intelligence
 
-Snapshot: `2026-12-13T12:33:24Z`
+Snapshot: `2026-12-13T17:44:19Z`
 History points: **30**
 Status: **OK**
 Health score: **100.0/100 (HEALTHY)**
@@ -17,8 +17,8 @@ Trend: **STABLE** (+0.0)
 - `canonical_ok_pages`: **49**
 - `jsonld_pages`: **49**
 - `noindex_pages`: **0**
-- `avg_response_time_ms`: **274.2**
-- `max_response_time_ms`: **651**
+- `avg_response_time_ms`: **243**
+- `max_response_time_ms`: **510**
 - `health_score`: **100.0**
 - `health_grade`: **healthy**
 
