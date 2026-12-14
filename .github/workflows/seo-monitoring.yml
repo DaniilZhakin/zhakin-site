@@ -94,7 +94,8 @@ jobs:
           else:
               add('sitemap coverage', 'failed', 'Missing: ' + ', '.join(sitemap_missing))
 
-          pages = [urljoin(site, path) for path in required]
+          # Audit every sitemap URL, not only the historical core/publication subset.
+          pages = sorted(set(urls))
           for url in pages:
               headers, html, elapsed, err = fetch(url)
               if not html:
