@@ -1,7 +1,7 @@
 # INTERNATIONAL TRADING GROUP — рабочий контур
 
 **Статус:** проектируемая операционная документация формируемого коммерческого направления ZHAKIN TEAM.  
-**Версия:** 0.2 · 14 декабря 2026 года  
+**Версия:** 0.3 · 14 декабря 2026 года  
 **Назначение:** единая рабочая основа для команды; не заменяет юридическое заключение, договор, банковское подтверждение или разрешение регулятора.
 
 ## Состав комплекта
@@ -38,6 +38,8 @@
 16. [Commercial Operations Handbook](commercial-operations-handbook.md) — операционная модель, реестры, контрольные ворота сделки и требования к доказательной базе.
 17. [Public Registers Specification](public-registers-specification.md) — модель товарного реестра, контрагентов и торговых запросов; границы публичных и закрытых данных.
 18. [Register & Lifecycle Alignment](register-lifecycle-alignment.md) — единые статусы и поля трёх реестров, сквозная модель сделки, связь модулей панели и требования к API.
+19. [Protected Registers Backend Architecture](protected-registers-backend-architecture.md) — целевая архитектура защищённого контура, RBAC/MFA, безопасность документов и условия допуска к эксплуатации.
+20. [Protected Registers OpenAPI](openapi/itg-registers.openapi.yaml) — черновой API-контракт; адрес API зарезервирован и не является действующим endpoint.
 
 ## Управление документами
 
