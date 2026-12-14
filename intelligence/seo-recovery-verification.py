@@ -64,8 +64,9 @@ def main():
         for url in urls
         if url.startswith(SITE + '/publications/') and url.endswith('.html')
     })
-    required = core_pages + strategic_pages + [path for path in publication_paths if path not in core_pages and path not in strategic_pages]
-    missing = [SITE + path for path in required if SITE + path not in urls]
+    expected_paths = core_pages + strategic_pages + [path for path in publication_paths if path not in core_pages and path not in strategic_pages]
+    required = sorted({url.replace(SITE, '', 1) for url in urls if url == SITE + '/' or url.startswith(SITE + '/')})
+    missing = [SITE + path for path in expected_paths if SITE + path not in urls]
     checks.append({'name': 'sitemap coverage', 'ok': not missing, 'missing': missing})
 
     page_failures = []
