@@ -167,8 +167,7 @@ def audit_chain_valid(events):
         expected = hashlib.sha256(
             (previous + json.dumps(payload, sort_keys=True)).encode()
         ).hexdigest()
-        if supplied != expected:
-            return False
+        if supplied != expected:            return False
         previous = supplied
     return True
 
@@ -328,6 +327,19 @@ class GeographyScreeningReferenceTests(unittest.TestCase):
         self.assertFalse(validate_clearance(result, other_deal_same_version_and_hash, POLICY))
 
 
+
+    def test_027_ir_can_be_approved_by_its_own_market_policy_without_deal_exclusion(self):
+        policy = {
+            "version": POLICY["version"],
+            "countries": {**POLICY["countries"], "IR": "APPROVED"},
+        }
+        snapshot = make_snapshot([
+            {"id": "o", "type": "origin", "country": "IR"},
+            {"id": "d", "type": "destination", "country": "GB"},
+        ])
+        result = screen_deal(snapshot, policy)
+        self.assertEqual(result["status"], "PASS")
+        self.assertNotIn("DEAL_SCOPE_GEO_EXCLUSION:o:IR", result["reason_codes"])
 
 
 if __name__ == "__main__":
