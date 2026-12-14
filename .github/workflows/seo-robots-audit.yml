@@ -8,6 +8,9 @@ on:
       - '.github/workflows/seo-trend-intelligence.yml'
       - 'intelligence/seo-recovery-verification.py'
       - 'international-trading-group.html'
+      - 'office.html'
+      - 'centers/analytical/asset-dashboard.html'
+      - 'tests/test_sitemap_indexability.py'
       - 'sitemap.xml'
       - 'tests/test_seo_trade_page_monitoring.py'
   push:
@@ -29,6 +32,9 @@ jobs:
 
       - name: Test trade page monitoring coverage
         run: python3 -m unittest discover -s tests -p 'test_seo_trade_page_monitoring.py' -v
+
+      - name: Validate sitemap indexability policy
+        run: python3 -m unittest discover -s tests -p 'test_sitemap_indexability.py' -v
 
       - name: Validate robots.txt
         shell: bash
