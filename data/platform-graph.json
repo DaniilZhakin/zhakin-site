@@ -273,19 +273,19 @@
       "id": "institution:zhakin-team",
       "type": "institution",
       "title": "ZHAKIN TEAM",
-      "url": "/index.html#media"
+      "url": "/#media"
     },
     {
       "id": "institution:pobeda",
       "type": "institution",
       "title": "ООО «ПОБЕДА»",
-      "url": "/index.html#international"
+      "url": "/#international"
     },
     {
       "id": "institution:userdie",
       "type": "institution",
       "title": "Благотворительный фонд «УСЕРДИЕ»",
-      "url": "/index.html#userdie"
+      "url": "/#userdie"
     },
     {
       "id": "project:economic-development",
