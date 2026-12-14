@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T22:17:00Z",
+  "timestamp": "2026-12-14T09:54:32Z",
   "site": "https://xn--80alhhq.xn--p1ai",
   "recovery_state": "stable",
   "verification_state": "stable",
@@ -8,14 +8,14 @@
     {
       "name": "robots.txt",
       "ok": true,
-      "response_time_ms": 401,
+      "response_time_ms": 203,
       "error": ""
     },
     {
       "name": "sitemap.xml",
       "ok": true,
-      "response_time_ms": 275,
-      "url_count": 70,
+      "response_time_ms": 51,
+      "url_count": 68,
       "error": ""
     },
     {
@@ -27,6 +27,20 @@
       "name": "page SEO signals",
       "ok": true,
       "failed_pages": []
+    },
+    {
+      "name": "structured data coverage",
+      "ok": true,
+      "warning_pages": [
+        "https://xn--80alhhq.xn--p1ai/centers/",
+        "https://xn--80alhhq.xn--p1ai/centers/analytical/monitoring.html",
+        "https://xn--80alhhq.xn--p1ai/centers/asset-valuation/",
+        "https://xn--80alhhq.xn--p1ai/investment-disclaimer.html",
+        "https://xn--80alhhq.xn--p1ai/legal.html",
+        "https://xn--80alhhq.xn--p1ai/privacy.html",
+        "https://xn--80alhhq.xn--p1ai/wallet.html"
+      ],
+      "note": "JSON-LD is optional and is not an indexing directive."
     }
   ],
   "failed_check_count": 0

@@ -10,3 +10,4 @@ Recovery state: **stable**
 - PASS — sitemap.xml
 - PASS — sitemap coverage
 - PASS — page SEO signals
+- PASS — structured data coverage
