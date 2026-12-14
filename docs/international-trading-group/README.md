@@ -1,7 +1,7 @@
 # INTERNATIONAL TRADING GROUP — рабочий контур
 
 **Статус:** проектируемая операционная документация формируемого коммерческого направления ZHAKIN TEAM.  
-**Версия:** 0.1 · 11 декабря 2026 года  
+**Версия:** 0.1 · 14 декабря 2026 года  
 **Назначение:** единая рабочая основа для команды; не заменяет юридическое заключение, договор, банковское подтверждение или разрешение регулятора.
 
 ## Состав комплекта
@@ -16,9 +16,8 @@
 8. [Deal Control Workflow](deal-control-workflow.md) — жизненный цикл сделки, контрольные ворота, роли, журнал решений и порядок закрытия.
 9. [Supplier Intelligence Database](supplier-intelligence-database.md) — модель данных, доказательная база и статусы проверки поставщиков.
 10. [Financial Deal Calculator](financial-deal-calculator.md) — функциональная спецификация расчёта маржи, денежных потоков, валютных рисков и сценариев.
-
-- [Protected Registers Backend Architecture](protected-registers-backend-architecture.md) — целевая архитектура, RBAC/MFA, безопасность документов, аудит и условия go-live; не развёрнута.
-- [Protected Registers OpenAPI](openapi/itg-registers.openapi.yaml) — черновой API-контракт для каталога, контрагентов, запросов, версий сделок и транзакционных ограничений.
+11. [Protected Registers Backend Architecture](protected-registers-backend-architecture.md) — целевая архитектура, RBAC/MFA, безопасность документов и условия go-live; не развёрнута.
+12. [Protected Registers OpenAPI](openapi/itg-registers.openapi.yaml) — черновой API-контракт для каталога, контрагентов, запросов, версий сделок и транзакционных ограничений.
 
 ## Контрольные правила
 
@@ -33,12 +32,17 @@
 
 Следующий архитектурный пакет описывает целевую систему управления торговыми операциями. Это проектная документация, а не работающий продукт:
 
-11. [Control Center Architecture](control-center-architecture.md) — модули, сквозной процесс, системные границы и принципы.
-12. [Control Center Data Model](control-center-data-model.md) — логические сущности, доказательства и версионирование.
-13. [Control Center Security & Access](control-center-security-access.md) — классификация данных, роли, технические контроли и go-live gates.
-14. [Control Center MVP & Acceptance](control-center-mvp-acceptance.md) — состав MVP, исключения, этапы и критерии приёмки.\n15. [Control Center Dashboard UI](control-center-dashboard-ui.md) — интерфейс внутренней панели, фирменная карточка, десять контрольных блоков, географические ограничения и критерии адаптации.
+13. [Control Center Architecture](control-center-architecture.md) — модули, сквозной процесс, системные границы и принципы.
+14. [Control Center Data Model](control-center-data-model.md) — логические сущности, доказательства и версионирование.
+15. [Control Center Security & Access](control-center-security-access.md) — классификация данных, роли, технические контроли и go-live gates.
+16. [Control Center MVP & Acceptance](control-center-mvp-acceptance.md) — состав MVP, исключения, этапы и критерии приёмки.
+17. [Control Center Dashboard UI](control-center-dashboard-ui.md) — интерфейс внутренней панели, фирменная карточка, десять контрольных блоков, географические ограничения и критерии адаптации.
 
-16. [Public Registers Specification](public-registers-specification.md) — модель трёх связанных реестров: продукция, контрагенты и торговые запросы; публичные/закрытые границы, поля и контроль географии.\n17. [Register & Lifecycle Alignment](register-lifecycle-alignment.md) — единые статусы и поля трёх реестров, сквозная модель сделки, связь модулей панели и требования к API.
+## Реестры и единая модель данных
+
+18. [Public Registers Specification](public-registers-specification.md) — модель трёх связанных реестров: продукция, контрагенты и торговые запросы; публичные/закрытые границы, поля и контроль географии.
+19. [Register & Lifecycle Alignment](register-lifecycle-alignment.md) — единые статусы и поля трёх реестров, сквозная модель сделки, связь модулей панели и требования к API.
+20. [Commercial Operations Handbook](commercial-operations-handbook.md) — внутренний операционный контур, три реестра, контрольные ворота сделки, географические ограничения и правила доказательности.
 
 ## Управление документами
 
