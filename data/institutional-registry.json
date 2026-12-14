@@ -38,21 +38,21 @@
         "id": "zhakin-team-org",
         "type": "organization",
         "name": "ZHAKIN TEAM",
-        "page": "/index.html#media",
+        "page": "/#media",
         "source": "/projects.html"
       },
       {
         "id": "pobeda",
         "type": "organization",
         "name": "ООО «ПОБЕДА»",
-        "page": "/index.html#international",
+        "page": "/#international",
         "source": "/projects.html"
       },
       {
         "id": "userdie",
         "type": "organization",
         "name": "Благотворительный фонд «УСЕРДИЕ»",
-        "page": "/index.html#userdie",
+        "page": "/#userdie",
         "source": "/projects.html"
       }
     ],
@@ -82,14 +82,14 @@
         "id": "social",
         "type": "direction",
         "name": "Социальные инициативы",
-        "page": "/index.html#userdie",
+        "page": "/#userdie",
         "source": "/data/projects.json"
       },
       {
         "id": "expert-platform",
         "type": "direction",
         "name": "Экспертная платформа",
-        "page": "/index.html#media",
+        "page": "/#media",
         "source": "/data/projects.json"
       },
       {
