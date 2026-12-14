@@ -109,13 +109,14 @@ jobs:
               html_noindex = bool(re.search(r'<meta\b[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*\bnoindex\b', html, flags=re.I))
               noindex = header_noindex or html_noindex
               schema_ok = bool(re.search(r'application/ld\+json', html, flags=re.I))
-              if canonical_ok and not noindex and schema_ok:
-                  add('page SEO signals', 'ok', 'Canonical, indexability and JSON-LD signals are present.', url, elapsed)
+              if canonical_ok and not noindex:
+                  add('page SEO signals', 'ok', 'Canonical and indexability signals are valid.', url, elapsed)
+                  if not schema_ok:
+                      add('structured data coverage', 'warning', 'JSON-LD is absent; this is not an indexing directive.', url, elapsed)
               else:
                   issues = []
                   if not canonical_ok: issues.append('canonical mismatch/missing')
                   if noindex: issues.append('noindex signal')
-                  if not schema_ok: issues.append('JSON-LD missing')
                   add('page SEO signals', 'failed', '; '.join(issues), url, elapsed)
 
           Path('monitoring-report/seo-monitoring.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')

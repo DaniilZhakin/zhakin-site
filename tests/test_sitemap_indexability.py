@@ -37,6 +37,16 @@ class SitemapIndexabilityTests(unittest.TestCase):
     def test_trend_monitoring_checks_every_sitemap_url(self):
         self.assertIn("required = sorted({u.replace(site, '', 1)", self.read(".github/workflows/seo-trend-intelligence.yml"))
 
+    def test_intelligence_map_has_self_canonical_and_webpage_schema(self):
+        html = self.read("intelligence-map.html")
+        self.assertIn('<link rel="canonical" href="' + SITE + '/intelligence-map.html">', html)
+        self.assertIn('"@type":"WebPage"', html)
+
+    def test_jsonld_is_a_warning_not_an_indexability_failure(self):
+        source = self.read(".github/workflows/seo-monitoring.yml")
+        self.assertIn("structured data coverage", source)
+        self.assertIn("'warning'", source)
+
     def test_recovery_verification_checks_every_sitemap_url(self):
         self.assertIn("required = sorted({url.replace(SITE, '', 1)", self.read("intelligence/seo-recovery-verification.py"))
 
