@@ -47,8 +47,8 @@ test('sitemap excludes the non-indexable office and asset dashboard while retain
   assert.equal(sitemap.split('https://xn--80alhhq.xn--p1ai/centers/analytical/asset-dashboard.html').length - 1, 0);
   assert.equal(sitemap.split('https://xn--80alhhq.xn--p1ai/centers/asset-valuation/').length - 1, 1);
   assert.match(html, /<meta name="robots" content="noindex,follow">/);
-  assert.match(sitemap, /<urlset[^>]+sitemaps\\.org\\/schemas\\/sitemap\\/0\\.9/);
-  assert.match(sitemap, /<\\/urlset>/);
+  assert.ok(sitemap.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'));
+  assert.ok(sitemap.includes('</urlset>'));
 });
 
 
