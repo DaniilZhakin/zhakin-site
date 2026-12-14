@@ -84,7 +84,8 @@ test('dashboard UI is linked from the Analytical Center and discloses local-only
   assert.match(page, /не отправляются на сервер/);
   assert.match(page, /Не вводите коммерческую тайну/);
   assert.match(index, /asset-dashboard\.html/);
-  assert.ok(sitemap.includes('https://xn--80alhhq.xn--p1ai/centers/analytical/asset-dashboard.html'));
+  assert.ok(!sitemap.includes('https://xn--80alhhq.xn--p1ai/centers/analytical/asset-dashboard.html'));
+  assert.match(page, /<meta name="robots" content="noindex,follow">/);
   assert.match(workflow, /analytical-asset-dashboard\.test\.cjs/);
 });
 
