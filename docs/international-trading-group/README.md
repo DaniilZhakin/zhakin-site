@@ -38,7 +38,7 @@
 13. [Control Center Security & Access](control-center-security-access.md) — классификация данных, роли, технические контроли и go-live gates.
 14. [Control Center MVP & Acceptance](control-center-mvp-acceptance.md) — состав MVP, исключения, этапы и критерии приёмки.\n15. [Control Center Dashboard UI](control-center-dashboard-ui.md) — интерфейс внутренней панели, фирменная карточка, десять контрольных блоков, географические ограничения и критерии адаптации.
 
-16. [Public Registers Specification](public-registers-specification.md) — модель трёх связанных реестров: продукция, контрагенты и торговые запросы; публичные/закрытые границы, поля и контроль географии.
+16. [Public Registers Specification](public-registers-specification.md) — модель трёх связанных реестров: продукция, контрагенты и торговые запросы; публичные/закрытые границы, поля и контроль географии.\n17. [Register & Lifecycle Alignment](register-lifecycle-alignment.md) — единые статусы и поля трёх реестров, сквозная модель сделки, связь модулей панели и требования к API.
 
 ## Управление документами
 
