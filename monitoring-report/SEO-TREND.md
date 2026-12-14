@@ -1,10 +1,10 @@
 # SEO 3.1 — Health & Trend Intelligence
 
-Snapshot: `2026-12-14T09:50:23Z`
+Snapshot: `2026-12-14T09:52:17Z`
 History points: **30**
-Status: **CRITICAL**
-Health score: **88.6/100 (WARNING)**
-Trend: **DECLINING** (-11.4)
+Status: **WARNING**
+Health score: **98.0/100 (HEALTHY)**
+Trend: **STABLE** (-0.6)
 
 ## Current signals
 
@@ -14,73 +14,20 @@ Trend: **DECLINING** (-11.4)
 - `required_pages`: **68**
 - `sitemap_coverage`: **True**
 - `available_pages`: **68**
-- `canonical_ok_pages`: **67**
-- `jsonld_pages`: **60**
+- `canonical_ok_pages`: **68**
+- `jsonld_pages`: **61**
 - `noindex_pages`: **0**
-- `avg_response_time_ms`: **80.5**
-- `max_response_time_ms`: **491**
-- `health_score`: **88.6**
-- `health_grade`: **warning**
+- `avg_response_time_ms`: **189.9**
+- `max_response_time_ms`: **582**
+- `health_score`: **98.0**
+- `health_grade`: **healthy**
 
 ## Page-level intelligence
 
-### `/centers/`
-- new page in monitored baseline
-### `/centers/analytical/`
-- new page in monitored baseline
-### `/centers/analytical/monitoring.html`
-- new page in monitored baseline
-### `/centers/asset-valuation/`
-- new page in monitored baseline
 ### `/intelligence-map.html`
-- new page in monitored baseline
-### `/intelligence.html`
-- new page in monitored baseline
-### `/international-geography.html`
-- new page in monitored baseline
-### `/investment-disclaimer.html`
-- new page in monitored baseline
-### `/legal.html`
-- new page in monitored baseline
-### `/political-analysis.html`
-- new page in monitored baseline
-### `/political-map.html`
-- new page in monitored baseline
-### `/political-methodology.html`
-- new page in monitored baseline
-### `/political-object.html`
-- new page in monitored baseline
-### `/political-objects.html`
-- new page in monitored baseline
-### `/political-timeline.html`
-- new page in monitored baseline
-### `/privacy.html`
-- new page in monitored baseline
-### `/professional-history.html`
-- new page in monitored baseline
-### `/profiles.html`
-- new page in monitored baseline
-### `/wallet.html`
-- new page in monitored baseline
+- canonical_ok: False -> True
+- jsonld: False -> True
 
 ## Anomaly detection
 
-- critical page regression: /intelligence-map.html
-- page-level change: /centers/
-- page-level change: /centers/analytical/
-- page-level change: /centers/analytical/monitoring.html
-- page-level change: /centers/asset-valuation/
-- page-level change: /intelligence.html
-- page-level change: /international-geography.html
-- page-level change: /investment-disclaimer.html
-- page-level change: /legal.html
-- page-level change: /political-analysis.html
-- page-level change: /political-map.html
-- page-level change: /political-methodology.html
-- page-level change: /political-object.html
-- page-level change: /political-objects.html
-- page-level change: /political-timeline.html
-- page-level change: /privacy.html
-- page-level change: /professional-history.html
-- page-level change: /profiles.html
-- page-level change: /wallet.html
+- page-level change: /intelligence-map.html
