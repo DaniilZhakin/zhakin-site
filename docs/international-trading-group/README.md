@@ -1,7 +1,7 @@
 # INTERNATIONAL TRADING GROUP — рабочий контур
 
 **Статус:** проектируемая операционная документация формируемого коммерческого направления ZHAKIN TEAM.  
-**Версия:** 0.1 · 11 декабря 2026 года  
+**Версия:** 0.1 · 14 декабря 2026 года  
 **Назначение:** единая рабочая основа для команды; не заменяет юридическое заключение, договор, банковское подтверждение или разрешение регулятора.
 
 ## Состав комплекта
@@ -33,7 +33,8 @@
 11. [Control Center Architecture](control-center-architecture.md) — модули, сквозной процесс, системные границы и принципы.
 12. [Control Center Data Model](control-center-data-model.md) — логические сущности, доказательства и версионирование.
 13. [Control Center Security & Access](control-center-security-access.md) — классификация данных, роли, технические контроли и go-live gates.
-14. [Control Center MVP & Acceptance](control-center-mvp-acceptance.md) — состав MVP, исключения, этапы и критерии приёмки.\n15. [Control Center Dashboard UI](control-center-dashboard-ui.md) — интерфейс внутренней панели, фирменная карточка, десять контрольных блоков, географические ограничения и критерии адаптации.
+14. [Control Center MVP & Acceptance](control-center-mvp-acceptance.md) — состав MVP, исключения, этапы и критерии приёмки.
+15. [Control Center Dashboard UI](control-center-dashboard-ui.md) — интерфейс внутренней панели, фирменная карточка, десять контрольных блоков, географические ограничения и критерии адаптации.
 
 16. [Public Registers Specification](public-registers-specification.md) — модель трёх связанных реестров: продукция, контрагенты и торговые запросы; публичные/закрытые границы, поля и контроль географии.
 
