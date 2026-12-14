@@ -42,7 +42,6 @@
 
 18. [Public Registers Specification](public-registers-specification.md) — модель трёх связанных реестров: продукция, контрагенты и торговые запросы; публичные/закрытые границы, поля и контроль географии.
 19. [Register & Lifecycle Alignment](register-lifecycle-alignment.md) — единые статусы и поля трёх реестров, сквозная модель сделки, связь модулей панели и требования к API.
-20. [Commercial Operations Handbook](commercial-operations-handbook.md) — внутренний операционный контур, три реестра, контрольные ворота сделки, географические ограничения и правила доказательности.
 
 ## Управление документами
 
