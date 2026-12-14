@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-14T09:52:17Z",
+  "timestamp": "2026-12-14T09:53:22Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -11,28 +11,19 @@
     "canonical_ok_pages": 68,
     "jsonld_pages": 61,
     "noindex_pages": 0,
-    "avg_response_time_ms": 189.9,
-    "max_response_time_ms": 582,
-    "health_score": 98.0,
+    "avg_response_time_ms": 148.1,
+    "max_response_time_ms": 610,
+    "health_score": 99.0,
     "health_grade": "healthy"
   },
-  "health_score": 98.0,
+  "health_score": 99.0,
   "health_grade": "healthy",
   "trend_direction": "stable",
-  "trend_delta": -0.6,
-  "baseline_timestamp": "2026-12-14T09:50:23Z",
-  "warnings": [
-    "page-level change: /intelligence-map.html"
-  ],
-  "page_changes": {
-    "/intelligence-map.html": [
-      "canonical_ok: False -> True",
-      "jsonld: False -> True"
-    ]
-  },
+  "trend_delta": 0.0,
+  "baseline_timestamp": "2026-12-14T09:52:17Z",
+  "warnings": [],
+  "page_changes": {},
   "critical_pages": [],
-  "warning_pages": [
-    "/intelligence-map.html"
-  ],
-  "status": "warning"
+  "warning_pages": [],
+  "status": "ok"
 }
