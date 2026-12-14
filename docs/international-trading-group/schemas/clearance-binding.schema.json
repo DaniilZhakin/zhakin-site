@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.internal.example/itg/clearance-binding.schema.json",
+  "title": "Geography Clearance Binding",
+  "description": "Immutable binding for a geography decision. A PASS is valid only for this exact tuple and freshness window.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "screening_id",
+    "deal_id",
+    "deal_version_id",
+    "snapshot_hash",
+    "policy_version",
+    "policy_bundle_hash",
+    "iso_reference_version",
+    "alias_registry_version",
+    "evidence_set_hash",
+    "engine_version",
+    "status",
+    "evaluated_at",
+    "valid_until",
+    "decision_hash"
+  ],
+  "properties": {
+    "screening_id": {
+      "type": "string"
+    },
+    "deal_id": {
+      "type": "string"
+    },
+    "deal_version_id": {
+      "type": "string"
+    },
+    "snapshot_hash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "policy_version": {
+      "type": "string"
+    },
+    "policy_bundle_hash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "iso_reference_version": {
+      "type": "string"
+    },
+    "alias_registry_version": {
+      "type": "string"
+    },
+    "evidence_set_hash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "engine_version": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "HOLD",
+        "FAIL"
+      ]
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decision_hash": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}
