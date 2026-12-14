@@ -70,6 +70,7 @@ def main():
     checks.append({'name': 'sitemap coverage', 'ok': not missing, 'missing': missing})
 
     page_failures = []
+    schema_warnings = []
     for path in required:
         url = SITE + path
         headers, html, elapsed, err = fetch(url)
@@ -77,11 +78,14 @@ def main():
         canonical_ok = bool(canonical and canonical[0].rstrip('/') == url.rstrip('/'))
         noindex = bool(re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', html, flags=re.I)) or bool(re.search(r'X-Robots-Tag:\s*[^\r\n]*noindex', headers, flags=re.I))
         schema_ok = bool(re.search(r'application/ld\+json', html, flags=re.I))
-        ok = bool(html and canonical_ok and not noindex and schema_ok)
+        ok = bool(html and canonical_ok and not noindex)
+        if not schema_ok:
+            schema_warnings.append(url)
         if not ok:
-            page_failures.append({'url': url, 'error': err or 'canonical/indexability/JSON-LD verification failed', 'response_time_ms': elapsed})
+            page_failures.append({'url': url, 'error': err or 'canonical/indexability verification failed', 'canonical_ok': canonical_ok, 'noindex': noindex, 'response_time_ms': elapsed})
 
     checks.append({'name': 'page SEO signals', 'ok': not page_failures, 'failed_pages': page_failures})
+    checks.append({'name': 'structured data coverage', 'ok': True, 'warning_pages': schema_warnings, 'note': 'JSON-LD is optional and is not an indexing directive.'})
     failed = [item for item in checks if not item['ok']]
     recovery_state = recovery.get('state', 'unknown')
     verification_state = 'failed' if failed else ('verified' if recovery_state != 'stable' else 'stable')
