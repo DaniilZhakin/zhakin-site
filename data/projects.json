@@ -16,7 +16,7 @@
       "description": "Развитие внешнеэкономических связей и международного делового сотрудничества; направление включает деятельность ООО «ПОБЕДА» и проекты устойчивого партнёрства.",
       "page": "/projects.html",
       "links": [
-        "/index.html#international",
+        "/#international",
         "/publications.html",
         "/publications/money-financial-system.html",
         "/publications/digital-ruble.html",
@@ -40,7 +40,7 @@
       "description": "Формирование международных контактов, стратегических партнёрств и механизмов взаимодействия с зарубежными участниками экономических и гуманитарных процессов.",
       "page": "/projects.html",
       "links": [
-        "/index.html#international",
+        "/#international",
         "/international-geography.html",
         "/publications.html",
         "/reception.html"
@@ -77,7 +77,7 @@
       "description": "Развитие общественных и гуманитарных программ через Благотворительный фонд «УСЕРДИЕ», направленных на поддержку людей и укрепление социальных связей.",
       "page": "/projects.html",
       "links": [
-        "/index.html#userdie",
+        "/#userdie",
         "/reception.html"
       ],
       "analytical_links": [],
@@ -92,7 +92,7 @@
       "description": "Профессиональная экосистема и брендовая платформа, объединяющая направления деятельности, экспертизу и стратегические инициативы Даниила Жакина.",
       "page": "/projects.html",
       "links": [
-        "/index.html#media",
+        "/#media",
         "/publications.html",
         "/reception.html"
       ],
