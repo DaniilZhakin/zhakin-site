@@ -1,0 +1,308 @@
+openapi: 3.1.0
+info:
+  title: Trade Control Center — Geography Screening API
+  version: 1.0.0-draft
+  summary: Internal API contract for deal-scoped geography screening.
+  description: |
+    Target contract only. BACKEND NOT IMPLEMENTED.
+    This API returns a geography-gate decision, not legal authorization to transact.
+    All deal data, exclusions, policy versions and registry versions are resolved server-side.
+servers:
+  - url: https://trade-control.internal.example
+    description: Reserved internal placeholder; not a deployed endpoint.
+security:
+  - bearerAuth: []
+tags:
+  - name: Screening
+    description: Create and retrieve immutable screening decisions.
+  - name: Clearance
+    description: Validate that a decision is current and bound to the requested deal version.
+paths:
+  /internal/v1/deals/{deal_id}/versions/{deal_version_id}/geography-screenings:
+    post:
+      tags: [Screening]
+      operationId: createGeographyScreening
+      summary: Start a geography screening for an immutable deal version.
+      description: |
+        The service fetches the authoritative DealVersion. Client-supplied snapshots,
+        exclusions, node status and policy versions are forbidden.
+      parameters:
+        - $ref: '#/components/parameters/DealId'
+        - $ref: '#/components/parameters/DealVersionId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScreeningCreateRequest'
+            examples:
+              initialReview:
+                value:
+                  reason: initial-review
+                  force_refresh: false
+      responses:
+        '202':
+          description: Screening accepted; this is not a PASS decision.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScreeningAccepted'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /internal/v1/geography-screenings/{screening_id}:
+    get:
+      tags: [Screening]
+      operationId: getGeographyScreening
+      summary: Retrieve an authorized screening result.
+      parameters:
+        - name: screening_id
+          in: path
+          required: true
+          schema: { type: string, minLength: 8, maxLength: 128 }
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Current or historical immutable screening record.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScreeningResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /internal/v1/deals/{deal_id}/versions/{deal_version_id}/geography-clearance/validate:
+    post:
+      tags: [Clearance]
+      operationId: validateGeographyClearance
+      summary: Validate current applicability of a prior PASS decision.
+      description: |
+        Server compares path identifiers with the immutable screening binding and
+        current authoritative deal snapshot. A caller cannot submit status, hash,
+        policy version or replacement deal identifiers.
+      parameters:
+        - $ref: '#/components/parameters/DealId'
+        - $ref: '#/components/parameters/DealVersionId'
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClearanceValidationRequest'
+      responses:
+        '200':
+          description: Validation completed. valid=true is possible only for a current PASS.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClearanceValidationResult'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Short-lived audience-restricted token; service identities use approved workload identity/mTLS.
+  parameters:
+    DealId:
+      name: deal_id
+      in: path
+      required: true
+      schema: { type: string, minLength: 1, maxLength: 128 }
+    DealVersionId:
+      name: deal_version_id
+      in: path
+      required: true
+      schema: { type: string, minLength: 1, maxLength: 128 }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 16, maxLength: 128 }
+    CorrelationId:
+      name: X-Correlation-ID
+      in: header
+      required: false
+      schema: { type: string, minLength: 8, maxLength: 128 }
+  schemas:
+    ScreeningCreateRequest:
+      type: object
+      additionalProperties: false
+      required: [reason, force_refresh]
+      properties:
+        reason:
+          type: string
+          enum: [initial-review, material-change, scheduled-refresh, reviewer-request]
+        force_refresh:
+          type: boolean
+          default: false
+    ScreeningAccepted:
+      type: object
+      additionalProperties: false
+      required: [screening_id, deal_id, deal_version_id, status, created_at, correlation_id]
+      properties:
+        screening_id: { type: string }
+        deal_id: { type: string }
+        deal_version_id: { type: string }
+        status: { const: QUEUED }
+        created_at: { type: string, format: date-time }
+        correlation_id: { type: string }
+    ScreeningResult:
+      type: object
+      additionalProperties: false
+      required:
+        - screening_id
+        - deal_id
+        - deal_version_id
+        - snapshot_hash
+        - policy_version
+        - iso_reference_version
+        - alias_registry_version
+        - status
+        - reason_codes
+        - evaluated_at
+        - decision_hash
+      properties:
+        screening_id: { type: string }
+        deal_id: { type: string }
+        deal_version_id: { type: string }
+        deal_version_no: { type: integer, minimum: 1 }
+        snapshot_hash: { $ref: '#/components/schemas/Sha256' }
+        policy_version: { type: string }
+        policy_bundle_hash: { $ref: '#/components/schemas/Sha256' }
+        iso_reference_version: { type: string }
+        alias_registry_version: { type: string }
+        evidence_set_hash: { $ref: '#/components/schemas/Sha256' }
+        engine_version: { type: string }
+        status:
+          type: string
+          enum: [QUEUED, RUNNING, PASS, HOLD, FAIL, ERROR]
+        reason_codes:
+          type: array
+          items: { type: string }
+        evaluated_nodes:
+          type: array
+          items: { $ref: '#/components/schemas/EvaluatedNode' }
+        evaluated_at: { type: string, format: date-time }
+        valid_until: { type: [string, 'null'], format: date-time }
+        review_required: { type: boolean }
+        audit_event_id: { type: string }
+        decision_hash: { $ref: '#/components/schemas/Sha256' }
+    EvaluatedNode:
+      type: object
+      additionalProperties: false
+      required: [node_type, canonical_code, outcome]
+      properties:
+        node_type:
+          type: string
+          enum: [origin, destination, transit, party, bank, carrier, insurer, agent, end_user]
+        canonical_code: { type: string }
+        outcome:
+          type: string
+          enum: [APPROVED, BLOCKED, UNKNOWN, AMBIGUOUS, MISSING, REVIEW]
+        evidence_reference_ids:
+          type: array
+          items: { type: string }
+    ClearanceValidationRequest:
+      type: object
+      additionalProperties: false
+      required: [screening_id]
+      properties:
+        screening_id: { type: string, minLength: 8, maxLength: 128 }
+    ClearanceValidationResult:
+      type: object
+      additionalProperties: false
+      required: [valid, status, reason_codes, screening_id, deal_id, deal_version_id, validated_at]
+      properties:
+        valid: { type: boolean }
+        status: { type: string, enum: [PASS, HOLD, FAIL] }
+        reason_codes:
+          type: array
+          items: { type: string }
+        screening_id: { type: string }
+        deal_id: { type: string }
+        deal_version_id: { type: string }
+        validated_at: { type: string, format: date-time }
+    Sha256:
+      type: string
+      pattern: '^[a-f0-9]{64}$'
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message, correlation_id]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        correlation_id: { type: string }
+  responses:
+    InvalidRequest:
+      description: Malformed request or forbidden input property.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: Authentication required or invalid.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: Actor lacks authorization for the deal scope.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: Resource not found or concealed by anti-enumeration policy.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Conflict:
+      description: Idempotency or version conflict.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unprocessable:
+      description: Snapshot invalid; no PASS may be issued.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    RateLimited:
+      description: Request rate limit exceeded; no clearance is implied.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unavailable:
+      description: Dependency unavailable; gate remains non-cleared.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }

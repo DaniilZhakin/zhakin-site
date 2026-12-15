@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.internal.example/itg/deal-snapshot.schema.json",
+  "title": "Authoritative Deal Snapshot",
+  "description": "Illustrative schema for the immutable server-side DealVersion. BACKEND NOT IMPLEMENTED.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "deal_id",
+    "deal_version_id",
+    "deal_version_no",
+    "created_at",
+    "route",
+    "deal_exclusions",
+    "snapshot_hash"
+  ],
+  "properties": {
+    "deal_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deal_version_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deal_version_no": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origin",
+        "destination",
+        "transit"
+      ],
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/geographyNode"
+        },
+        "destination": {
+          "$ref": "#/$defs/geographyNode"
+        },
+        "transit": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/geographyNode"
+          }
+        }
+      }
+    },
+    "deal_exclusions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exclusion"
+      },
+      "uniqueItems": true
+    },
+    "snapshot_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "$defs": {
+    "geographyNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "node_type",
+        "raw_value"
+      ],
+      "properties": {
+        "node_id": {
+          "type": "string"
+        },
+        "node_type": {
+          "enum": [
+            "origin",
+            "destination",
+            "transit"
+          ]
+        },
+        "raw_value": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "exclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference",
+        "scope",
+        "reason"
+      ],
+      "properties": {
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "const": "THIS_DEAL_VERSION"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
