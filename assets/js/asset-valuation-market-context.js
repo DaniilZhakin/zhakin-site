@@ -4,7 +4,7 @@
   const LABELS = { 'RUB/USD': 'USD / RUB', 'RUB/EUR': 'EUR / RUB', 'RUB/CNY': 'CNY / RUB' };
 
   function isValidDate(value) {
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(value || ''))) return false;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))) return false;
     const parsed = new Date(value + 'T00:00:00Z');
     return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
   }
@@ -28,9 +28,9 @@
           row.validation_status !== 'validated' || !KEYS.includes(row.series_key) ||
           row.unit !== 'RUB_per_1_' + row.series_key.split('/')[1] ||
           !Number.isFinite(Number(row.value)) || Number(row.value) <= 0 ||
-          !/^\d{4}-\d{2}-\d{2}$/.test(String(row.reference_period || '')) ||
+          !isValidDate(row.reference_period) ||
           !row.source || row.source.name !== 'Bank of Russia' ||
-          typeof row.source.url !== 'string' || !row.source.url.startsWith('https://www.cbr.ru/')) return;
+          !isOfficialCbrUrl(row.source.url)) return;
       const previous = latest.get(row.series_key);
       if (!previous || String(row.reference_period) > String(previous.reference_period) ||
           (row.reference_period === previous.reference_period && String(row.retrieved_at) > String(previous.retrieved_at))) {
