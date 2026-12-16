@@ -57,7 +57,7 @@ test('public valuation page exposes three asset tabs and clear legal limitations
 const market = require('../assets/js/asset-valuation-market-context.js');
 
 test('market context accepts only validated official Bank of Russia FX observations', () => {
-  const snapshot = { observations: [
+  const snapshot = { schema_version: '1.0.0', status: 'source_fetched_validated', observations: [
     { indicator_id: 'macro.fx_official', series_key: 'RUB/USD', value: 90, unit: 'RUB_per_1_USD', reference_period: '2026-11-20', validation_status: 'validated', source: { name: 'Bank of Russia', url: 'https://www.cbr.ru/scripts/XML_daily.asp' } },
     { indicator_id: 'macro.fx_official', series_key: 'RUB/USD', value: 91, unit: 'RUB_per_1_USD', reference_period: '2026-11-19', validation_status: 'validated', source: { name: 'Bank of Russia', url: 'https://www.cbr.ru/scripts/XML_daily.asp' } },
     { indicator_id: 'macro.fx_official', series_key: 'RUB/EUR', value: 100, unit: 'RUB_per_1_EUR', reference_period: '2026-11-20', validation_status: 'pending', source: { name: 'Bank of Russia', url: 'https://www.cbr.ru/scripts/XML_daily.asp' } },
@@ -71,7 +71,7 @@ test('market context accepts only validated official Bank of Russia FX observati
 
 test('market context chooses the newest validated observation per currency pair', () => {
   const base = { indicator_id: 'macro.fx_official', validation_status: 'validated', source: { name: 'Bank of Russia', url: 'https://www.cbr.ru/scripts/XML_daily.asp' } };
-  const rows = market.selectOfficialRates({ observations: [
+  const rows = market.selectOfficialRates({ schema_version: '1.0.0', status: 'source_fetched_validated', observations: [
     { ...base, series_key: 'RUB/USD', value: 80, unit: 'RUB_per_1_USD', reference_period: '2026-11-19' },
     { ...base, series_key: 'RUB/USD', value: 81, unit: 'RUB_per_1_USD', reference_period: '2026-11-20' },
     { ...base, series_key: 'RUB/EUR', value: 90, unit: 'RUB_per_1_EUR', reference_period: '2026-11-20' },
@@ -82,13 +82,30 @@ test('market context chooses the newest validated observation per currency pair'
 });
 
 test('market context rejects a spoofed Bank of Russia source name with a non-CBR URL', () => {
-  const rows = market.selectOfficialRates({ observations: [{
+  const rows = market.selectOfficialRates({ schema_version: '1.0.0', status: 'source_fetched_validated', observations: [{
     indicator_id: 'macro.fx_official', series_key: 'RUB/USD', value: 90,
     unit: 'RUB_per_1_USD', reference_period: '2026-11-20',
     validation_status: 'validated',
     source: { name: 'Bank of Russia', url: 'https://example.com/fake-cbr-rate' }
   }] });
   assert.equal(rows.length, 0);
+});
+
+
+test('market context rejects invalid calendar dates and spoofed CBR hostnames', () => {
+  const base = { indicator_id: 'macro.fx_official', series_key: 'RUB/USD', value: 90,
+    unit: 'RUB_per_1_USD', validation_status: 'validated',
+    source: { name: 'Bank of Russia', url: 'https://www.cbr.ru/scripts/XML_daily.asp' } };
+  const envelope = observations => ({ schema_version: '1.0.0', status: 'source_fetched_validated', observations });
+  assert.equal(market.selectOfficialRates(envelope([
+    { ...base, reference_period: '2026-02-30' }
+  ])).length, 0);
+  assert.equal(market.selectOfficialRates(envelope([
+    { ...base, reference_period: '2026-11-20', source: { ...base.source, url: 'https://www.cbr.ru.example.com/fake' } }
+  ])).length, 0);
+  assert.equal(market.selectOfficialRates({ schema_version: '1.0.0', status: 'pending', observations: [
+    { ...base, reference_period: '2026-11-20' }
+  ] }).length, 0);
 });
 
 test('market context freshness flags old observations and never changes valuation inputs', () => {
