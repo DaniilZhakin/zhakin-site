@@ -2,8 +2,6 @@
   'use strict';
 
   const FX_SERIES = ['RUB/USD', 'RUB/EUR', 'RUB/CNY'];
-  const COUNTRY_NAMES = { USA: 'США' };
-
   function validatedRows(snapshot) {
     if (!snapshot || snapshot.schema_version !== '1.0.0' ||
         snapshot.status !== 'source_fetched_validated' ||
@@ -51,13 +49,6 @@
       (row.unit === 'percent_GDP' ? '%' : '');
   }
 
-  function formatDate(value) {
-    const date = new Date(value + 'T00:00:00Z');
-    return Number.isFinite(date.getTime())
-      ? new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(date)
-      : value;
-  }
-
   function render(snapshot, documentRef) {
     const host = documentRef.getElementById('mn-live-observations');
     const status = documentRef.getElementById('mn-snapshot-status');
@@ -90,7 +81,6 @@
           dateStyle: 'short', timeStyle: 'short', timeZone: 'UTC'
         }).format(generated) + ' UTC'
       : 'ДАТА СНИМКА НЕ УКАЗАНА';
-    const periods = cards.filter(Boolean).map(row => row.reference_period);
     note.firstChild.textContent = 'Каждая карточка использует последнее подтверждённое наблюдение по своему ряду; периоды могут различаться. ' +
       'Дата формирования снимка: ' + (snapshot.generated_at || 'не указана') +
       '. Отсутствующие или непроверенные значения не заменяются оценками. ';
