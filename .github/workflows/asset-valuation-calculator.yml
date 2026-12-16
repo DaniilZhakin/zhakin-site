@@ -1,5 +1,8 @@
 name: ZHAKIN TEAM expert centers checks
 on:
+  push:
+    branches:
+      - feature/analytical-live-observation-cards
   pull_request:
     paths:
       - 'centers/asset-valuation/**'
