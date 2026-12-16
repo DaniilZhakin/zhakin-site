@@ -49,7 +49,7 @@
   }
 
   function freshness(date, now) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))) return 'unknown';
+    if (!isValidDate(date)) return 'unknown';
     const age = (Date.parse((now || new Date()).toISOString().slice(0, 10) + 'T00:00:00Z') -
       Date.parse(date + 'T00:00:00Z')) / 86400000;
     if (!Number.isFinite(age) || age < 0) return 'unknown';
