@@ -83,7 +83,8 @@ test('Monitoring indicators document units, sources and calculation rules withou
     assert.ok(monitoring.includes(source), 'Missing primary data source: ' + source);
   }
   assert.match(monitoring, /Метод расчёта и контроль/);
-  assert.match(monitoring, /ИСТОРИЯ НАБЛЮДЕНИЙ ФОРМИРУЕТСЯ/);
+  assert.match(monitoring, /id="mn-live-observations"/);
+  assert.match(monitoring, /analytical-monitoring-live-cards\\.js/);
   assert.match(monitoring, /значение не подменяется оценкой/);
 });
 
@@ -162,13 +163,11 @@ test('First snapshot values match the monitoring cards and preserve distinct ref
       row.series_key === seriesKey && row.reference_period === period && row.value === value
     ), 'Historical baseline is missing: ' + key);
   }
-  assert.match(monitoring, /82,2732/);
-  assert.match(monitoring, /90,2948/);
-  assert.match(monitoring, /12,327/);
-  assert.match(monitoring, /Банка России на дату действия 28\.11\.2026/);
-  assert.match(monitoring, /Снимок данных сформирован 27\.11\.2026, 18:11 UTC/);
-  assert.match(monitoring, /3,44716%/);
-  assert.match(monitoring, /АКТУАЛЬНЫЙ СНИМОК · 28\.11\.2026/);
+  assert.match(monitoring, /id="mn-live-observations"/);
+  assert.match(monitoring, /id="mn-snapshot-status"/);
+  assert.match(monitoring, /id="mn-observations-note"/);
+  assert.match(monitoring, /analytical-monitoring-live-cards\\.js/);
+  assert.doesNotMatch(monitoring, /82,2732|90,2948|12,327|3,44716%/);
 });
 
 test('FX history visualization uses only validated observations and exposes accessible series controls', () => {
