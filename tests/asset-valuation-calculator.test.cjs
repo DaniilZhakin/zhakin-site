@@ -299,3 +299,38 @@ test('asset valuation calculator constrains mobile form controls to the viewport
   assert.match(html, /\.av-field input,\.av-field select[^}]*width:100%;min-width:0;max-width:100%;box-sizing:border-box/);
   assert.match(html, /html,body\{max-width:100%;overflow-x:clip\}/);
 });
+
+
+test('market context accepts only strictly validated official CBR key-rate observations', () => {
+  const valid = {
+    indicator_id: 'macro.cbr_key_rate', series_key: 'RU/KEY_RATE',
+    value: 16, unit: 'percent_per_annum', reference_period: '2026-12-15',
+    validation_status: 'validated', retrieved_at: '2026-12-16T08:00:00Z',
+    source: { name: 'Bank of Russia', url: 'https://www.cbr.ru/hd_base/KeyRate/' }
+  };
+  const snapshot = observations => ({
+    schema_version: '1.0.0', status: 'source_fetched_validated', observations
+  });
+  assert.equal(market.selectOfficialKeyRate(snapshot([valid])).value, 16);
+  assert.equal(market.selectOfficialKeyRate(snapshot([
+    { ...valid, reference_period: '2026-02-30' }
+  ])), null);
+  assert.equal(market.selectOfficialKeyRate(snapshot([
+    { ...valid, source: { ...valid.source, url: 'https://www.cbr.ru.example.com/hd_base/KeyRate/' } }
+  ])), null);
+  assert.equal(market.selectOfficialKeyRate(snapshot([
+    { ...valid, validation_status: 'pending' }
+  ])), null);
+  assert.equal(market.selectOfficialKeyRate(snapshot([
+    { ...valid, unit: 'percent' }
+  ])), null);
+});
+
+test('market context does not invent or apply a key rate when the snapshot has no validated observation', () => {
+  assert.equal(market.selectOfficialKeyRate({
+    schema_version: '1.0.0', status: 'source_fetched_validated', observations: []
+  }), null);
+  const html = fs.readFileSync(path.join(__dirname, '../centers/asset-valuation/index.html'), 'utf8');
+  assert.match(html, /не является ставкой дисконтирования/);
+  assert.match(html, /не используется в расчёте/);
+});
