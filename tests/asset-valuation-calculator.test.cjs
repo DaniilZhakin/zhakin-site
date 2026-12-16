@@ -111,6 +111,7 @@ test('market context rejects invalid calendar dates and spoofed CBR hostnames', 
 test('market context freshness flags old observations and never changes valuation inputs', () => {
   assert.equal(market.freshness('2026-11-20', new Date('2026-11-20T14:00:00Z')), 'recent');
   assert.equal(market.freshness('2026-11-10', new Date('2026-11-20T14:00:00Z')), 'stale');
+  assert.equal(market.freshness('2026-02-30', new Date('2026-11-20T14:00:00Z')), 'unknown');
   const html = fs.readFileSync(path.join(__dirname, '../centers/asset-valuation/index.html'), 'utf8');
   assert.match(html, /id="av-market-context"/);
   assert.match(html, /asset-valuation-market-context\.js/);
