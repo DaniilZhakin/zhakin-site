@@ -115,7 +115,7 @@ test('market context freshness flags old observations and never changes valuatio
   const html = fs.readFileSync(path.join(__dirname, '../centers/asset-valuation/index.html'), 'utf8');
   assert.match(html, /id="av-market-context"/);
   assert.match(html, /asset-valuation-market-context\.js/);
-  assert.match(html, /не меняют исходные данные, валюту или результат оценки/);
+  assert.match(html, /не меняют исходные данные или результат оценки/);
 });
 
 const scenarios = require('../assets/js/asset-valuation-scenarios.js');
