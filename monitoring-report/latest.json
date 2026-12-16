@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-16T16:20:03Z",
+  "timestamp": "2026-12-16T17:19:32Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -11,19 +11,27 @@
     "canonical_ok_pages": 68,
     "jsonld_pages": 61,
     "noindex_pages": 0,
-    "avg_response_time_ms": 214.9,
-    "max_response_time_ms": 841,
-    "health_score": 99.0,
+    "avg_response_time_ms": 219.7,
+    "max_response_time_ms": 1026,
+    "health_score": 98.0,
     "health_grade": "healthy"
   },
-  "health_score": 99.0,
+  "health_score": 98.0,
   "health_grade": "healthy",
   "trend_direction": "stable",
-  "trend_delta": 0.0,
-  "baseline_timestamp": "2026-12-16T12:25:37Z",
-  "warnings": [],
-  "page_changes": {},
+  "trend_delta": -1.0,
+  "baseline_timestamp": "2026-12-16T16:20:03Z",
+  "warnings": [
+    "page-level change: /publications/digital-sovereignty-satellite-networks.html"
+  ],
+  "page_changes": {
+    "/publications/digital-sovereignty-satellite-networks.html": [
+      "response_time_ms: 437 -> 1026"
+    ]
+  },
   "critical_pages": [],
-  "warning_pages": [],
-  "status": "ok"
+  "warning_pages": [
+    "/publications/digital-sovereignty-satellite-networks.html"
+  ],
+  "status": "warning"
 }
