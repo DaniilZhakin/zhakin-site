@@ -80,7 +80,7 @@
     return age <= 3 ? 'recent' : 'stale';
   }
 
-  function render(container, rows, now) {
+  function render(container, rows, now, snapshot) {
     if (!container) return;
     container.replaceChildren();
     if (!rows.length) {
@@ -153,7 +153,7 @@
       const response = await request('/data/analytical-monitoring/observations.json', { cache: 'no-store' });
       if (!response.ok) throw new Error('snapshot unavailable');
       const snapshot = await response.json();
-      root.__ZHakinObservationsSnapshot = snapshot;\n      render(container, selectOfficialRates(snapshot), new Date());
+      render(container, selectOfficialRates(snapshot), new Date(), snapshot);
     } catch (_) {
       render(container, [], new Date());
     }
