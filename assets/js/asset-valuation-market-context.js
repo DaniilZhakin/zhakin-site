@@ -3,8 +3,25 @@
   const KEYS = ['RUB/USD', 'RUB/EUR', 'RUB/CNY'];
   const LABELS = { 'RUB/USD': 'USD / RUB', 'RUB/EUR': 'EUR / RUB', 'RUB/CNY': 'CNY / RUB' };
 
+  function isValidDate(value) {
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(value || ''))) return false;
+    const parsed = new Date(value + 'T00:00:00Z');
+    return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+  }
+
+  function isOfficialCbrUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && url.hostname === 'www.cbr.ru';
+    } catch (_) {
+      return false;
+    }
+  }
+
   function selectOfficialRates(snapshot) {
-    if (!snapshot || !Array.isArray(snapshot.observations)) return [];
+    if (!snapshot || snapshot.schema_version !== '1.0.0' ||
+        snapshot.status !== 'source_fetched_validated' ||
+        !Array.isArray(snapshot.observations)) return [];
     const latest = new Map();
     snapshot.observations.forEach(row => {
       if (!row || row.indicator_id !== 'macro.fx_official' ||
@@ -101,7 +118,7 @@
     }
   }
 
-  const api = { selectOfficialRates, freshness, render, load };
+  const api = { selectOfficialRates, freshness, render, load, isValidDate, isOfficialCbrUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.ZhakinMarketContext = api;
   if (root && root.document) {
