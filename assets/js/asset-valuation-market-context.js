@@ -48,6 +48,30 @@
     }));
   }
 
+  function selectOfficialKeyRate(snapshot) {
+    if (!snapshot || snapshot.schema_version !== '1.0.0' ||
+        snapshot.status !== 'source_fetched_validated' ||
+        !Array.isArray(snapshot.observations)) return null;
+    const rows = snapshot.observations.filter(row =>
+      row && row.indicator_id === 'macro.cbr_key_rate' &&
+      row.series_key === 'RU/KEY_RATE' && row.unit === 'percent_per_annum' &&
+      row.validation_status === 'validated' &&
+      Number.isFinite(Number(row.value)) && Number(row.value) > 0 && Number(row.value) <= 100 &&
+      isValidDate(row.reference_period) && row.source &&
+      row.source.name === 'Bank of Russia' &&
+      row.source.url === 'https://www.cbr.ru/hd_base/KeyRate/'
+    );
+    rows.sort((a, b) => String(b.reference_period).localeCompare(String(a.reference_period)) ||
+      String(b.retrieved_at || '').localeCompare(String(a.retrieved_at || '')));
+    if (!rows.length) return null;
+    return {
+      value: Number(rows[0].value),
+      date: rows[0].reference_period,
+      sourceName: rows[0].source.name,
+      sourceUrl: rows[0].source.url
+    };
+  }
+
   function freshness(date, now) {
     if (!isValidDate(date)) return 'unknown';
     const age = (Date.parse((now || new Date()).toISOString().slice(0, 10) + 'T00:00:00Z') -
@@ -102,6 +126,23 @@
     source.textContent = rows[0].sourceName + ' — первоисточник';
     foot.append(status, source);
     container.append(foot);
+
+    const keyRate = selectOfficialKeyRate(window.__ZHakinObservationsSnapshot || null);
+    const policy = document.createElement('p');
+    policy.className = 'av-market-policy-rate';
+    policy.textContent = keyRate
+      ? 'Ключевая ставка Банка России: ' + new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(keyRate.value) +
+        '% годовых · период ' + keyRate.date + ' · справочный показатель, не ставка дисконтирования.'
+      : 'Ключевая ставка Банка России: нет подтверждённого наблюдения в текущем снимке. Показатель не подставляется и не используется в расчёте.';
+    if (keyRate) {
+      const link = document.createElement('a');
+      link.href = keyRate.sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Первоисточник';
+      policy.append(' ', link);
+    }
+    container.append(policy);
   }
 
   async function load(container, fetcher) {
@@ -112,13 +153,13 @@
       const response = await request('/data/analytical-monitoring/observations.json', { cache: 'no-store' });
       if (!response.ok) throw new Error('snapshot unavailable');
       const snapshot = await response.json();
-      render(container, selectOfficialRates(snapshot), new Date());
+      root.__ZHakinObservationsSnapshot = snapshot;\n      render(container, selectOfficialRates(snapshot), new Date());
     } catch (_) {
       render(container, [], new Date());
     }
   }
 
-  const api = { selectOfficialRates, freshness, render, load, isValidDate, isOfficialCbrUrl };
+  const api = { selectOfficialRates, selectOfficialKeyRate, freshness, render, load, isValidDate, isOfficialCbrUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.ZhakinMarketContext = api;
   if (root && root.document) {
