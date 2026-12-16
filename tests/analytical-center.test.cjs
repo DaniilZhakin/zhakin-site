@@ -84,7 +84,7 @@ test('Monitoring indicators document units, sources and calculation rules withou
   }
   assert.match(monitoring, /Метод расчёта и контроль/);
   assert.match(monitoring, /id="mn-live-observations"/);
-  assert.match(monitoring, /analytical-monitoring-live-cards\\.js/);
+  assert.match(monitoring, /analytical-monitoring-live-cards\.js/);
   assert.match(monitoring, /значение не подменяется оценкой/);
 });
 
@@ -166,7 +166,7 @@ test('First snapshot values match the monitoring cards and preserve distinct ref
   assert.match(monitoring, /id="mn-live-observations"/);
   assert.match(monitoring, /id="mn-snapshot-status"/);
   assert.match(monitoring, /id="mn-observations-note"/);
-  assert.match(monitoring, /analytical-monitoring-live-cards\\.js/);
+  assert.match(monitoring, /analytical-monitoring-live-cards\.js/);
   assert.doesNotMatch(monitoring, /82,2732|90,2948|12,327|3,44716%/);
 });
 
