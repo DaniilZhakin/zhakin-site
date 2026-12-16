@@ -20,6 +20,7 @@ on:
       - 'sitemap.xml'
       - 'tests/analytical-center.test.cjs'
       - 'assets/js/asset-valuation-calculator.js'
+      - 'assets/js/asset-valuation-market-context.js'
       - 'assets/js/asset-valuation-registry.js'
       - 'assets/js/asset-history-unification.js'
       - 'tests/asset-history-unification.test.cjs'
