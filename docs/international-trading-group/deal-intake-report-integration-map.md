@@ -47,7 +47,7 @@ A stage transition must not be inferred from elapsed time, a filled field, a doc
 
 ## 4. Evidence contract
 
-Every material statement in the analytical report must be traceable to one or more Evidence IDs or explicitly labelled as an assumption, preliminary input, missing item or unchecked matter.
+Every material statement in the analytical report must be traceable to one or more Evidence IDs or explicitly labelled as an assumption, preliminary input, missing item or unchecked matter. The report's evidence register is section 15; findings and discrepancies are section 16; open items are section 17; the separate ZHAKIN TEAM conclusion is section 18; sources and limitations are section 19.
 
 Minimum Evidence Item metadata:
 
@@ -70,16 +70,16 @@ Do not translate RECEIVED into VERIFIED. A verification result applies only to t
 
 | Gate | Required review scope | Evidence / decision record | Report destinations |
 |---|---|---|---|
-| A — Intake | Source, completeness, mandate and scope | Request record; source evidence; intake decision | 0–2, 16–17 |
-| B — Counterparty | Legal entities, ownership, authority, intermediary chain | Counterparty and scoped review records | 3–4, 14–16 |
-| C — Product | Specification, classification, origin, quality and availability | Product/specification and supply evidence | 5–6, 14–16 |
-| D — Country & sanctions | Parties, origin, destination, transit, end user/end use, applicable regimes | Deal-version-bound screening/review evidence | 7–9, 14–16 |
-| E — Route & services | Route, carriers, terminals, vessel where relevant, insurance and service providers | Route and service evidence | 7, 10, 14–16 |
-| F — Banking & funds | Banks, payer, payee, payment path and source of funds | Protected banking/compliance review references | 9, 14–16 |
-| G — Economics & legal | Price basis, cost stack, funding, FX, contracting role, legal terms | Version-bound financial model and legal review | 11–14, 16–17 |
-| H — Approval | Complete evidence pack, authority, conditions and expiry | Approval record | 17–18 |
+| A — Intake | Source, completeness, mandate and scope | Request record; source evidence; intake decision | 0–2, 17, 19 |
+| B — Counterparty | Legal entities, ownership, authority, intermediary chain | Counterparty and scoped review records | 3–5, 14–17 |
+| C — Product | Specification, classification, origin, quality and availability | Product/specification and supply evidence | 6–7, 14–17 |
+| D — Country & sanctions | Parties, origin, destination, transit, end user/end use, applicable regimes | Deal-version-bound screening/review evidence | 8, 14–17 |
+| E — Route & services | Route, carriers, terminals, vessel where relevant, insurance and service providers | Route and service evidence | 8, 10, 14–17 |
+| F — Banking & funds | Banks, payer, payee, payment path and source of funds | Protected banking/compliance review references | 9, 14–17 |
+| G — Economics & legal | Price basis, cost stack, funding, FX, contracting role, legal terms | Version-bound financial model and legal review | 11–14, 16–17, 19 |
+| H — Approval | Complete evidence pack, authority, conditions and expiry | Approval record | 14, 17–19 |
 
-The report standard's section numbering is authoritative. If its numbering changes, update this crosswalk before changing downstream forms or software contracts.
+The report standard's section numbering is authoritative: 0 document control; 1 executive summary; 2 mandate/scope; 3 transaction profile; 4 counterparty identity; 5 authority; 6 product; 7 supply; 8 geography/route/compliance; 9 banking; 10 logistics; 11 contractual/legal; 12 market/pricing; 13 economics; 14 risk; 15 evidence; 16 findings; 17 open items; 18 separate ZHAKIN TEAM conclusion; 19 sources/assumptions/limitations; 20 appendices. The table above maps gate coverage to the sections most likely to carry its findings; the report's own mandatory structure remains controlling. If its numbering changes, update this crosswalk before changing downstream forms or software contracts.
 
 ## 6. Version invalidation and reassessment
 
