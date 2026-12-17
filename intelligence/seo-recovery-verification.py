@@ -1,8 +1,12 @@
 import json
 import re
 import subprocess
+import sys
 import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from intelligence.seo_schema_policy import classify_jsonld_routes
 
 RECOVERY = Path('monitoring-report/recovery.json')
 VERIFICATION = Path('monitoring-report/recovery-verification.json')
@@ -70,7 +74,7 @@ def main():
     checks.append({'name': 'sitemap coverage', 'ok': not missing, 'missing': missing})
 
     page_failures = []
-    schema_warnings = []
+    schema_routes = []
     for path in required:
         url = SITE + path
         headers, html, elapsed, err = fetch(url)
@@ -79,13 +83,19 @@ def main():
         noindex = bool(re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', html, flags=re.I)) or bool(re.search(r'X-Robots-Tag:\s*[^\r\n]*noindex', headers, flags=re.I))
         schema_ok = bool(re.search(r'application/ld\+json', html, flags=re.I))
         ok = bool(html and canonical_ok and not noindex)
-        if not schema_ok:
-            schema_warnings.append(url)
+        schema_routes.append((url, schema_ok))
         if not ok:
             page_failures.append({'url': url, 'error': err or 'canonical/indexability verification failed', 'canonical_ok': canonical_ok, 'noindex': noindex, 'response_time_ms': elapsed})
 
     checks.append({'name': 'page SEO signals', 'ok': not page_failures, 'failed_pages': page_failures})
-    checks.append({'name': 'structured data coverage', 'ok': True, 'warning_pages': schema_warnings, 'note': 'JSON-LD is optional and is not an indexing directive.'})
+    schema_classification = classify_jsonld_routes(schema_routes)
+    checks.append({
+        'name': 'structured data coverage',
+        'ok': True,
+        'warning_pages': schema_classification['recommended_missing_pages'],
+        'optional_missing_pages': schema_classification['optional_missing_pages'],
+        'note': 'JSON-LD is advisory; only selected expert-center routes are recommended. Absence is not an indexing directive or a failed check.',
+    })
     failed = [item for item in checks if not item['ok']]
     recovery_state = recovery.get('state', 'unknown')
     verification_state = 'failed' if failed else ('verified' if recovery_state != 'stable' else 'stable')

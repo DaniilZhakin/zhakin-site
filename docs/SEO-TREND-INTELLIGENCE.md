@@ -29,3 +29,19 @@
 ## Следующий уровень
 
 После накопления достаточного ряда наблюдений можно добавить более глубокую baseline-модель: rolling median/percentiles, устойчивые пороги аномалий и автоматическое создание GitHub Issue только при подтверждённой деградации.
+
+
+## Structured-data policy and health score
+
+The site uses one shared, route-aware JSON-LD recommendation policy in `intelligence/seo_schema_policy.py`. JSON-LD is advisory metadata, not an indexing directive or a universal page requirement.
+
+Structured data is currently recommended for:
+- `/centers/` — Expert Centers index;
+- `/centers/analytical/monitoring.html` — Analytical Center monitoring;
+- `/centers/asset-valuation/` — Asset Valuation Center.
+
+Absence on other routes, including legal, privacy, investment-disclaimer and Wallet prototype pages, is informational and is not reported as a route-level schema warning.
+
+The health score measures crawl and indexability operations: robots policy (20), sitemap coverage (15), availability (25), canonical integrity (20), noindex control (10) and response speed (10). Optional JSON-LD coverage is reported separately and does not reduce the health score. This prevents missing optional metadata from being misrepresented as a production-health or indexing failure.
+
+The shared policy and scoring functions are covered by `tests/test_seo_schema_policy.py` and run before both scheduled trend analysis and recovery verification.

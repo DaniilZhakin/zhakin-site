@@ -20,17 +20,14 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 
+# Keep the CLI audit and scheduled SEO reports on one policy source.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from intelligence.seo_schema_policy import is_jsonld_recommended
+
 SITE = os.environ.get("SITE_URL", "https://xn--80alhhq.xn--p1ai").rstrip("/")
 TIMEOUT_SECONDS = 15
 MAX_WORKERS = 4
 SLOW_WARNING_MS = 1800
-# Structured data is a route-level recommendation, not a universal indexability
-# requirement. Keep this allowlist narrow and review it when page purposes change.
-JSON_LD_RECOMMENDED_PATHS = {
-    "/centers",
-    "/centers/analytical/monitoring.html",
-    "/centers/asset-valuation",
-}
 USER_AGENT = "ZHAKIN-Site-Audit-Robot/1.0 (+https://xn--80alhhq.xn--p1ai)"
 
 
@@ -120,14 +117,6 @@ def check_sitemap() -> tuple[dict, list[str]]:
     }, urls)
 
 
-def json_ld_is_recommended(url: str) -> bool:
-    """Return whether JSON-LD is recommended for this route's current purpose."""
-    path = urllib.parse.urlsplit(url).path or "/"
-    if path != "/":
-        path = path.rstrip("/")
-    return path in JSON_LD_RECOMMENDED_PATHS
-
-
 def check_page(url: str) -> dict:
     result = fetch(url)
     issues: list[str] = []
@@ -152,7 +141,7 @@ def check_page(url: str) -> dict:
         issues.append("canonical missing or mismatched")
     if parser.noindex or "noindex" in result["headers"].get("X-Robots-Tag", "").lower():
         issues.append("noindex directive present")
-    if not parser.json_ld and json_ld_is_recommended(url):
+    if not parser.json_ld and is_jsonld_recommended(url):
         issues.append("JSON-LD missing (recommended for this route)")
     if result["response_time_ms"] >= SLOW_WARNING_MS:
         issues.append(f"slow response: {result['response_time_ms']} ms")

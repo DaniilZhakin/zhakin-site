@@ -40,18 +40,18 @@ class AutonomousSiteAuditTests(unittest.TestCase):
         self.assertFalse(parser.noindex)
 
     def test_json_ld_is_recommended_only_for_selected_routes(self):
-        self.assertTrue(audit.json_ld_is_recommended("https://example.com/centers/"))
-        self.assertTrue(audit.json_ld_is_recommended("https://example.com/centers"))
+        self.assertTrue(audit.is_jsonld_recommended("https://example.com/centers/"))
+        self.assertTrue(audit.is_jsonld_recommended("https://example.com/centers"))
         self.assertTrue(
-            audit.json_ld_is_recommended(
+            audit.is_jsonld_recommended(
                 "https://example.com/centers/analytical/monitoring.html"
             )
         )
         self.assertTrue(
-            audit.json_ld_is_recommended("https://example.com/centers/asset-valuation/")
+            audit.is_jsonld_recommended("https://example.com/centers/asset-valuation/")
         )
-        self.assertFalse(audit.json_ld_is_recommended("https://example.com/wallet.html"))
-        self.assertFalse(audit.json_ld_is_recommended("https://example.com/legal.html"))
+        self.assertFalse(audit.is_jsonld_recommended("https://example.com/wallet.html"))
+        self.assertFalse(audit.is_jsonld_recommended("https://example.com/legal.html"))
 
     def test_missing_json_ld_warns_on_recommended_route(self):
         response = {

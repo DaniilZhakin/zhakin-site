@@ -26,6 +26,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Test shared SEO schema policy and health scoring
+        run: python3 -m unittest discover -s tests -p 'test_seo_schema_policy.py' -v
+
       - name: Analyze production trends
         shell: bash
         env:
@@ -39,6 +42,10 @@ jobs:
           from pathlib import Path
           from statistics import mean
           from urllib.parse import urljoin
+          import sys
+          sys.path.insert(0, '.')
+          from intelligence.seo_schema_policy import classify_jsonld_routes, is_jsonld_recommended
+          from intelligence.seo_health import calculate_health
 
           site = 'https://xn--80alhhq.xn--p1ai'
           core_pages = [
@@ -55,11 +62,11 @@ jobs:
               body = Path('/tmp/seo-body').read_text(encoding='utf-8', errors='replace')
               return raw_headers, body, elapsed, ''
 
-          def page_diff(previous_page, current_page):
+          def page_diff(path, previous_page, current_page):
               changes = []
               if previous_page is None:
                   return ['new page in monitored baseline']
-              for key in ['available', 'canonical_ok', 'noindex', 'x_robots_tag', 'jsonld']:
+              for key in ['available', 'canonical_ok', 'noindex', 'x_robots_tag']:
                   old = previous_page.get(key)
                   new = current_page.get(key)
                   if old != new:
@@ -68,41 +75,9 @@ jobs:
               new_ms = current_page.get('response_time_ms')
               if old_ms is not None and new_ms is not None and new_ms >= max(1000, old_ms * 1.5) and new_ms - old_ms >= 250:
                   changes.append(f'response_time_ms: {old_ms} -> {new_ms}')
+              if is_jsonld_recommended(path) and previous_page.get('jsonld') != current_page.get('jsonld'):
+                  changes.append(f'recommended jsonld: {previous_page.get("jsonld")} -> {current_page.get("jsonld")}')
               return changes
-
-          def calculate_health(signals, critical_count=0, warning_count=0):
-              required_pages = max(1, signals.get('required_pages', 0))
-              availability = signals.get('available_pages', 0) / required_pages
-              canonical = signals.get('canonical_ok_pages', 0) / required_pages
-              jsonld = signals.get('jsonld_pages', 0) / required_pages
-              noindex = signals.get('noindex_pages', 0)
-              avg_ms = signals.get('avg_response_time_ms')
-
-              score = 0.0
-              score += 20.0 * (1.0 if signals.get('robots_ok') else 0.0)
-              score += 15.0 * (1.0 if signals.get('sitemap_coverage') else 0.0)
-              score += 20.0 * availability
-              score += 15.0 * canonical
-              score += 10.0 * jsonld
-              score += 10.0 * max(0.0, 1.0 - min(1.0, noindex / required_pages))
-
-              if avg_ms is None:
-                  speed_score = 0.0
-              elif avg_ms <= 500:
-                  speed_score = 10.0
-              elif avg_ms <= 800:
-                  speed_score = 7.0
-              elif avg_ms <= 1200:
-                  speed_score = 4.0
-              else:
-                  speed_score = 0.0
-              score += speed_score
-
-              score -= min(10.0, critical_count * 5.0)
-              score -= min(5.0, warning_count * 1.0)
-              score = max(0.0, min(100.0, round(score, 1)))
-              grade = 'healthy' if score >= 90 else ('warning' if score >= 75 else 'critical')
-              return score, grade
 
           now = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
           snapshot = {'timestamp': now, 'site': site, 'pages': {}, 'signals': {}}
@@ -141,6 +116,16 @@ jobs:
           snapshot['signals']['available_pages'] = sum(p['available'] for p in snapshot['pages'].values())
           snapshot['signals']['canonical_ok_pages'] = sum(p['canonical_ok'] for p in snapshot['pages'].values())
           snapshot['signals']['jsonld_pages'] = sum(p['jsonld'] for p in snapshot['pages'].values())
+          schema_routes = [(urljoin(site, path), page['jsonld']) for path, page in snapshot['pages'].items()]
+          schema_classification = classify_jsonld_routes(schema_routes)
+          snapshot['signals']['jsonld_recommended_pages'] = sum(
+              has_schema for route, has_schema in schema_routes if is_jsonld_recommended(route)
+          )
+          snapshot['signals']['jsonld_recommended_required_pages'] = sum(
+              1 for route, _ in schema_routes if is_jsonld_recommended(route)
+          )
+          snapshot['signals']['jsonld_recommended_missing_pages'] = schema_classification['recommended_missing_pages']
+          snapshot['signals']['jsonld_optional_missing_pages'] = schema_classification['optional_missing_pages']
           snapshot['signals']['noindex_pages'] = sum(p['noindex'] for p in snapshot['pages'].values())
           times = [p['response_time_ms'] for p in snapshot['pages'].values() if p['available']]
           snapshot['signals']['avg_response_time_ms'] = round(mean(times), 1) if times else None
@@ -166,8 +151,11 @@ jobs:
                   warnings.append('available page count decreased')
               if snapshot['signals']['canonical_ok_pages'] < prev_signals.get('canonical_ok_pages', snapshot['signals']['canonical_ok_pages']):
                   warnings.append('canonical coverage decreased')
-              if snapshot['signals']['jsonld_pages'] < prev_signals.get('jsonld_pages', snapshot['signals']['jsonld_pages']):
-                  warnings.append('JSON-LD coverage decreased')
+              if 'jsonld_recommended_missing_pages' in prev_signals:
+                  previous_schema_missing = set(prev_signals.get('jsonld_recommended_missing_pages', []))
+                  current_schema_missing = set(snapshot['signals']['jsonld_recommended_missing_pages'])
+                  if current_schema_missing - previous_schema_missing:
+                      warnings.append('recommended JSON-LD coverage regressed')
               if snapshot['signals']['noindex_pages'] > prev_signals.get('noindex_pages', snapshot['signals']['noindex_pages']):
                   warnings.append('noindex count increased')
               old_avg = prev_signals.get('avg_response_time_ms')
@@ -176,7 +164,7 @@ jobs:
                   warnings.append(f'average response time increased from {old_avg}ms to {new_avg}ms')
 
               for path, current_page in snapshot['pages'].items():
-                  changes = page_diff(previous_snapshot.get('pages', {}).get(path), current_page)
+                  changes = page_diff(path, previous_snapshot.get('pages', {}).get(path), current_page)
                   if changes:
                       page_changes[path] = changes
                       if current_page.get('available') is False or current_page.get('canonical_ok') is False or current_page.get('noindex') is True:

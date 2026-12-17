@@ -30,6 +30,9 @@ jobs:
             printf '%s\n' '{"state":"stable"}' > monitoring-report/recovery.json
           fi
 
+      - name: Test shared SEO schema policy and health scoring
+        run: python3 -m unittest discover -s tests -p 'test_seo_schema_policy.py' -v
+
       - name: Verify production recovery
         shell: bash
         run: python3 intelligence/seo-recovery-verification.py
