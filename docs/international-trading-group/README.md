@@ -52,6 +52,8 @@
 28. [Protected Registers Backend Architecture](protected-registers-backend-architecture.md) — проектная архитектура защищённого backend, доступа, доказательств и аудита; не развёрнута.
 29. [ITG Registers OpenAPI 3.1](openapi/itg-registers.openapi.yaml) — черновой контракт реестров; не является действующим API.
 
+30. [PDF Analytical Report & ZHAKIN TEAM Conclusion](pdf-analytical-report-standard.md) — стандарт состава итогового PDF-отчёта, аналитического заключения, статусов CONTINUE / HOLD / DECLINE и ограничений применения.
+
 ## Управление документами
 
 Владелец направления: координатор INTERNATIONAL TRADING GROUP.  
