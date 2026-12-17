@@ -36,3 +36,11 @@ def classify_jsonld_routes(routes):
         "recommended_missing_pages": recommended,
         "optional_missing_pages": optional,
     }
+
+def is_jsonld_regression(url_or_path: str, previous_has_jsonld, current_has_jsonld) -> bool:
+    """A regression is removal of recommended schema, not its first addition."""
+    return (
+        is_jsonld_recommended(url_or_path)
+        and previous_has_jsonld is True
+        and current_has_jsonld is False
+    )
