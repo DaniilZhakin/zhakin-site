@@ -19,7 +19,8 @@
 
 ## INTERNATIONAL TRADE CONTROL CENTER — проектирование
 
-11. [Control Center Data Model](control-center-data-model.md) — каноническая модель данных, связей, версий и контрольных решений v0.2.\n12. [Control Center UX Specification](control-center-ux-specification.md) — целевая навигация, рабочие экраны, роли, пользовательские сценарии и критерии приёмки; интерфейс не реализован.
+11. [Control Center Data Model](control-center-data-model.md) — каноническая модель данных, связей, версий и контрольных решений v0.2.
+12. [Control Center UX Specification](control-center-ux-specification.md) — целевая навигация, рабочие экраны, роли, пользовательские сценарии и критерии приёмки; интерфейс не реализован.
 13. [Protected Registers Backend Architecture](protected-registers-backend-architecture.md) — проектная архитектура защищённого backend, доступа, доказательств и аудита; не развёрнута.
 14. [Register Lifecycle Alignment](register-lifecycle-alignment.md) — единая модель Product, Counterparty и Trade Request registers, DealVersion и deal-scoped controls.
 15. [Deal Intake → Report Integration Map](deal-intake-report-integration-map.md) — каноническая связь Request, Deal, DealVersion, Evidence, Gates, аналитического отчёта и отдельного заключения.
