@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "catalog_name": "ZHAKIN TEAM Analytical Monitoring Observations",
   "status": "source_fetched_validated",
-  "generated_at": "2026-12-16T18:56:23.242Z",
+  "generated_at": "2026-12-17T15:04:24.714Z",
   "source_count": 2,
   "comparison_country_count": 8,
   "observation_count": 76,
@@ -10,51 +10,51 @@
     {
       "indicator_id": "macro.fx_official",
       "series_key": "RUB/USD",
-      "value": 83.7233,
+      "value": 83.2852,
       "unit": "RUB_per_1_USD",
       "geography": "currency_pair",
-      "reference_period": "2026-12-17",
+      "reference_period": "2026-12-18",
       "source": {
         "name": "Bank of Russia",
         "dataset": "Daily official exchange rates",
         "url": "https://www.cbr.ru/scripts/XML_daily.asp"
       },
-      "source_release_date": "2026-12-17",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-18",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "source_published",
       "validation_status": "validated"
     },
     {
       "indicator_id": "macro.fx_official",
       "series_key": "RUB/EUR",
-      "value": 89.8602,
+      "value": 89.1485,
       "unit": "RUB_per_1_EUR",
       "geography": "currency_pair",
-      "reference_period": "2026-12-17",
+      "reference_period": "2026-12-18",
       "source": {
         "name": "Bank of Russia",
         "dataset": "Daily official exchange rates",
         "url": "https://www.cbr.ru/scripts/XML_daily.asp"
       },
-      "source_release_date": "2026-12-17",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-18",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "source_published",
       "validation_status": "validated"
     },
     {
       "indicator_id": "macro.fx_official",
       "series_key": "RUB/CNY",
-      "value": 12.4212,
+      "value": 12.3969,
       "unit": "RUB_per_1_CNY",
       "geography": "currency_pair",
-      "reference_period": "2026-12-17",
+      "reference_period": "2026-12-18",
       "source": {
         "name": "Bank of Russia",
         "dataset": "Daily official exchange rates",
         "url": "https://www.cbr.ru/scripts/XML_daily.asp"
       },
-      "source_release_date": "2026-12-17",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-18",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "source_published",
       "validation_status": "validated"
     },
@@ -73,15 +73,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "CHN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "DEU/GB.XPD.RSDV.GD.ZS",
-      "value": 2.87725,
+      "value": 2.87596,
       "unit": "percent_GDP",
       "geography": "DEU",
       "country_name": "Германия",
@@ -93,8 +93,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "DEU"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -113,15 +113,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "FRA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "GBR/GB.XPD.RSDV.GD.ZS",
-      "value": 2.27566,
+      "value": 2.26201,
       "unit": "percent_GDP",
       "geography": "GBR",
       "country_name": "Великобритания",
@@ -133,15 +133,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "GBR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "JPN/GB.XPD.RSDV.GD.ZS",
-      "value": 3.24071,
+      "value": 3.17674,
       "unit": "percent_GDP",
       "geography": "JPN",
       "country_name": "Япония",
@@ -153,15 +153,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "JPN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "KOR/GB.XPD.RSDV.GD.ZS",
-      "value": 3.78907,
+      "value": 3.78908,
       "unit": "percent_GDP",
       "geography": "KOR",
       "country_name": "Республика Корея",
@@ -173,8 +173,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "KOR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -193,8 +193,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "RUS"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -213,8 +213,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "USA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -233,15 +233,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "CHN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "DEU/GB.XPD.RSDV.GD.ZS",
-      "value": 2.88393,
+      "value": 2.88474,
       "unit": "percent_GDP",
       "geography": "DEU",
       "country_name": "Германия",
@@ -253,8 +253,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "DEU"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -273,15 +273,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "FRA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "GBR/GB.XPD.RSDV.GD.ZS",
-      "value": 2.32051,
+      "value": 2.30534,
       "unit": "percent_GDP",
       "geography": "GBR",
       "country_name": "Великобритания",
@@ -293,15 +293,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "GBR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "JPN/GB.XPD.RSDV.GD.ZS",
-      "value": 3.10665,
+      "value": 3.0418,
       "unit": "percent_GDP",
       "geography": "JPN",
       "country_name": "Япония",
@@ -313,15 +313,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "JPN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "KOR/GB.XPD.RSDV.GD.ZS",
-      "value": 3.78638,
+      "value": 3.78639,
       "unit": "percent_GDP",
       "geography": "KOR",
       "country_name": "Республика Корея",
@@ -333,8 +333,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "KOR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -353,15 +353,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "RUS"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "USA/GB.XPD.RSDV.GD.ZS",
-      "value": 2.83677,
+      "value": 2.83676,
       "unit": "percent_GDP",
       "geography": "USA",
       "country_name": "США",
@@ -373,8 +373,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "USA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -393,15 +393,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "CHN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "DEU/GB.XPD.RSDV.GD.ZS",
-      "value": 2.9886,
+      "value": 2.98681,
       "unit": "percent_GDP",
       "geography": "DEU",
       "country_name": "Германия",
@@ -413,8 +413,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "DEU"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -433,15 +433,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "FRA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "GBR/GB.XPD.RSDV.GD.ZS",
-      "value": 2.32602,
+      "value": 2.30967,
       "unit": "percent_GDP",
       "geography": "GBR",
       "country_name": "Великобритания",
@@ -453,15 +453,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "GBR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "JPN/GB.XPD.RSDV.GD.ZS",
-      "value": 3.16636,
+      "value": 3.09886,
       "unit": "percent_GDP",
       "geography": "JPN",
       "country_name": "Япония",
@@ -473,8 +473,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "JPN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -493,8 +493,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "KOR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -513,8 +513,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "RUS"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -533,8 +533,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "USA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -553,15 +553,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "CHN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "DEU/GB.XPD.RSDV.GD.ZS",
-      "value": 3.05057,
+      "value": 3.04799,
       "unit": "percent_GDP",
       "geography": "DEU",
       "country_name": "Германия",
@@ -573,8 +573,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "DEU"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -593,15 +593,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "FRA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "GBR/GB.XPD.RSDV.GD.ZS",
-      "value": 2.70889,
+      "value": 2.68486,
       "unit": "percent_GDP",
       "geography": "GBR",
       "country_name": "Великобритания",
@@ -613,15 +613,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "GBR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "JPN/GB.XPD.RSDV.GD.ZS",
-      "value": 3.2192,
+      "value": 3.14836,
       "unit": "percent_GDP",
       "geography": "JPN",
       "country_name": "Япония",
@@ -633,15 +633,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "JPN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "KOR/GB.XPD.RSDV.GD.ZS",
-      "value": 4.27155,
+      "value": 4.27154,
       "unit": "percent_GDP",
       "geography": "KOR",
       "country_name": "Республика Корея",
@@ -653,15 +653,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "KOR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "RUS/GB.XPD.RSDV.GD.ZS",
-      "value": 0.99001,
+      "value": 0.99002,
       "unit": "percent_GDP",
       "geography": "RUS",
       "country_name": "Россия",
@@ -673,8 +673,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "RUS"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -693,15 +693,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "USA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "CHN/GB.XPD.RSDV.GD.ZS",
-      "value": 2.20144,
+      "value": 2.20143,
       "unit": "percent_GDP",
       "geography": "CHN",
       "country_name": "Китай",
@@ -713,15 +713,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "CHN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "DEU/GB.XPD.RSDV.GD.ZS",
-      "value": 3.11256,
+      "value": 3.11045,
       "unit": "percent_GDP",
       "geography": "DEU",
       "country_name": "Германия",
@@ -733,8 +733,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "DEU"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -753,15 +753,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "FRA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "GBR/GB.XPD.RSDV.GD.ZS",
-      "value": 2.6707,
+      "value": 2.64813,
       "unit": "percent_GDP",
       "geography": "GBR",
       "country_name": "Великобритания",
@@ -773,15 +773,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "GBR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "JPN/GB.XPD.RSDV.GD.ZS",
-      "value": 3.21824,
+      "value": 3.13986,
       "unit": "percent_GDP",
       "geography": "JPN",
       "country_name": "Япония",
@@ -793,15 +793,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "JPN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "KOR/GB.XPD.RSDV.GD.ZS",
-      "value": 4.36379,
+      "value": 4.36378,
       "unit": "percent_GDP",
       "geography": "KOR",
       "country_name": "Республика Корея",
@@ -813,8 +813,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "KOR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -833,8 +833,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "RUS"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -853,8 +853,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "USA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -873,15 +873,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "CHN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "DEU/GB.XPD.RSDV.GD.ZS",
-      "value": 3.0897,
+      "value": 3.08872,
       "unit": "percent_GDP",
       "geography": "DEU",
       "country_name": "Германия",
@@ -893,8 +893,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "DEU"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -913,15 +913,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "FRA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "GBR/GB.XPD.RSDV.GD.ZS",
-      "value": 2.93993,
+      "value": 2.91055,
       "unit": "percent_GDP",
       "geography": "GBR",
       "country_name": "Великобритания",
@@ -933,15 +933,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "GBR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "JPN/GB.XPD.RSDV.GD.ZS",
-      "value": 3.26556,
+      "value": 3.18052,
       "unit": "percent_GDP",
       "geography": "JPN",
       "country_name": "Япония",
@@ -953,15 +953,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "JPN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "KOR/GB.XPD.RSDV.GD.ZS",
-      "value": 4.5214,
+      "value": 4.52141,
       "unit": "percent_GDP",
       "geography": "KOR",
       "country_name": "Республика Корея",
@@ -973,8 +973,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "KOR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -993,15 +993,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "RUS"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "USA/GB.XPD.RSDV.GD.ZS",
-      "value": 3.41788,
+      "value": 3.41449,
       "unit": "percent_GDP",
       "geography": "USA",
       "country_name": "США",
@@ -1013,8 +1013,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "USA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -1033,15 +1033,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "CHN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "DEU/GB.XPD.RSDV.GD.ZS",
-      "value": 3.0786,
+      "value": 3.07369,
       "unit": "percent_GDP",
       "geography": "DEU",
       "country_name": "Германия",
@@ -1053,8 +1053,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "DEU"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -1073,15 +1073,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "FRA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "GBR/GB.XPD.RSDV.GD.ZS",
-      "value": 2.89968,
+      "value": 2.85317,
       "unit": "percent_GDP",
       "geography": "GBR",
       "country_name": "Великобритания",
@@ -1093,15 +1093,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "GBR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "JPN/GB.XPD.RSDV.GD.ZS",
-      "value": 3.27383,
+      "value": 3.15681,
       "unit": "percent_GDP",
       "geography": "JPN",
       "country_name": "Япония",
@@ -1113,8 +1113,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "JPN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -1133,8 +1133,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "KOR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -1153,15 +1153,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "RUS"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "USA/GB.XPD.RSDV.GD.ZS",
-      "value": 3.4689,
+      "value": 3.46241,
       "unit": "percent_GDP",
       "geography": "USA",
       "country_name": "США",
@@ -1173,8 +1173,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "USA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -1193,15 +1193,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "CHN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "DEU/GB.XPD.RSDV.GD.ZS",
-      "value": 3.07096,
+      "value": 3.0436,
       "unit": "percent_GDP",
       "geography": "DEU",
       "country_name": "Германия",
@@ -1213,15 +1213,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "DEU"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "FRA/GB.XPD.RSDV.GD.ZS",
-      "value": 2.21937,
+      "value": 2.22057,
       "unit": "percent_GDP",
       "geography": "FRA",
       "country_name": "Франция",
@@ -1233,15 +1233,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "FRA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "GBR/GB.XPD.RSDV.GD.ZS",
-      "value": 2.75224,
+      "value": 2.6941,
       "unit": "percent_GDP",
       "geography": "GBR",
       "country_name": "Великобритания",
@@ -1253,15 +1253,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "GBR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "JPN/GB.XPD.RSDV.GD.ZS",
-      "value": 3.40053,
+      "value": 3.25871,
       "unit": "percent_GDP",
       "geography": "JPN",
       "country_name": "Япония",
@@ -1273,8 +1273,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "JPN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -1293,15 +1293,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "KOR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "RUS/GB.XPD.RSDV.GD.ZS",
-      "value": 0.91494,
+      "value": 0.91459,
       "unit": "percent_GDP",
       "geography": "RUS",
       "country_name": "Россия",
@@ -1313,15 +1313,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "RUS"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "USA/GB.XPD.RSDV.GD.ZS",
-      "value": 3.48736,
+      "value": 3.48097,
       "unit": "percent_GDP",
       "geography": "USA",
       "country_name": "США",
@@ -1333,15 +1333,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "USA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "CHN/GB.XPD.RSDV.GD.ZS",
-      "value": 2.57729,
+      "value": 2.57728,
       "unit": "percent_GDP",
       "geography": "CHN",
       "country_name": "Китай",
@@ -1353,15 +1353,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "CHN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "DEU/GB.XPD.RSDV.GD.ZS",
-      "value": 3.1539,
+      "value": 3.12866,
       "unit": "percent_GDP",
       "geography": "DEU",
       "country_name": "Германия",
@@ -1373,15 +1373,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "DEU"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "FRA/GB.XPD.RSDV.GD.ZS",
-      "value": 2.17832,
+      "value": 2.17517,
       "unit": "percent_GDP",
       "geography": "FRA",
       "country_name": "Франция",
@@ -1393,15 +1393,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "FRA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "GBR/GB.XPD.RSDV.GD.ZS",
-      "value": 2.67614,
+      "value": 2.63629,
       "unit": "percent_GDP",
       "geography": "GBR",
       "country_name": "Великобритания",
@@ -1413,15 +1413,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "GBR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "JPN/GB.XPD.RSDV.GD.ZS",
-      "value": 3.44125,
+      "value": 3.30651,
       "unit": "percent_GDP",
       "geography": "JPN",
       "country_name": "Япония",
@@ -1433,8 +1433,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "JPN"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
@@ -1453,15 +1453,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "KOR"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "RUS/GB.XPD.RSDV.GD.ZS",
-      "value": 0.93518,
+      "value": 0.94671,
       "unit": "percent_GDP",
       "geography": "RUS",
       "country_name": "Россия",
@@ -1473,15 +1473,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "RUS"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "USA/GB.XPD.RSDV.GD.ZS",
-      "value": 3.44716,
+      "value": 3.43591,
       "unit": "percent_GDP",
       "geography": "USA",
       "country_name": "США",
@@ -1493,15 +1493,15 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "USA"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     },
     {
       "indicator_id": "tech.rd_gdp",
       "series_key": "RUS/GB.XPD.RSDV.GD.ZS",
-      "value": 0.93706,
+      "value": 0.93165,
       "unit": "percent_GDP",
       "geography": "RUS",
       "country_name": "Россия",
@@ -1513,8 +1513,8 @@
         "indicator_code": "GB.XPD.RSDV.GD.ZS",
         "country_code": "RUS"
       },
-      "source_release_date": "2026-11-11",
-      "retrieved_at": "2026-12-16T18:56:23.242Z",
+      "source_release_date": "2026-12-16",
+      "retrieved_at": "2026-12-17T15:04:24.714Z",
       "revision_status": "latest_available_source_vintage",
       "validation_status": "validated"
     }
