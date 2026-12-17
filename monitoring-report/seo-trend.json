@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-16T21:44:52Z",
+  "timestamp": "2026-12-17T02:26:07Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -11,8 +11,8 @@
     "canonical_ok_pages": 68,
     "jsonld_pages": 61,
     "noindex_pages": 0,
-    "avg_response_time_ms": 220.2,
-    "max_response_time_ms": 799,
+    "avg_response_time_ms": 430.6,
+    "max_response_time_ms": 719,
     "health_score": 99.0,
     "health_grade": "healthy"
   },
@@ -20,7 +20,7 @@
   "health_grade": "healthy",
   "trend_direction": "stable",
   "trend_delta": 0.0,
-  "baseline_timestamp": "2026-12-16T17:36:54Z",
+  "baseline_timestamp": "2026-12-16T21:44:52Z",
   "warnings": [],
   "page_changes": {},
   "critical_pages": [],
