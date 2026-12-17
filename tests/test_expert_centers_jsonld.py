@@ -11,7 +11,7 @@ class ExpertCentersJsonLdTests(unittest.TestCase):
     def schema_for(self, path):
         html = (ROOT / path).read_text(encoding="utf-8")
         matches = re.findall(
-            r"""<script\\s+type=["']application/ld\\+json["']>(.*?)</script>""",
+            r"""<script\s+type=["']application/ld\+json["']>(.*?)</script>""",
             html,
             flags=re.I | re.S,
         )
