@@ -27,9 +27,9 @@ SLOW_WARNING_MS = 1800
 # Structured data is a route-level recommendation, not a universal indexability
 # requirement. Keep this allowlist narrow and review it when page purposes change.
 JSON_LD_RECOMMENDED_PATHS = {
-    "/centers/",
+    "/centers",
     "/centers/analytical/monitoring.html",
-    "/centers/asset-valuation/",
+    "/centers/asset-valuation",
 }
 USER_AGENT = "ZHAKIN-Site-Audit-Robot/1.0 (+https://xn--80alhhq.xn--p1ai)"
 
@@ -123,6 +123,8 @@ def check_sitemap() -> tuple[dict, list[str]]:
 def json_ld_is_recommended(url: str) -> bool:
     """Return whether JSON-LD is recommended for this route's current purpose."""
     path = urllib.parse.urlsplit(url).path or "/"
+    if path != "/":
+        path = path.rstrip("/")
     return path in JSON_LD_RECOMMENDED_PATHS
 
 
