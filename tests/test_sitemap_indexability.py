@@ -51,7 +51,8 @@ class SitemapIndexabilityTests(unittest.TestCase):
         source = self.read("intelligence/seo-recovery-verification.py")
         self.assertIn("ok = bool(html and canonical_ok and not noindex)", source)
         self.assertIn("'structured data coverage'", source)
-        self.assertIn("'JSON-LD is optional and is not an indexing directive.'", source)
+        self.assertIn("'JSON-LD is advisory; only selected expert-center routes are recommended.", source)
+        self.assertIn("'optional_missing_pages'", source)
 
     def test_recovery_verification_checks_every_sitemap_url(self):
         self.assertIn("required = sorted({url.replace(SITE, '', 1)", self.read("intelligence/seo-recovery-verification.py"))
