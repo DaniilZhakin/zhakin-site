@@ -62,11 +62,11 @@ jobs:
               body = Path('/tmp/seo-body').read_text(encoding='utf-8', errors='replace')
               return raw_headers, body, elapsed, ''
 
-          def page_diff(previous_page, current_page):
+          def page_diff(path, previous_page, current_page):
               changes = []
               if previous_page is None:
                   return ['new page in monitored baseline']
-              for key in ['available', 'canonical_ok', 'noindex', 'x_robots_tag', 'jsonld']:
+              for key in ['available', 'canonical_ok', 'noindex', 'x_robots_tag']:
                   old = previous_page.get(key)
                   new = current_page.get(key)
                   if old != new:
@@ -75,6 +75,8 @@ jobs:
               new_ms = current_page.get('response_time_ms')
               if old_ms is not None and new_ms is not None and new_ms >= max(1000, old_ms * 1.5) and new_ms - old_ms >= 250:
                   changes.append(f'response_time_ms: {old_ms} -> {new_ms}')
+              if is_jsonld_recommended(path) and previous_page.get('jsonld') != current_page.get('jsonld'):
+                  changes.append(f'recommended jsonld: {previous_page.get("jsonld")} -> {current_page.get("jsonld")}')
               return changes
 
           now = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
@@ -149,10 +151,11 @@ jobs:
                   warnings.append('available page count decreased')
               if snapshot['signals']['canonical_ok_pages'] < prev_signals.get('canonical_ok_pages', snapshot['signals']['canonical_ok_pages']):
                   warnings.append('canonical coverage decreased')
-              previous_schema_missing = set(prev_signals.get('jsonld_recommended_missing_pages', []))
-              current_schema_missing = set(snapshot['signals']['jsonld_recommended_missing_pages'])
-              if previous_schema_missing and len(current_schema_missing) > len(previous_schema_missing):
-                  warnings.append('recommended JSON-LD coverage regressed')
+              if 'jsonld_recommended_missing_pages' in prev_signals:
+                  previous_schema_missing = set(prev_signals.get('jsonld_recommended_missing_pages', []))
+                  current_schema_missing = set(snapshot['signals']['jsonld_recommended_missing_pages'])
+                  if current_schema_missing - previous_schema_missing:
+                      warnings.append('recommended JSON-LD coverage regressed')
               if snapshot['signals']['noindex_pages'] > prev_signals.get('noindex_pages', snapshot['signals']['noindex_pages']):
                   warnings.append('noindex count increased')
               old_avg = prev_signals.get('avg_response_time_ms')
@@ -161,7 +164,7 @@ jobs:
                   warnings.append(f'average response time increased from {old_avg}ms to {new_avg}ms')
 
               for path, current_page in snapshot['pages'].items():
-                  changes = page_diff(previous_snapshot.get('pages', {}).get(path), current_page)
+                  changes = page_diff(path, previous_snapshot.get('pages', {}).get(path), current_page)
                   if changes:
                       page_changes[path] = changes
                       if current_page.get('available') is False or current_page.get('canonical_ok') is False or current_page.get('noindex') is True:
