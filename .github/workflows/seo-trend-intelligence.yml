@@ -26,6 +26,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Test shared SEO schema policy and health scoring
+        run: python3 -m unittest discover -s tests -p 'test_seo_schema_policy.py' -v
+
       - name: Analyze production trends
         shell: bash
         env:
