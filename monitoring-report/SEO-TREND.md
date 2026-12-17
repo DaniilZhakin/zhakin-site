@@ -1,10 +1,10 @@
 # SEO 3.1 — Health & Trend Intelligence
 
-Snapshot: `2026-12-17T02:26:07Z`
+Snapshot: `2026-12-17T09:51:29Z`
 History points: **30**
-Status: **OK**
-Health score: **99.0/100 (HEALTHY)**
-Trend: **STABLE** (+0.0)
+Status: **WARNING**
+Health score: **98.0/100 (HEALTHY)**
+Trend: **STABLE** (-1.0)
 
 ## Current signals
 
@@ -17,15 +17,16 @@ Trend: **STABLE** (+0.0)
 - `canonical_ok_pages`: **68**
 - `jsonld_pages`: **61**
 - `noindex_pages`: **0**
-- `avg_response_time_ms`: **430.6**
-- `max_response_time_ms`: **719**
-- `health_score`: **99.0**
+- `avg_response_time_ms`: **314.3**
+- `max_response_time_ms`: **1165**
+- `health_score`: **98.0**
 - `health_grade`: **healthy**
 
 ## Page-level intelligence
 
-No page-level change detected.
+### `/`
+- response_time_ms: 486 -> 1165
 
 ## Anomaly detection
 
-No regression detected.
+- page-level change: /
