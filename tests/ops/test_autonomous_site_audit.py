@@ -41,6 +41,7 @@ class AutonomousSiteAuditTests(unittest.TestCase):
 
     def test_json_ld_is_recommended_only_for_selected_routes(self):
         self.assertTrue(audit.json_ld_is_recommended("https://example.com/centers/"))
+        self.assertTrue(audit.json_ld_is_recommended("https://example.com/centers"))
         self.assertTrue(
             audit.json_ld_is_recommended(
                 "https://example.com/centers/analytical/monitoring.html"
