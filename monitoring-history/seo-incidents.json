@@ -1,27 +1,5 @@
 [
   {
-    "timestamp": "2026-11-12T11:12:10Z",
-    "history_points": 30,
-    "persistent_anomaly_count": 1,
-    "transient_signal_count": 0,
-    "anomalies": [
-      {
-        "id": "/publications/capital-requires-proof.html:latency",
-        "severity": "warning",
-        "scope": "page",
-        "path": "/publications/capital-requires-proof.html",
-        "metric": "response_time_ms",
-        "values": [
-          115,
-          190,
-          1062
-        ],
-        "message": "Page response time has increased across three consecutive snapshots."
-      }
-    ],
-    "transient_signals": []
-  },
-  {
     "timestamp": "2026-11-14T12:31:35Z",
     "history_points": 30,
     "persistent_anomaly_count": 0,
@@ -279,7 +257,15 @@
     "transient_signals": []
   },
   {
-    "timestamp": "2026-12-16T16:20:03Z",
+    "timestamp": "2026-12-17T11:26:03Z",
+    "history_points": 30,
+    "persistent_anomaly_count": 0,
+    "transient_signal_count": 0,
+    "anomalies": [],
+    "transient_signals": []
+  },
+  {
+    "timestamp": "2026-12-17T11:26:03Z",
     "source_history_points": 30,
     "incident_count": 0,
     "new_incident_count": 0,
