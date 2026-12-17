@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITG · Шаблон аналитического отчёта</title>
+<style>
+:root{--ink:#17231e;--muted:#58665f;--emerald:#123b2e;--gold:#b18a32;--line:#d9dfda;--pale:#f3f6f3}
+*{box-sizing:border-box}body{margin:0;background:#e9eeea;color:var(--ink);font:14px/1.55 Arial,Helvetica,sans-serif}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:12px;padding:12px;background:#10271f;color:#fff}
+button{border:1px solid #c9a84d;background:#c9a84d;color:#10271f;border-radius:6px;padding:10px 18px;font-weight:700;cursor:pointer}
+.document{max-width:900px;margin:24px auto;padding:54px 62px;background:#fff;box-shadow:0 8px 35px #13281b18}
+.brand{color:var(--gold);font-weight:800;letter-spacing:.18em;font-size:12px}.kicker{margin-top:70px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+h1{font-size:34px;line-height:1.12;color:var(--emerald);margin:12px 0}h2{font-size:20px;color:var(--emerald);border-bottom:2px solid var(--gold);padding-bottom:7px;margin:34px 0 14px;break-after:avoid}
+h3{font-size:15px;color:var(--emerald);margin:20px 0 8px;break-after:avoid}p{margin:7px 0}.sub{font-size:16px;color:var(--muted)}.meta,.field{border:1px solid var(--line);padding:10px 12px;margin:8px 0;min-height:42px}.label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}.placeholder{color:#77857d}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.callout{background:var(--pale);border-left:4px solid var(--gold);padding:14px;margin:14px 0}.status{display:inline-block;border:1px solid var(--gold);padding:7px 12px;margin:4px 5px 4px 0;font-weight:700;color:var(--emerald)}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:var(--pale);color:var(--emerald)}ul,ol{padding-left:22px}li{margin:4px 0}.page-break{break-before:page}.footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+@media(max-width:700px){.document{margin:0;padding:28px 18px}.grid{grid-template-columns:1fr}.toolbar{position:static}}
+@media print{@page{size:A4;margin:16mm 15mm}body{background:#fff;font-size:10pt}.toolbar{display:none}.document{max-width:none;margin:0;padding:0;box-shadow:none}h1{font-size:26pt}h2{font-size:15pt;margin-top:22pt}h3{font-size:11pt}.field,.meta,.callout,table{break-inside:avoid}.page-break{break-before:page}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">Печать / сохранить в PDF</button><span>Заполните поля, удалите неприменимые блоки и проверьте конфиденциальность перед выпуском.</span></div>
+<article class="document">
+<div class="brand">ZHAKIN TEAM · INTERNATIONAL TRADING GROUP</div>
+<div class="kicker">Confidential · Analytical review</div>
+<h1>АНАЛИТИЧЕСКИЙ ОТЧЁТ<br>ПО ТОРГОВОЙ СДЕЛКЕ</h1>
+<p class="sub">PDF Analytical Report · Рабочий шаблон ITG-REPORT-001</p>
+<div class="grid">
+<div class="meta"><span class="label">Report ID</span><span class="placeholder">[ITG-RPT-YYYY-NNN]</span></div>
+<div class="meta"><span class="label">Deal ID / Version</span><span class="placeholder">[DEAL-ID / vX]</span></div>
+<div class="meta"><span class="label">Дата выпуска</span><span class="placeholder">[ДД.ММ.ГГГГ]</span></div>
+<div class="meta"><span class="label">Дата актуальности доказательств</span><span class="placeholder">[ДД.ММ.ГГГГ]</span></div>
+<div class="meta"><span class="label">Статус документа</span><span class="placeholder">[DRAFT / FINAL / SUPERSEDED]</span></div>
+<div class="meta"><span class="label">Конфиденциальность</span><span class="placeholder">[CONFIDENTIAL / RESTRICTED]</span></div>
+</div>
+<div class="callout"><strong>Важно.</strong> Заполняется только на основании согласованного задания и фактически полученных/проверенных материалов. Пустое поле не является положительным результатом проверки. Удалите персональные и банковские данные, не необходимые адресату.</div>
+<h2>1. Резюме для руководства</h2>
+<div class="field"><span class="label">Краткое описание сделки</span>[Стороны, товар, объём, происхождение, направление, маршрут, сроки, коммерческая модель]</div>
+<div class="grid"><div class="field"><span class="label">Ключевые положительные выводы</span>[Факты и ссылки на Evidence ID]</div><div class="field"><span class="label">Критические риски / пробелы</span>[Риски, блокирующие вопросы]</div></div>
+<div class="field"><span class="label">Статус готовности по направлениям</span>[Сводка readiness gates; не подменять ей подробный анализ]</div>
+<p><strong>Предварительный статус:</strong> <span class="status">CONTINUE</span><span class="status">HOLD</span><span class="status">DECLINE</span> [Оставить один статус и обосновать в разделе 18.]</p>
+<h2>2. Мандат, объём и методология</h2>
+<div class="field">[Заказчик/инициатор, цель решения, согласованный объём, дата начала, период проверки, применённые методы, источники, ограничения, исключения, внешние специалисты.]</div>
+<h2>3. Профиль сделки и структура</h2>
+<table><tr><th>Параметр</th><th>Сведения</th><th>Evidence ID / статус</th></tr>
+<tr><td>Продавец / покупатель</td><td>[Наименования и роли]</td><td>[ID / label]</td></tr><tr><td>Посредники и агенты</td><td>[Цепочка и основание полномочий]</td><td>[ID / label]</td></tr><tr><td>Товар / HS code</td><td>[Описание; код только после валидации]</td><td>[ID / label]</td></tr><tr><td>Объём / допуск / график</td><td>[Количество, толеранс, партии]</td><td>[ID / label]</td></tr><tr><td>Происхождение / назначение</td><td>[Страна, регион, конечный пользователь]</td><td>[ID / label]</td></tr><tr><td>Маршрут / Incoterms®</td><td>[Точки маршрута, правило, место, редакция]</td><td>[ID / label]</td></tr><tr><td>Цена / валюта / платёж</td><td>[База цены и схема расчётов]</td><td>[ID / label]</td></tr></table>
+<h2>4. Проверка контрагентов и корпоративного статуса</h2>
+<div class="field">[Точное юридическое наименование, регистрационный номер, юрисдикция, адрес, статус реестра, директора, представители, полномочия, ownership/UBO в допустимом объёме, судебные/санкционные/репутационные сигналы, дата и источники проверки.]</div>
+<h2>5. Полномочия и коммерческая состоятельность</h2>
+<div class="field">[Право продавать/поставлять, реальность спроса покупателя, мандаты, агентские полномочия, производственные/складские мощности, доступ к товару, доказательства исполнения.]</div>
+<h2>6. Товар, спецификация, качество и происхождение</h2>
+<div class="field">[Категория, сорт/класс, стандарт, показатели качества, допуски, упаковка, маркировка, происхождение, traceability, сертификаты, лабораторные документы, инспекция, применимость разрешений.]</div>
+<h2>7. Наличие товара и исполнение поставки</h2>
+<div class="field">[Остатки/аллокация, производственный график, склад/элеватор, загрузочная мощность, сезонность, окна отгрузки, upstream dependencies, условия подтверждения доступности.]</div>
+<h2>8. География, маршрут и комплаенс</h2>
+<div class="field">[Все страны и точки транзита; стороны и бенефициары; банки, перевозчики, судно/транспорт, порты, страховщики, конечный пользователь и назначение; санкции, экспортный контроль, импортные правила, лицензии, таможня, тарифы, квоты, ограничения.]</div>
+<div class="callout">Любое ограничение оценивается применительно к конкретной сделке, сторонам, товару, маршруту и дате. Вывод по одной сделке не создаёт глобального запрета или допуска для страны/рынка.</div>
+<h2>9. Банки, расчёты и финансовые преступления</h2>
+<div class="field">[Плательщик/получатель, банк и юрисдикция, валюта, платёжный инструмент, соответствие сторон договора, третьи платежи, AML/KYC в законном объёме, источник средств, контроль смены реквизитов, условия возврата.]</div>
+<h2>10. Логистика, поставка и страхование</h2>
+<div class="field">[Маршрут, вид транспорта, сроки, перевалка, пропускная способность, фрахт, терминальные расходы, хранение, demurrage/detention, страховое покрытие/исключения, перевозчик, инспекция, документы и приёмка.]</div>
+<h2>11. Договорная и правовая структура</h2>
+<div class="field">[Стороны договора, полномочия, применимое право, арбитраж/суд, спецификация, цена, сроки, title/risk transfer, приёмка, оплата, обеспечение, гарантии, санкционные оговорки, ответственность, форс-мажор, расторжение, претензии.]</div>
+<h2>12. Рынок и ценовой ориентир</h2>
+<div class="field">[Источник котировки, дата, сопоставимый товар/базис/регион/период/объём, премия/дисконт, ликвидность, сезонность, волатильность, ограничения сравнения.]</div>
+<h2>13. Экономика и сценарный анализ</h2>
+<table><tr><th>Статья</th><th>Сумма / валюта</th><th>Источник / статус</th></tr>
+<tr><td>Закупочная стоимость</td><td>[ ]</td><td>[ ]</td></tr><tr><td>Внутренняя логистика</td><td>[ ]</td><td>[ ]</td></tr><tr><td>Порт / терминал / обработка</td><td>[ ]</td><td>[ ]</td></tr><tr><td>Фрахт / страхование</td><td>[ ]</td><td>[ ]</td></tr><tr><td>Финансирование / FX</td><td>[ ]</td><td>[ ]</td></tr><tr><td>Пошлины / налоги / сборы</td><td>[ ]</td><td>[ ]</td></tr><tr><td>Инспекция / комиссии / прочее</td><td>[ ]</td><td>[ ]</td></tr><tr><td>Итоговая стоимость / маржа</td><td>[ ]</td><td>[ ]</td></tr></table>
+<div class="field">[Base / downside / upside; чувствительность к цене, валюте, фрахту, срокам, качеству и объёму; оборотный капитал, cash conversion, break-even. Формулы и допущения.]</div>
+<h2>14. Реестр рисков и меры контроля</h2>
+<table><tr><th>ID / категория</th><th>Риск и доказательство</th><th>Вероятность / влияние</th><th>Меры / владелец / статус</th></tr>
+<tr><td>[R-01]</td><td>[Описание + Evidence ID]</td><td>[LOW / MODERATE / HIGH / CRITICAL]</td><td>[Действие, ответственный, срок]</td></tr><tr><td>[R-02]</td><td>[Описание + Evidence ID]</td><td>[ ]</td><td>[ ]</td></tr></table>
+<h2>15. Реестр документов и доказательств</h2>
+<table><tr><th>Evidence ID / документ</th><th>Источник / дата / версия</th><th>Проверка / label</th><th>Пробелы / ограничения</th></tr>
+<tr><td>[E-001]</td><td>[Кем выдан, получен, срок]</td><td>[Метод, VERIFIED / etc.]</td><td>[ ]</td></tr></table>
+<h2>16. Выводы, расхождения и красные флаги</h2>
+<div class="field">[Подтверждённые положительные выводы, противоречия, признаки подделки/изменения документов, давление, непрозрачные посредники, необъяснимые комиссии, смена банковских реквизитов, иные сигналы; уровень и действия.]</div>
+<h2>17. Незакрытые вопросы и условия следующего этапа</h2>
+<table><tr><th>Условие / документ</th><th>Критичность</th><th>Ответственный</th><th>Срок / критерий закрытия</th></tr>
+<tr><td>[ ]</td><td>[BLOCKING / FOLLOW-UP]</td><td>[ ]</td><td>[ ]</td></tr></table>
+<h2>18. Заключение ZHAKIN TEAM</h2>
+<div class="field">[Сделка и версия; объём рассмотрения; материалы; ключевые выводы; существенные риски; основания итогового статуса; условия и следующие шаги; вопросы для внешних специалистов.]</div>
+<p><strong>Итоговый статус:</strong> <span class="status">CONTINUE</span><span class="status">HOLD</span><span class="status">DECLINE</span> [Оставить один.]</p>
+<h2>19. Источники, допущения и ограничения</h2>
+<div class="field">[Ссылки/контролируемые ID источников, даты доступа, источники третьих сторон, допущения, неполнота данных, исключения, дата следующего пересмотра.]</div>
+<h2>20. Приложения</h2>
+<div class="field">[Схема сделки, карта маршрута, спецификация, расчётная модель, сценарии, матрица рисков, чек-листы, словарь, редактированные подтверждающие материалы.]</div>
+<div class="footer">ZHAKIN TEAM · INTERNATIONAL TRADING GROUP · ITG-REPORT-001 · [Report ID] · [Version] · Страница [ ] из [ ]</div>
+<div class="page-break"></div>
+<div class="brand">ZHAKIN TEAM · INTERNATIONAL TRADING GROUP</div>
+<h1>ОТДЕЛЬНОЕ АНАЛИТИЧЕСКОЕ ЗАКЛЮЧЕНИЕ</h1>
+<p class="sub">ZHAKIN TEAM Written Conclusion · ITG-REPORT-001</p>
+<div class="grid"><div class="meta"><span class="label">Deal ID / Version</span>[ ]</div><div class="meta"><span class="label">Дата / evidence cut-off</span>[ ]</div></div>
+<h2>1. Предмет и пределы рассмотрения</h2><div class="field">[Цель, объём, стороны, товар, маршрут, что проверено и что исключено.]</div>
+<h2>2. Основные положительные выводы</h2><div class="field">[Кратко, со ссылками на разделы и Evidence ID.]</div>
+<h2>3. Существенные риски и незакрытые вопросы</h2><div class="field">[Критические риски, blockers, условия.]</div>
+<h2>4. Итоговая позиция ZHAKIN TEAM</h2><p><span class="status">CONTINUE</span><span class="status">HOLD</span><span class="status">DECLINE</span></p><div class="field">[Оставить один статус. Обосновать его в привязке к фактам, gates и ограничениям.]</div>
+<h2>5. Условия и дальнейшие действия</h2><div class="field">[Действие — ответственный — срок — критерий закрытия.]</div>
+<h2>6. Ограничения и повторная оценка</h2><div class="field">[Не является юридическим/банковским/регуляторным разрешением или гарантией. Повторная оценка при изменении сторон, UBO, товара, происхождения, маршрута, банков, страховщика, end user/end use, договора или применимого права.]</div>
+<div class="footer">Подготовил: [назначенный автор] · Проверил: [назначенный рецензент] · Утвердил: [только при наличии формальных полномочий] · Дата: [ ]</div>
+</article>
+</body>
+</html>
