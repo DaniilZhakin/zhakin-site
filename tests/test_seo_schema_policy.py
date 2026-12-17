@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from intelligence.seo_schema_policy import classify_jsonld_routes, is_jsonld_recommended
+from intelligence.seo_schema_policy import classify_jsonld_routes, is_jsonld_recommended, is_jsonld_regression
 from intelligence.seo_health import calculate_health
 
 
@@ -27,6 +27,12 @@ class SeoSchemaPolicyTests(unittest.TestCase):
         ])
         self.assertEqual(result["recommended_missing_pages"], ["https://example.com/centers/"])
         self.assertEqual(result["optional_missing_pages"], ["https://example.com/wallet.html"])
+
+    def test_schema_addition_is_not_a_regression(self):
+        route = "https://example.com/centers/"
+        self.assertFalse(is_jsonld_regression(route, False, True))
+        self.assertTrue(is_jsonld_regression(route, True, False))
+        self.assertFalse(is_jsonld_regression("https://example.com/wallet.html", True, False))
 
     def test_optional_jsonld_does_not_reduce_health_score(self):
         signals = {
