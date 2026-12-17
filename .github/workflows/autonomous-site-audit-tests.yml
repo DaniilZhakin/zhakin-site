@@ -7,6 +7,10 @@ on:
       - 'tests/ops/test_autonomous_site_audit.py'
       - '.github/workflows/autonomous-site-audit.yml'
       - '.github/workflows/autonomous-site-audit-tests.yml'
+      - 'intelligence/seo_schema_policy.py'
+      - 'intelligence/seo_health.py'
+      - 'tests/test_seo_schema_policy.py'
+      - '.github/workflows/seo-trend-intelligence.yml'
   push:
     branches:
       - feature/autonomous-site-operations-robot-20261213
@@ -34,3 +38,5 @@ jobs:
         run: python3 -m py_compile scripts/ops/autonomous_site_audit.py
       - name: Run unit tests
         run: python3 -m unittest discover -s tests/ops -p 'test_*.py' -v
+      - name: Run shared SEO policy tests
+        run: python3 -m unittest discover -s tests -p 'test_seo_schema_policy.py' -v
