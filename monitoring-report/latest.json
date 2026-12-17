@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T10:43:34Z",
+  "timestamp": "2026-12-17T10:47:08Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -20,43 +20,19 @@
       "https://xn--80alhhq.xn--p1ai/wallet.html"
     ],
     "noindex_pages": 0,
-    "avg_response_time_ms": 437.8,
-    "max_response_time_ms": 1313,
-    "health_score": 96.0,
+    "avg_response_time_ms": 206.5,
+    "max_response_time_ms": 601,
+    "health_score": 100.0,
     "health_grade": "healthy"
   },
-  "health_score": 96.0,
+  "health_score": 100.0,
   "health_grade": "healthy",
-  "trend_direction": "declining",
-  "trend_delta": -4.0,
-  "baseline_timestamp": "2026-12-17T10:37:02Z",
-  "warnings": [
-    "average response time increased from 148.0ms to 437.8ms",
-    "page-level change: /centers/",
-    "page-level change: /centers/analytical/monitoring.html",
-    "page-level change: /centers/asset-valuation/",
-    "page-level change: /publications/machiavelli-truth-and-governance.html"
-  ],
-  "page_changes": {
-    "/centers/": [
-      "recommended jsonld: False -> True"
-    ],
-    "/centers/analytical/monitoring.html": [
-      "recommended jsonld: False -> True"
-    ],
-    "/centers/asset-valuation/": [
-      "recommended jsonld: False -> True"
-    ],
-    "/publications/machiavelli-truth-and-governance.html": [
-      "response_time_ms: 28 -> 1313"
-    ]
-  },
+  "trend_direction": "stable",
+  "trend_delta": 0.0,
+  "baseline_timestamp": "2026-12-17T10:43:34Z",
+  "warnings": [],
+  "page_changes": {},
   "critical_pages": [],
-  "warning_pages": [
-    "/centers/",
-    "/centers/analytical/monitoring.html",
-    "/centers/asset-valuation/",
-    "/publications/machiavelli-truth-and-governance.html"
-  ],
-  "status": "warning"
+  "warning_pages": [],
+  "status": "ok"
 }
