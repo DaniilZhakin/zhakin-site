@@ -1,7 +1,7 @@
 # INTERNATIONAL TRADING GROUP — рабочий контур
 
 **Статус:** проектируемая операционная документация формируемого коммерческого направления ZHAKIN TEAM.  
-**Версия:** 0.6 · 17 декабря 2026 года  
+**Версия:** 0.7 · 17 декабря 2026 года  
 **Назначение:** единая рабочая основа для команды; не заменяет юридическое заключение, договор, банковское подтверждение или разрешение регулятора.
 
 ## Состав комплекта
@@ -19,12 +19,12 @@
 
 ## INTERNATIONAL TRADE CONTROL CENTER — проектирование
 
-11. [Control Center Data Model](control-center-data-model.md) — логическая модель данных.
-12. [Protected Registers Backend Architecture](protected-registers-backend-architecture.md) — проектная архитектура защищённого backend, доступа, доказательств и аудита; не развёрнута.
-13. [Register Lifecycle Alignment](register-lifecycle-alignment.md) — единая модель Product, Counterparty и Trade Request registers, DealVersion и deal-scoped controls.
-14. [Deal Intake → Report Integration Map](deal-intake-report-integration-map.md) — каноническая связь Request, Deal, DealVersion, Evidence, Gates, аналитического отчёта и отдельного заключения.
-15. [PDF Analytical Report & ZHAKIN TEAM Conclusion Standard](pdf-analytical-report-standard.md) — обязательные разделы отчёта, доказательные статусы, readiness gates, риски, контроль качества и ограничения.
-16. [Print-ready PDF report template](templates/itg-analytical-report-template.html) — пустой фирменный HTML-шаблон A4 для заполнения и сохранения в PDF; содержит основной отчёт и отдельное заключение ZHAKIN TEAM.
+11. [Control Center Data Model](control-center-data-model.md) — каноническая модель данных, связей, версий и контрольных решений v0.2.\n12. [Control Center UX Specification](control-center-ux-specification.md) — целевая навигация, рабочие экраны, роли, пользовательские сценарии и критерии приёмки; интерфейс не реализован.
+13. [Protected Registers Backend Architecture](protected-registers-backend-architecture.md) — проектная архитектура защищённого backend, доступа, доказательств и аудита; не развёрнута.
+14. [Register Lifecycle Alignment](register-lifecycle-alignment.md) — единая модель Product, Counterparty и Trade Request registers, DealVersion и deal-scoped controls.
+15. [Deal Intake → Report Integration Map](deal-intake-report-integration-map.md) — каноническая связь Request, Deal, DealVersion, Evidence, Gates, аналитического отчёта и отдельного заключения.
+16. [PDF Analytical Report & ZHAKIN TEAM Conclusion Standard](pdf-analytical-report-standard.md) — обязательные разделы отчёта, доказательные статусы, readiness gates, риски, контроль качества и ограничения.
+17. [Print-ready PDF report template](templates/itg-analytical-report-template.html) — пустой фирменный HTML-шаблон A4 для заполнения и сохранения в PDF; содержит основной отчёт и отдельное заключение ZHAKIN TEAM.
 
 ## Контрольные правила
 
