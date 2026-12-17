@@ -44,7 +44,7 @@ jobs:
           from urllib.parse import urljoin
           import sys
           sys.path.insert(0, '.')
-          from intelligence.seo_schema_policy import classify_jsonld_routes, is_jsonld_recommended
+          from intelligence.seo_schema_policy import classify_jsonld_routes, is_jsonld_recommended, is_jsonld_regression
           from intelligence.seo_health import calculate_health
 
           site = 'https://xn--80alhhq.xn--p1ai'
@@ -75,8 +75,8 @@ jobs:
               new_ms = current_page.get('response_time_ms')
               if old_ms is not None and new_ms is not None and new_ms >= max(1000, old_ms * 1.5) and new_ms - old_ms >= 250:
                   changes.append(f'response_time_ms: {old_ms} -> {new_ms}')
-              if is_jsonld_recommended(path) and previous_page.get('jsonld') != current_page.get('jsonld'):
-                  changes.append(f'recommended jsonld: {previous_page.get("jsonld")} -> {current_page.get("jsonld")}')
+              if is_jsonld_regression(path, previous_page.get('jsonld'), current_page.get('jsonld')):
+                  changes.append('recommended JSON-LD removed')
               return changes
 
           now = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
