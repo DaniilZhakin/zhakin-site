@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-18T00:41:15Z",
+  "timestamp": "2026-12-18T06:36:45Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -7,8 +7,8 @@
     "sitemap_unique": true,
     "required_pages": 68,
     "sitemap_coverage": true,
-    "available_pages": 68,
-    "canonical_ok_pages": 68,
+    "available_pages": 67,
+    "canonical_ok_pages": 67,
     "jsonld_pages": 64,
     "jsonld_recommended_pages": 3,
     "jsonld_recommended_required_pages": 3,
@@ -20,19 +20,30 @@
       "https://xn--80alhhq.xn--p1ai/wallet.html"
     ],
     "noindex_pages": 0,
-    "avg_response_time_ms": 131.2,
-    "max_response_time_ms": 320,
-    "health_score": 100.0,
+    "avg_response_time_ms": 145.3,
+    "max_response_time_ms": 332,
+    "health_score": 94.3,
     "health_grade": "healthy"
   },
-  "health_score": 100.0,
+  "health_score": 94.3,
   "health_grade": "healthy",
-  "trend_direction": "stable",
-  "trend_delta": 0.0,
-  "baseline_timestamp": "2026-12-17T21:14:38Z",
-  "warnings": [],
-  "page_changes": {},
-  "critical_pages": [],
+  "trend_direction": "declining",
+  "trend_delta": -5.7,
+  "baseline_timestamp": "2026-12-18T00:41:15Z",
+  "warnings": [
+    "available page count decreased",
+    "canonical coverage decreased",
+    "critical page regression: /legal.html"
+  ],
+  "page_changes": {
+    "/legal.html": [
+      "available: True -> False",
+      "canonical_ok: True -> False"
+    ]
+  },
+  "critical_pages": [
+    "/legal.html"
+  ],
   "warning_pages": [],
-  "status": "ok"
+  "status": "critical"
 }
