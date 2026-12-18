@@ -27,7 +27,7 @@
 16. [PDF Analytical Report & ZHAKIN TEAM Conclusion Standard](pdf-analytical-report-standard.md) — обязательные разделы отчёта, доказательные статусы, readiness gates, риски, контроль качества и ограничения.
 17. [Print-ready PDF report template](templates/itg-analytical-report-template.html) — пустой фирменный HTML-шаблон A4 для заполнения и сохранения в PDF; содержит основной отчёт и отдельное заключение ZHAKIN TEAM.
 18. [Report Package Generation & Evidence-Binding Contract](report-package-generation-contract.md) — проектный контракт двух PDF-артефактов, неизменяемого манифеста, фиксации доказательств, версионности, QA и условий выпуска FINAL; сервис не реализован.
-19. [Full Trading Deal Card](deal-card-specification.md) и [JSON Schema](schemas/deal-card.schema.json) — единая карточка сделки, её 13 разделов, version binding, Gates A–H, доказательства, экономика, риски и связь с PDF-пакетом; только проектная спецификация.
+19. [Full Trading Deal Card](deal-card-specification.md) и [JSON Schema](schemas/deal-card.schema.json) — единая карточка сделки, её 13 разделов, version binding, Gates A–H, доказательства, экономика, риски и связь с PDF-пакетом; только проектная спецификация.\n20. [Deal Card → Canonical Data Model Crosswalk](deal-card-data-model-crosswalk.md) — соответствие 13 разделов карточки каноническим сущностям ITG-DATA-001, обнаруженные пробелы схемы и условия перехода к реализации.
 
 ## Контрольные правила
 
