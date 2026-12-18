@@ -1,0 +1,32 @@
+name: ITG Deal Card Contract Tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/international-trading-group/deal-card-specification.md'
+      - 'docs/international-trading-group/schemas/deal-card.schema.json'
+      - 'tests/test_itg_deal_card_contract.py'
+      - '.github/workflows/itg-deal-card-contract-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: itg-deal-card-contract-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deal-card-contract:
+    name: ITG deal card contract checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run deal card contract tests
+        run: python -m unittest discover -s tests -p 'test_itg_deal_card_contract.py' -v
