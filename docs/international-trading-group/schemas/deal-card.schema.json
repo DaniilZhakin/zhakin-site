@@ -19,7 +19,9 @@
     "commercial_terms",
     "geography",
     "gates",
-    "evidence_refs"
+    "evidence_refs",
+    "created_by",
+    "intake"
   ],
   "properties": {
     "schema_version": {
@@ -157,6 +159,82 @@
       "items": {
         "type": "string"
       }
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_channel",
+        "received_at",
+        "request_type",
+        "completeness_status",
+        "assigned_owner"
+      ],
+      "properties": {
+        "source_channel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "request_type": {
+          "enum": [
+            "BUYER_REQUEST",
+            "SELLER_OFFER",
+            "PARTNERSHIP"
+          ]
+        },
+        "requested_scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 3000
+        },
+        "contact_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "completeness_status": {
+          "enum": [
+            "NOT_REVIEWED",
+            "INCOMPLETE",
+            "UNDER_REVIEW",
+            "COMPLETE"
+          ]
+        },
+        "assigned_owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "next_action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
     }
   },
   "$defs": {
@@ -185,6 +263,7 @@
             "PAYEE",
             "CONSIGNEE",
             "NOTIFY_PARTY",
+            "OTHER",
             "OTHER"
           ]
         },
@@ -221,6 +300,18 @@
           "items": {
             "type": "string"
           }
+        },
+        "counterparty_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "declared_party_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       }
     },
@@ -329,6 +420,12 @@
             "PROVIDED",
             "VERIFIED",
             "CONFLICTING"
+          ]
+        },
+        "production_source": {
+          "type": [
+            "string",
+            "null"
           ]
         }
       }
@@ -517,6 +614,36 @@
           "const": "DEAL_VERSION_ONLY"
         },
         "restriction_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "carriers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "terminals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vessels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "insurers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "service_providers": {
           "type": "array",
           "items": {
             "type": "string"
