@@ -263,7 +263,6 @@
             "PAYEE",
             "CONSIGNEE",
             "NOTIFY_PARTY",
-            "OTHER",
             "OTHER"
           ]
         },
