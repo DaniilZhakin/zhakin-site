@@ -131,6 +131,8 @@ A report recommendation of CONTINUE cannot override a mandatory gate HOLD/FAIL o
 
 A geography PASS is only a geography-gate result. It does not substitute for party screening, AML/KYC, export controls, customs, product controls, banking confirmation or legal review.
 
+Any geographic restriction included in the package must be sourced from the authoritative restriction record for the exact immutable DealVersion. It must not mutate the shared geography registry or create a global country exclusion. In particular, an exclusion recorded for Iran in one transaction cannot be generalized to other deals; absent an exclusion in the current DealVersion, the ordinary deal-specific policy and all independent legal/compliance checks apply.
+
 ## 6. Two-artifact output contract
 
 A package contains two separate, independently identifiable PDF artifacts:
