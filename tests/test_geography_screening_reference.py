@@ -17,7 +17,14 @@ POLICY = {
     "countries": {
         "US": "APPROVED", "GB": "APPROVED", "DE": "APPROVED",
         "NL": "APPROVED", "AE": "APPROVED", "TR": "APPROVED",
-        "FR": "NOT_APPROVED",
+        "FR": "NOT_APPROVED", "IR": "REVIEW_REQUIRED",
+    },
+    "deal_restrictions": {
+        "TEST-DEAL-IR-RESTRICTED": {
+            "deal_version_id": "TEST-DEAL-IR-RESTRICTED-V1",
+            "blocked_geo_codes": ["IR"],
+            "rule_id": "TEST-IR-TRANSACTION-EXCLUSION",
+        },
     },
 }
 
@@ -39,7 +46,7 @@ def normalize_geo(value):
     folded = re.sub(r"\s+", " ", raw.casefold())
     upper = raw.upper()
     if upper in IR_CODES or folded in IR_ALIASES:
-        return {"code": "IR", "status": "BLOCKED", "reason": "IR_HARD_BLOCK"}
+        return {"code": "IR", "status": "RESOLVED", "reason": "CANONICAL_IR_IDENTIFIER"}
     if "iran" in folded or "иран" in folded:
         return {"code": None, "status": "REVIEW_REQUIRED", "reason": "POSSIBLE_IR_ALIAS"}
     if upper in TEST_CODES:
@@ -69,14 +76,23 @@ def screen_deal(snapshot, policy, dependency_error=False):
     for node in nodes:
         resolved = normalize_geo(node.get("country"))
         code, status = resolved["code"], resolved["status"]
-        if status == "BLOCKED":
-            blocked = True
-        elif status == "RESOLVED":
-            status = policy.get("countries", {}).get(code, "NOT_APPROVED")
-            if status == "BLOCKED":
+        if status == "RESOLVED":
+            scoped_rule = policy.get("deal_restrictions", {}).get(snapshot.get("deal_id"), {})
+            scoped_version_matches = scoped_rule.get("deal_version_id") == snapshot.get("deal_version_id")
+            if scoped_version_matches and code in scoped_rule.get("blocked_geo_codes", []):
+                status = "BLOCKED"
                 blocked = True
-            elif status != "APPROVED":
-                reasons.append(f"GEO_NOT_CLEARED:{node.get('id', 'unknown')}:{status}")
+                reasons.append(
+                    f"DEAL_SCOPED_RESTRICTION:{scoped_rule.get('rule_id', 'UNSPECIFIED')}:{node.get('id', 'unknown')}"
+                )
+            else:
+                status = policy.get("countries", {}).get(code, "NOT_APPROVED")
+                if status == "BLOCKED":
+                    blocked = True
+                elif status != "APPROVED":
+                    reasons.append(f"GEO_NOT_CLEARED:{node.get('id', 'unknown')}:{status}")
+        elif status == "BLOCKED":
+            blocked = True
         else:
             reasons.append(f"GEO_UNRESOLVED:{node.get('id', 'unknown')}:{resolved['reason']}")
         evaluated.append({"id": node.get("id"), "type": node.get("type"), "code": code, "status": status})
@@ -174,26 +190,46 @@ def make_snapshot(nodes=None, **overrides):
 
 
 class GeographyScreeningReferenceTests(unittest.TestCase):
-    def test_001_ir_destination_fails(self):
-        s = make_snapshot([{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"IR"}])
+    def test_001_ir_destination_fails_only_for_scoped_deal_version(self):
+        s = make_snapshot(
+            [{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"IR"}],
+            deal_id="TEST-DEAL-IR-RESTRICTED",
+            deal_version_id="TEST-DEAL-IR-RESTRICTED-V1",
+        )
         self.assertEqual(screen_deal(s, POLICY)["status"], "FAIL")
 
-    def test_002_irn_origin_fails(self):
-        s = make_snapshot([{"id":"o","type":"origin","country":"IRN"},{"id":"d","type":"destination","country":"GB"}])
+    def test_002_irn_origin_fails_only_for_scoped_deal_version(self):
+        s = make_snapshot(
+            [{"id":"o","type":"origin","country":"IRN"},{"id":"d","type":"destination","country":"GB"}],
+            deal_id="TEST-DEAL-IR-RESTRICTED",
+            deal_version_id="TEST-DEAL-IR-RESTRICTED-V1",
+        )
         self.assertEqual(screen_deal(s, POLICY)["status"], "FAIL")
 
-    def test_003_numeric_364_transit_fails(self):
-        s = make_snapshot([{"id":"o","type":"origin","country":"US"},{"id":"t","type":"transit","country":"364"},{"id":"d","type":"destination","country":"GB"}])
+    def test_003_numeric_364_transit_fails_only_for_scoped_deal_version(self):
+        s = make_snapshot(
+            [{"id":"o","type":"origin","country":"US"},{"id":"t","type":"transit","country":"364"},{"id":"d","type":"destination","country":"GB"}],
+            deal_id="TEST-DEAL-IR-RESTRICTED",
+            deal_version_id="TEST-DEAL-IR-RESTRICTED-V1",
+        )
         self.assertEqual(screen_deal(s, POLICY)["status"], "FAIL")
 
-    def test_004_confirmed_alias_fails(self):
-        s = make_snapshot([{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"GB"},{"id":"w","type":"warehouse","country":"Иран"}])
+    def test_004_confirmed_alias_fails_only_for_scoped_deal_version(self):
+        s = make_snapshot(
+            [{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"GB"},{"id":"w","type":"warehouse","country":"Иран"}],
+            deal_id="TEST-DEAL-IR-RESTRICTED",
+            deal_version_id="TEST-DEAL-IR-RESTRICTED-V1",
+        )
         self.assertEqual(screen_deal(s, POLICY)["status"], "FAIL")
 
-    def test_005_ir_party_bank_carrier_end_user_fails(self):
+    def test_005_ir_party_bank_carrier_end_user_fails_only_for_scoped_deal_version(self):
         for kind in ("party", "bank", "carrier", "end_user"):
             with self.subTest(kind=kind):
-                s = make_snapshot([{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"GB"},{"id":"x","type":kind,"country":"IR"}])
+                s = make_snapshot(
+                    [{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"GB"},{"id":"x","type":kind,"country":"IR"}],
+                    deal_id="TEST-DEAL-IR-RESTRICTED",
+                    deal_version_id="TEST-DEAL-IR-RESTRICTED-V1",
+                )
                 self.assertEqual(screen_deal(s, POLICY)["status"], "FAIL")
 
     def test_006_blocked_transit_fails(self):
@@ -249,8 +285,12 @@ class GeographyScreeningReferenceTests(unittest.TestCase):
         self.assertEqual(first[1], second[1])
         self.assertEqual(second[0], "REPLAY")
 
-    def test_018_block_survives_dependency_failure(self):
-        s = make_snapshot([{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}])
+    def test_018_scoped_block_survives_dependency_failure(self):
+        s = make_snapshot(
+            [{"id":"o","type":"origin","country":"IR"},{"id":"d","type":"destination","country":"GB"}],
+            deal_id="TEST-DEAL-IR-RESTRICTED",
+            deal_version_id="TEST-DEAL-IR-RESTRICTED-V1",
+        )
         self.assertEqual(screen_deal(s, POLICY, dependency_error=True)["status"], "FAIL")
 
     def test_019_duplicate_event_is_idempotent(self):
@@ -265,6 +305,26 @@ class GeographyScreeningReferenceTests(unittest.TestCase):
         self.assertTrue(audit_chain_valid(events))
         events[0]["result"] = "FAIL"
         self.assertFalse(audit_chain_valid(events))
+
+    def test_021_other_deal_does_not_inherit_scoped_ir_restriction(self):
+        s = make_snapshot(
+            [{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"IR"}],
+            deal_id="TEST-DEAL-UNRELATED",
+            deal_version_id="TEST-DEAL-UNRELATED-V1",
+        )
+        result = screen_deal(s, POLICY)
+        self.assertEqual(result["status"], "HOLD")
+        self.assertNotIn("BLOCKED_GEOGRAPHY_PRESENT", result["reason_codes"])
+
+    def test_022_new_version_does_not_inherit_previous_scoped_restriction(self):
+        s = make_snapshot(
+            [{"id":"o","type":"origin","country":"US"},{"id":"d","type":"destination","country":"IR"}],
+            deal_id="TEST-DEAL-IR-RESTRICTED",
+            deal_version_id="TEST-DEAL-IR-RESTRICTED-V2",
+        )
+        result = screen_deal(s, POLICY)
+        self.assertEqual(result["status"], "HOLD")
+        self.assertNotIn("BLOCKED_GEOGRAPHY_PRESENT", result["reason_codes"])
 
 
 if __name__ == "__main__":
