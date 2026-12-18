@@ -26,6 +26,7 @@
 15. [Deal Intake → Report Integration Map](deal-intake-report-integration-map.md) — каноническая связь Request, Deal, DealVersion, Evidence, Gates, аналитического отчёта и отдельного заключения.
 16. [PDF Analytical Report & ZHAKIN TEAM Conclusion Standard](pdf-analytical-report-standard.md) — обязательные разделы отчёта, доказательные статусы, readiness gates, риски, контроль качества и ограничения.
 17. [Print-ready PDF report template](templates/itg-analytical-report-template.html) — пустой фирменный HTML-шаблон A4 для заполнения и сохранения в PDF; содержит основной отчёт и отдельное заключение ZHAKIN TEAM.
+18. [Automated report-template QA](../../tests/test_itg_report_template.py) — структурные проверки обязательных разделов, реквизитов документа, отдельного заключения и A4 print rules; не заменяет ручную проверку экспортированного PDF.
 
 ## Контрольные правила
 
