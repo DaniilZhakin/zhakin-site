@@ -67,7 +67,7 @@ jobs:
               started = time.monotonic()
               p = subprocess.run(
                   ['curl', '-L', '--silent', '--show-error', '--max-time', '20',
-                   '-D', '-', '-o', '/tmp/seo-page-body', '-w', '\\n__SEO_HTTP_STATUS__:%{http_code}', url],
+                   '-D', '-', '-o', '/tmp/seo-page-body', '-w', '\n__SEO_HTTP_STATUS__:%{http_code}', url],
                   text=True, capture_output=True
               )
               elapsed = round((time.monotonic() - started) * 1000)
@@ -80,7 +80,7 @@ jobs:
               body_path = Path('/tmp/seo-page-body')
               body = body_path.read_text(encoding='utf-8', errors='replace') if body_path.exists() else ''
               canonical = re.findall(
-                  r'<link\\b(?=[^>]*\\brel=["\\']canonical["\\'])(?=[^>]*\\bhref=["\\']([^"\\']+))[^>]*>',
+                  r'<link\b(?=[^>]*\brel=["\']canonical["\'])(?=[^>]*\bhref=["\']([^"\']+))[^>]*>',
                   body, flags=re.I
               )
               available = 200 <= status_code < 300 and bool(body)
@@ -136,8 +136,8 @@ jobs:
               probe = confirm_page_probe(lambda: fetch_page(url), attempts=3, delay_seconds=2)
               headers = probe.pop('headers', '')
               html = probe.pop('html', '')
-              header_noindex = bool(re.search(r'^X-Robots-Tag:\\s*.*noindex', headers, flags=re.I|re.M))
-              html_noindex = bool(re.search(r'<meta[^>]+name=["\\']robots["\\'][^>]+content=["\\'][^"\\']*noindex', html, flags=re.I))
+              header_noindex = bool(re.search(r'^X-Robots-Tag:\s*.*noindex', headers, flags=re.I|re.M))
+              html_noindex = bool(re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', html, flags=re.I))
               snapshot['pages'][path] = {
                   'available': probe['available'],
                   'response_time_ms': probe['response_time_ms'],
@@ -148,7 +148,7 @@ jobs:
                   'probe_error': probe.get('probe_error'),
                   'noindex': header_noindex or html_noindex,
                   'x_robots_tag': header_noindex,
-                  'jsonld': bool(re.search(r'application/ld\\+json', html, flags=re.I)),
+                  'jsonld': bool(re.search(r'application/ld\+json', html, flags=re.I)),
               }
 
           snapshot['signals']['available_pages'] = sum(p['available'] for p in snapshot['pages'].values())
