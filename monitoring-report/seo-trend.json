@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T21:14:38Z",
+  "timestamp": "2026-12-18T00:41:15Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -20,28 +20,19 @@
       "https://xn--80alhhq.xn--p1ai/wallet.html"
     ],
     "noindex_pages": 0,
-    "avg_response_time_ms": 172.3,
-    "max_response_time_ms": 474,
-    "health_score": 99.0,
+    "avg_response_time_ms": 131.2,
+    "max_response_time_ms": 320,
+    "health_score": 100.0,
     "health_grade": "healthy"
   },
-  "health_score": 99.0,
+  "health_score": 100.0,
   "health_grade": "healthy",
   "trend_direction": "stable",
-  "trend_delta": -0.3,
-  "baseline_timestamp": "2026-12-17T17:58:09Z",
-  "warnings": [
-    "page-level change: /publications/naruto-hidden-meanings.html"
-  ],
-  "page_changes": {
-    "/publications/naruto-hidden-meanings.html": [
-      "available: False -> True",
-      "canonical_ok: False -> True"
-    ]
-  },
+  "trend_delta": 0.0,
+  "baseline_timestamp": "2026-12-17T21:14:38Z",
+  "warnings": [],
+  "page_changes": {},
   "critical_pages": [],
-  "warning_pages": [
-    "/publications/naruto-hidden-meanings.html"
-  ],
-  "status": "warning"
+  "warning_pages": [],
+  "status": "ok"
 }
