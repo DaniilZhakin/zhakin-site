@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-18T13:53:31Z",
+  "timestamp": "2026-12-18T18:55:36Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -7,9 +7,9 @@
     "sitemap_unique": true,
     "required_pages": 68,
     "sitemap_coverage": true,
-    "available_pages": 68,
-    "canonical_ok_pages": 68,
-    "jsonld_pages": 64,
+    "available_pages": 67,
+    "canonical_ok_pages": 67,
+    "jsonld_pages": 63,
     "jsonld_recommended_pages": 3,
     "jsonld_recommended_required_pages": 3,
     "jsonld_recommended_missing_pages": [],
@@ -17,22 +17,40 @@
       "https://xn--80alhhq.xn--p1ai/investment-disclaimer.html",
       "https://xn--80alhhq.xn--p1ai/legal.html",
       "https://xn--80alhhq.xn--p1ai/privacy.html",
+      "https://xn--80alhhq.xn--p1ai/publications/future-without-money.html",
       "https://xn--80alhhq.xn--p1ai/wallet.html"
     ],
     "noindex_pages": 0,
-    "avg_response_time_ms": 328.4,
-    "max_response_time_ms": 731,
-    "health_score": 100.0,
+    "avg_response_time_ms": 185.6,
+    "max_response_time_ms": 1079,
+    "health_score": 93.3,
     "health_grade": "healthy"
   },
-  "health_score": 100.0,
+  "health_score": 93.3,
   "health_grade": "healthy",
-  "trend_direction": "stable",
-  "trend_delta": 0.0,
-  "baseline_timestamp": "2026-12-18T13:24:03Z",
-  "warnings": [],
-  "page_changes": {},
-  "critical_pages": [],
-  "warning_pages": [],
-  "status": "ok"
+  "trend_direction": "declining",
+  "trend_delta": -6.7,
+  "baseline_timestamp": "2026-12-18T13:53:31Z",
+  "warnings": [
+    "available page count decreased",
+    "canonical coverage decreased",
+    "critical page regression: /publications/future-without-money.html",
+    "page-level change: /publications/economic-transition-1990s.html"
+  ],
+  "page_changes": {
+    "/publications/economic-transition-1990s.html": [
+      "response_time_ms: 284 -> 1079"
+    ],
+    "/publications/future-without-money.html": [
+      "available: True -> False",
+      "canonical_ok: True -> False"
+    ]
+  },
+  "critical_pages": [
+    "/publications/future-without-money.html"
+  ],
+  "warning_pages": [
+    "/publications/economic-transition-1990s.html"
+  ],
+  "status": "critical"
 }
