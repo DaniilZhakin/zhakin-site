@@ -2,7 +2,7 @@ name: ITG Deal Card Contract Tests
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'feat/itg-report-generation-contract-20261218']
     paths:
       - 'docs/international-trading-group/deal-card-specification.md'
       - 'docs/international-trading-group/schemas/deal-card.schema.json'
