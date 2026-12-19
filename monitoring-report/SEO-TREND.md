@@ -1,10 +1,10 @@
 # SEO 3.1 — Health & Trend Intelligence
 
-Snapshot: `2026-12-19T11:03:21Z`
+Snapshot: `2026-12-19T12:19:46Z`
 History points: **30**
-Status: **WARNING**
-Health score: **96.0/100 (HEALTHY)**
-Trend: **DECLINING** (-4.0)
+Status: **OK**
+Health score: **100.0/100 (HEALTHY)**
+Trend: **IMPROVING** (+3.0)
 
 ## Current signals
 
@@ -21,17 +21,15 @@ Trend: **DECLINING** (-4.0)
 - `jsonld_recommended_missing_pages`: **[]**
 - `jsonld_optional_missing_pages`: **['https://xn--80alhhq.xn--p1ai/investment-disclaimer.html', 'https://xn--80alhhq.xn--p1ai/legal.html', 'https://xn--80alhhq.xn--p1ai/privacy.html', 'https://xn--80alhhq.xn--p1ai/wallet.html']**
 - `noindex_pages`: **0**
-- `avg_response_time_ms`: **504.6**
-- `max_response_time_ms`: **1004**
-- `health_score`: **96.0**
+- `avg_response_time_ms`: **148.9**
+- `max_response_time_ms`: **587**
+- `health_score`: **100.0**
 - `health_grade`: **healthy**
 
 ## Page-level intelligence
 
-### `/international-trading-group.html`
-- response_time_ms: 45 -> 1004
+No page-level change detected.
 
 ## Anomaly detection
 
-- average response time increased from 37.0ms to 504.6ms
-- page-level change: /international-trading-group.html
+No regression detected.

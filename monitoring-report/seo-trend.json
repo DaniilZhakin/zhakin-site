@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-19T11:03:21Z",
+  "timestamp": "2026-12-19T12:19:46Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -20,28 +20,19 @@
       "https://xn--80alhhq.xn--p1ai/wallet.html"
     ],
     "noindex_pages": 0,
-    "avg_response_time_ms": 504.6,
-    "max_response_time_ms": 1004,
-    "health_score": 96.0,
+    "avg_response_time_ms": 148.9,
+    "max_response_time_ms": 587,
+    "health_score": 100.0,
     "health_grade": "healthy"
   },
-  "health_score": 96.0,
+  "health_score": 100.0,
   "health_grade": "healthy",
-  "trend_direction": "declining",
-  "trend_delta": -4.0,
-  "baseline_timestamp": "2026-12-19T07:56:16Z",
-  "warnings": [
-    "average response time increased from 37.0ms to 504.6ms",
-    "page-level change: /international-trading-group.html"
-  ],
-  "page_changes": {
-    "/international-trading-group.html": [
-      "response_time_ms: 45 -> 1004"
-    ]
-  },
+  "trend_direction": "improving",
+  "trend_delta": 3.0,
+  "baseline_timestamp": "2026-12-19T11:03:21Z",
+  "warnings": [],
+  "page_changes": {},
   "critical_pages": [],
-  "warning_pages": [
-    "/international-trading-group.html"
-  ],
-  "status": "warning"
+  "warning_pages": [],
+  "status": "ok"
 }
