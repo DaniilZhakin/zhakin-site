@@ -97,6 +97,11 @@ class ITGPDFGeneratorTests(unittest.TestCase):
 
             output_manifest = json.loads((output / "package-manifest.json").read_text(encoding="utf-8"))
             self.assertRegex(output_manifest["manifest_hash"], r"^sha256:[0-9a-f]{64}$")
+            hash_input = {key: value for key, value in output_manifest.items() if key != "manifest_hash"}
+            self.assertEqual(
+                output_manifest["manifest_hash"],
+                generator.sha256_prefixed(generator.canonical_json_bytes(hash_input)),
+            )
             self.assertEqual(output_manifest["deal_binding"], manifest["deal_binding"])
             self.assertEqual(output_manifest["evidence_binding"], manifest["evidence_binding"])
             self.assertEqual(
@@ -111,15 +116,22 @@ class ITGPDFGeneratorTests(unittest.TestCase):
                 )
                 self.assertRegex(artifact["content_hash"], r"^sha256:[0-9a-f]{64}$")
             # Confirm every generated page uses A4 dimensions and both outputs expose shared bindings.
+            extracted_by_file = {}
             for filename in ("analytical-report.pdf", "zhakin-team-conclusion.pdf"):
                 reader = PdfReader(str(output / filename))
                 self.assertTrue(reader.pages)
                 text = "\n".join(page.extract_text() or "" for page in reader.pages)
+                extracted_by_file[filename] = text
                 self.assertIn(manifest["package_id"], text)
                 self.assertIn(manifest["deal_binding"]["deal_id"], text)
                 for page in reader.pages:
                     self.assertAlmostEqual(float(page.mediabox.width), 595.276, delta=2)
                     self.assertAlmostEqual(float(page.mediabox.height), 841.890, delta=2)
+            self.assertIn("18.12.2026", extracted_by_file["analytical-report.pdf"])
+            self.assertIn(
+                manifest["evidence_binding"]["evidence_cutoff_at"],
+                extracted_by_file["zhakin-team-conclusion.pdf"],
+            )
 
     def test_generator_refuses_existing_output_and_does_not_overwrite(self):
         with tempfile.TemporaryDirectory() as temp:
