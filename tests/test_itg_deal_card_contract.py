@@ -224,5 +224,14 @@ class ITGDealCardContractTests(unittest.TestCase):
         self.assertTrue(any("opaque storage reference" in error for error in errors))
 
 
+    def test_package_validator_reports_malformed_nested_types_without_crashing(self):
+        manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
+        manifest["artifacts"][0]["artifact_type"] = ["unexpected"]
+        manifest["evidence_binding"]["evidence_refs"][0]["evidence_id"] = ["unexpected"]
+        errors = ITG_VALIDATOR.validate_manifest(manifest, self.package_schema)
+        self.assertTrue(errors)
+        self.assertTrue(any("artifact_type" in error or "evidence_id" in error for error in errors))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
