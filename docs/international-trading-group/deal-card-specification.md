@@ -25,11 +25,13 @@ A request is not automatically a deal; a completed card is not proof of verifica
 
 Required identity fields:
 
+A Deal Card is instantiated only after a TradeRequest passes the documented completeness and qualification criteria. Before conversion, the request remains in the TradeRequest register; it must not be represented as a Deal Card with a provisional or fabricated Deal ID / DealVersion. The `intake` object below preserves provenance from the originating request after conversion.
+
 - `request_id`: originating enquiry / offer reference.
 - `deal_id`: stable transaction container ID, assigned only after qualification.
 - `deal_version_id` and `deal_version_no`: immutable snapshot identity.
 - `snapshot_hash`: server-calculated hash of canonical material terms.
-- `record_status`: INTAKE / INCOMPLETE / QUALIFICATION / QUALIFIED / ON_HOLD / DECLINED / ACTIVE_REVIEW / CLOSED.
+- `record_status`: QUALIFIED / ON_HOLD / DECLINED / ACTIVE_REVIEW / CLOSED. Pre-qualification states (INTAKE / INCOMPLETE / QUALIFICATION) belong to the separate TradeRequest lifecycle and are not valid Deal Card states.
 - `created_at`, `updated_at`, `created_by`, `owner_id`.
 - `change_reason` and `supersedes_version_id` for a new material version.
 
