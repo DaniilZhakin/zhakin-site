@@ -124,7 +124,10 @@ def _manifest_metadata(manifest: dict[str, Any], artifact_type: str) -> dict[int
             3: evidence_hash,
             4: deal_version,
             5: created_date,
-            6: manifest["package_status"],
+            6: datetime.fromisoformat(
+                manifest["evidence_binding"]["evidence_cutoff_at"].replace("Z", "+00:00")
+            ).strftime("%d.%m.%Y"),
+            7: manifest["package_status"],
             12: manifest["standard_version"],
             -2: artifact["artifact_id"],
             -1: "r" + str(manifest["package_revision"]),
