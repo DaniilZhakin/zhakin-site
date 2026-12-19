@@ -9,6 +9,7 @@ on:
       - 'docs/international-trading-group/schemas/report-package-manifest.schema.json'
       - 'docs/international-trading-group/report-package-generation-contract.md'
       - 'tests/test_itg_deal_card_contract.py'
+      - 'scripts/itg_validate_report_package.py'
       - '.github/workflows/itg-deal-card-contract-tests.yml'
   workflow_dispatch:
 
