@@ -116,6 +116,9 @@ class ITGReportTemplateTests(unittest.TestCase):
         self.assertIn("Deal ID / Version", self.conclusion_html)
         self.assertIn("Дата актуальности доказательств", self.html)
         self.assertIn("Дата / evidence cut-off", self.conclusion_html)
+        for label in ("Report Package ID / Revision", "Deal Snapshot SHA-256", "Evidence Set SHA-256"):
+            self.assertIn(label, self.html)
+            self.assertIn(label, self.conclusion_html)
 
 
 if __name__ == "__main__":
