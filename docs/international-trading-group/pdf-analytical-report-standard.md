@@ -1,7 +1,7 @@
 # ITG PDF Analytical Report & ZHAKIN TEAM Conclusion Standard
 
 **Document ID:** ITG-REPORT-001  
-**Version:** 0.2 · 17 December 2026  
+**Version:** 0.3 · 18 December 2026  
 **Status:** WORKING STANDARD — approval and operational rollout pending  
 **Owner:** ZHAKIN TEAM · INTERNATIONAL TRADING GROUP  
 **Applies to:** one identified transaction, one version of its parties, product, route and proposed terms.
@@ -247,6 +247,9 @@ The status applies only to the identified deal, version, parties, product, route
 - Deal-specific restrictions remain deal-specific.
 - Confidential information is minimized, redacted where appropriate and securely handled.
 - PDF title, metadata, pagination, tables, links, date, version and document ID are checked.
+- The blank HTML template passes automated structural tests for all report sections, document-control fields, separate conclusion and A4 print rules.
+- A named reviewer performs a browser print-preview check (A4 page breaks, tables, no clipped content, separate conclusion, headers/footers) before any FINAL PDF is distributed.
+- The final PDF is opened and checked after export; automated HTML tests alone do not certify the rendered PDF.
 - Reviewer/approver names and authority are accurate and formally assigned.
 - Any question requiring licensed or specialist authority is clearly referred.
 

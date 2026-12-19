@@ -1,0 +1,1139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zhakin.rf/schemas/itg-deal-card.schema.json",
+  "title": "ITG Full Trading Deal Card",
+  "description": "Synthetic-safe schema for the design of a versioned trade deal card. Not a live transaction submission contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "deal_id",
+    "deal_version_id",
+    "deal_version_no",
+    "record_status",
+    "created_at",
+    "owner_id",
+    "parties",
+    "product",
+    "commercial_terms",
+    "geography",
+    "gates",
+    "evidence_refs",
+    "created_by",
+    "intake"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ITG-DEAL-CARD-001/0.2"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "deal_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "deal_version_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "deal_version_no": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "snapshot_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "record_status": {
+      "enum": [
+        "QUALIFIED",
+        "ON_HOLD",
+        "DECLINED",
+        "ACTIVE_REVIEW",
+        "CLOSED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "owner_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "change_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    },
+    "supersedes_version_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parties": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/party"
+      }
+    },
+    "product": {
+      "$ref": "#/$defs/product"
+    },
+    "commercial_terms": {
+      "$ref": "#/$defs/commercialTerms"
+    },
+    "geography": {
+      "$ref": "#/$defs/geography"
+    },
+    "payment_flow": {
+      "$ref": "#/$defs/paymentFlow"
+    },
+    "supply_execution": {
+      "$ref": "#/$defs/supplyExecution"
+    },
+    "economics": {
+      "$ref": "#/$defs/economics"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceRef"
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gate"
+      },
+      "minItems": 8,
+      "maxItems": 8
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/risk"
+      }
+    },
+    "open_items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/openItem"
+      }
+    },
+    "report_binding": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/reportBinding"
+        }
+      ]
+    },
+    "audit_event_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_channel",
+        "received_at",
+        "request_type",
+        "completeness_status",
+        "assigned_owner"
+      ],
+      "properties": {
+        "source_channel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "request_type": {
+          "enum": [
+            "BUYER_REQUEST",
+            "SELLER_OFFER",
+            "PARTNERSHIP"
+          ]
+        },
+        "requested_scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 3000
+        },
+        "contact_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "completeness_status": {
+          "enum": [
+            "NOT_REVIEWED",
+            "INCOMPLETE",
+            "UNDER_REVIEW",
+            "COMPLETE"
+          ]
+        },
+        "assigned_owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "next_action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "party": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "party_ref",
+        "role",
+        "verification_status"
+      ],
+      "properties": {
+        "party_ref": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "SELLER",
+            "BUYER",
+            "INTERMEDIARY",
+            "AGENT",
+            "BROKER",
+            "PRINCIPAL",
+            "END_USER",
+            "PAYER",
+            "PAYEE",
+            "CONSIGNEE",
+            "NOTIFY_PARTY",
+            "OTHER"
+          ]
+        },
+        "legal_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "jurisdiction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "registry_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verification_status": {
+          "enum": [
+            "NOT_ASSESSED",
+            "PENDING",
+            "PARTIAL",
+            "VERIFIED",
+            "HOLD",
+            "REJECTED"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "counterparty_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "declared_party_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "commodity",
+        "specification_status"
+      ],
+      "properties": {
+        "commodity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commercial_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hs_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hs_code_status": {
+          "enum": [
+            "VALIDATED",
+            "UNVALIDATED",
+            "NOT_APPLICABLE",
+            "NOT_ASSESSED"
+          ]
+        },
+        "specification_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "grade": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "origin_country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quality_parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "parameter"
+            ],
+            "properties": {
+              "parameter": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "packaging": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantity": {
+          "$ref": "#/$defs/quantity"
+        },
+        "certificates_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "specification_status": {
+          "enum": [
+            "MISSING",
+            "PRELIMINARY",
+            "PROVIDED",
+            "VERIFIED",
+            "CONFLICTING"
+          ]
+        },
+        "production_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "quantity": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string"
+        },
+        "tolerance_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "frequency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "commercialTerms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "price_status"
+      ],
+      "properties": {
+        "price": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "price_basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "benchmark_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "benchmark_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "incoterms_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "incoterms_edition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "named_place": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "delivery_window": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payment_terms_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contract_duration": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "price_status": {
+          "enum": [
+            "MISSING",
+            "INDICATIVE",
+            "PROVIDED",
+            "INDEPENDENTLY_CHECKED"
+          ]
+        }
+      }
+    },
+    "geography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origin_country",
+        "destination_country",
+        "transit_jurisdictions",
+        "restriction_scope"
+      ],
+      "properties": {
+        "origin_country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "export_country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "destination_country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "transit_jurisdictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "loading_point": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "discharge_point": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "end_user_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "end_use": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "route_sequence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "restriction_scope": {
+          "const": "DEAL_VERSION_ONLY"
+        },
+        "restriction_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "carriers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "terminals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vessels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "insurers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "service_providers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "paymentFlow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "payer_party_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payee_party_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bank_review_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payment_instrument": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payment_currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_of_funds_review_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "protected_record_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "supplyExecution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "availability_status": {
+          "enum": [
+            "NOT_ASSESSED",
+            "ASSERTED",
+            "PARTIALLY_EVIDENCED",
+            "VERIFIED",
+            "HOLD"
+          ]
+        },
+        "capacity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "capacity_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stock_or_production_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inspection_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "delivery_dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "economics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "base_currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{3}$"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "value",
+              "unit",
+              "currency",
+              "as_of",
+              "status"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "currency": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[A-Z]{3}$"
+              },
+              "as_of": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "source_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "VERIFIED",
+                  "PROVIDED_UNVERIFIED",
+                  "PRELIMINARY",
+                  "ASSUMPTION",
+                  "MISSING",
+                  "NOT_CHECKED"
+                ]
+              }
+            }
+          }
+        },
+        "scenario_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "subject_ref",
+        "status",
+        "verification_scope"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "subject_ref": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "RECEIVED",
+            "PENDING_REVIEW",
+            "VERIFIED",
+            "REJECTED",
+            "EXPIRED",
+            "SUPERSEDED"
+          ]
+        },
+        "verification_scope": {
+          "type": "string"
+        },
+        "observed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "protected_storage_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gate_id",
+        "status",
+        "deal_version_id",
+        "policy_version"
+      ],
+      "properties": {
+        "gate_id": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        },
+        "status": {
+          "enum": [
+            "NOT_ASSESSED",
+            "PASS",
+            "HOLD",
+            "FAIL"
+          ]
+        },
+        "deal_version_id": {
+          "type": "string"
+        },
+        "policy_version": {
+          "type": "string"
+        },
+        "reviewer_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decided_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": [
+        "risk_id",
+        "description",
+        "status"
+      ],
+      "properties": {
+        "risk_id": {
+          "type": "string"
+        },
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL",
+            "UNASSESSED"
+          ]
+        },
+        "mitigation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "due_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "status": {
+          "enum": [
+            "OPEN",
+            "MITIGATING",
+            "ACCEPTED_BY_AUTHORITY",
+            "CLOSED"
+          ]
+        }
+      }
+    },
+    "openItem": {
+      "type": "object",
+      "required": [
+        "item_id",
+        "description",
+        "status"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "required_action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "due_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "OPEN",
+            "IN_PROGRESS",
+            "RESOLVED",
+            "WAIVED_BY_AUTHORITY"
+          ]
+        }
+      }
+    },
+    "reportBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "package_id",
+        "package_revision",
+        "deal_version_id",
+        "snapshot_hash",
+        "evidence_set_hash",
+        "evidence_cutoff_at",
+        "report_standard_version",
+        "analytical_report_template_version",
+        "written_conclusion_template_version"
+      ],
+      "properties": {
+        "package_id": {
+          "type": "string"
+        },
+        "package_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "deal_version_id": {
+          "type": "string"
+        },
+        "snapshot_hash": {
+          "type": "string"
+        },
+        "evidence_set_hash": {
+          "type": "string"
+        },
+        "evidence_cutoff_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "report_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conclusion_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "package_status": {
+          "enum": [
+            "DRAFT",
+            "READY_FOR_REVIEW",
+            "APPROVED_FOR_ISSUE",
+            "FINAL",
+            "SUPERSEDED",
+            "WITHDRAWN"
+          ]
+        },
+        "report_standard_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "analytical_report_template_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "written_conclusion_template_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      }
+    }
+  }
+}
