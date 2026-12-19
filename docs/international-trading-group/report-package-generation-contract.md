@@ -47,24 +47,28 @@ The server-generated manifest MUST contain, at minimum:
 
 ```json
 {
+  "schema_version": "ITG-REPORT-PACKAGE-MANIFEST/1.0",
   "package_id": "pkg_test_opaque",
   "package_revision": 1,
   "package_status": "DRAFT",
+  "manifest_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "created_at": "2026-12-18T12:00:00Z",
+  "created_by": "synthetic_test_actor",
   "deal_binding": {
     "deal_id": "deal_test_opaque",
     "deal_version_id": "version_test_opaque",
     "deal_version_no": 1,
-    "snapshot_hash": "sha256:<synthetic>"
+    "snapshot_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
   },
   "evidence_binding": {
     "evidence_cutoff_at": "2026-12-18T12:00:00Z",
-    "evidence_set_hash": "sha256:<synthetic>",
+    "evidence_set_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
     "evidence_refs": [
       {
         "evidence_id": "evidence_test_opaque",
         "evidence_version": 1,
         "status_at_cutoff": "VERIFIED",
-        "content_hash": "sha256:<synthetic>"
+        "content_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       }
     ]
   },
