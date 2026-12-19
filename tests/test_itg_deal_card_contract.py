@@ -75,5 +75,15 @@ class ITGDealCardContractTests(unittest.TestCase):
             self.assertIn(section, self.spec)
 
 
+    def test_deal_card_lifecycle_starts_after_request_qualification(self):
+        statuses = self.schema["properties"]["record_status"]["enum"]
+        self.assertEqual(statuses, ["QUALIFIED", "ON_HOLD", "DECLINED", "ACTIVE_REVIEW", "CLOSED"])
+        self.assertNotIn("INTAKE", statuses)
+        self.assertNotIn("INCOMPLETE", statuses)
+        self.assertNotIn("QUALIFICATION", statuses)
+        self.assertIn("TradeRequest lifecycle", self.spec)
+        self.assertIn("only after a TradeRequest passes", self.spec)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
