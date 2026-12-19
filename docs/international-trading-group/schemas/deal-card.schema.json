@@ -55,9 +55,6 @@
     },
     "record_status": {
       "enum": [
-        "INTAKE",
-        "INCOMPLETE",
-        "QUALIFICATION",
         "QUALIFIED",
         "ON_HOLD",
         "DECLINED",
