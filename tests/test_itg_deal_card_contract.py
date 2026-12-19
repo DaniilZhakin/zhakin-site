@@ -1,4 +1,5 @@
 """Structural checks for the ITG deal-card design contract."""
+import importlib.util
 import json
 import unittest
 
@@ -29,6 +30,10 @@ SPEC = ROOT / "docs/international-trading-group/deal-card-specification.md"
 CROSSWALK = ROOT / "docs/international-trading-group/deal-card-data-model-crosswalk.md"
 PACKAGE_SCHEMA = ROOT / "docs/international-trading-group/schemas/report-package-manifest.schema.json"
 PACKAGE_CONTRACT = ROOT / "docs/international-trading-group/report-package-generation-contract.md"
+VALIDATOR_PATH = ROOT / "scripts/itg_validate_report_package.py"
+_VALIDATOR_SPEC = importlib.util.spec_from_file_location("itg_validate_report_package", VALIDATOR_PATH)
+ITG_VALIDATOR = importlib.util.module_from_spec(_VALIDATOR_SPEC)
+_VALIDATOR_SPEC.loader.exec_module(ITG_VALIDATOR)
 
 
 class ITGDealCardContractTests(unittest.TestCase):
@@ -170,6 +175,53 @@ class ITGDealCardContractTests(unittest.TestCase):
         self.assertNotIn("QUALIFICATION", statuses)
         self.assertIn("TradeRequest lifecycle", self.spec)
         self.assertIn("only after a TradeRequest passes", self.spec)
+
+
+    def test_package_validator_accepts_contract_example_without_claiming_release(self):
+        manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
+        self.assertEqual(ITG_VALIDATOR.validate_manifest(manifest, self.package_schema), [])
+
+    def test_package_validator_blocks_final_when_any_qa_check_is_not_pass(self):
+        manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
+        manifest["package_status"] = "FINAL"
+        manifest["qa"] = {key: "PASS" for key in ITG_VALIDATOR.QA_FIELDS}
+        manifest["qa"]["render_review"] = "NOT_RUN"
+        errors = ITG_VALIDATOR.validate_manifest(manifest, self.package_schema)
+        self.assertTrue(any("release blocked" in error for error in errors))
+
+    def test_package_validator_requires_approved_status_and_all_qa_for_release_readiness(self):
+        manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
+        manifest["qa"] = {key: "PASS" for key in ITG_VALIDATOR.QA_FIELDS}
+        errors = ITG_VALIDATOR.validate_manifest(
+            manifest, self.package_schema, require_final_ready=True
+        )
+        self.assertTrue(any("package_status must be APPROVED_FOR_ISSUE" in error for error in errors))
+        manifest["package_status"] = "APPROVED_FOR_ISSUE"
+        self.assertEqual(
+            ITG_VALIDATOR.validate_manifest(
+                manifest, self.package_schema, require_final_ready=True
+            ),
+            [],
+        )
+
+    def test_package_validator_rejects_path_traversal_and_duplicate_evidence_versions(self):
+        manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
+        manifest["artifacts"][0]["storage_ref"] = "private://bucket/../outside.pdf"
+        manifest["evidence_binding"]["evidence_refs"].append(
+            dict(manifest["evidence_binding"]["evidence_refs"][0])
+        )
+        errors = ITG_VALIDATOR.validate_manifest(manifest, self.package_schema)
+        self.assertTrue(any("path traversal" in error for error in errors))
+        self.assertTrue(any("evidence_id/version pairs must be unique" in error for error in errors))
+
+    def test_package_validator_rejects_future_evidence_cutoff_and_local_storage_path(self):
+        manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
+        manifest["evidence_binding"]["evidence_cutoff_at"] = "2026-12-19T13:00:00Z"
+        manifest["created_at"] = "2026-12-19T12:00:00Z"
+        manifest["artifacts"][0]["storage_ref"] = "/tmp/report.pdf"
+        errors = ITG_VALIDATOR.validate_manifest(manifest, self.package_schema)
+        self.assertTrue(any("must not be later than created_at" in error for error in errors))
+        self.assertTrue(any("opaque storage reference" in error for error in errors))
 
 
 if __name__ == "__main__":
