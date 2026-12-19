@@ -231,11 +231,11 @@ document.addEventListener('DOMContentLoaded', () => {
       .zhakin-ai-robot .zhakin-ai-antenna:after{width:6px;height:6px;box-shadow:0 0 9px rgba(212,175,55,.8)}
       #zhakin-ai-launcher .zhakin-ai-robot{animation:jak-float 4s ease-in-out infinite}
       @keyframes jak-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
-      .zhakin-ai-model-stage{height:148px;margin:10px 14px 8px;border:1px solid rgba(212,175,55,.25);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#16382d,#071711 72%);position:relative}
+      .zhakin-ai-model-stage{height:88px;max-width:220px;margin:8px auto 6px;border:1px solid rgba(212,175,55,.25);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#16382d,#071711 72%);position:relative}
       .zhakin-ai-model-stage model-viewer{display:block;width:100%;height:100%;--poster-color:transparent;background:transparent}
       .zhakin-ai-model-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#c9a32c;font-size:12px;letter-spacing:.08em;pointer-events:none}
       @media(prefers-reduced-motion:reduce){#zhakin-ai-launcher .zhakin-ai-robot{animation:none}}
-      @media(max-width:480px){#zhakin-ai-launcher{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}.zhakin-ai-robot{width:38px;height:38px;flex-basis:38px}.zhakin-ai-model-stage{height:128px;margin:8px 10px}}
+      @media(max-width:480px){#zhakin-ai-launcher{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}.zhakin-ai-robot{width:38px;height:38px;flex-basis:38px}.zhakin-ai-model-stage{height:76px;max-width:190px;margin:6px auto 4px}}
       .zhakin-ai-panel{display:none}
       #zhakin-ai-panel[hidden]{display:none!important}#zhakin-ai-panel{position:fixed;right:18px;bottom:76px;width:min(360px,calc(100vw - 28px));margin:0;pointer-events:auto;border:1px solid rgba(212,175,55,.3);border-radius:18px;background:#081a16;color:#f4f1e8;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}
       #zhakin-ai-panel.is-open{display:block}
