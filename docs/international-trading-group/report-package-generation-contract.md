@@ -73,15 +73,34 @@ The server-generated manifest MUST contain, at minimum:
     ]
   },
   "gate_binding": {
-    "gate_decision_refs": ["gate_test_opaque"],
-    "gate_policy_refs": ["policy_test_v1"]
+    "gate_decision_refs": [
+      "gate_test_opaque"
+    ],
+    "gate_policy_refs": [
+      "policy_test_v1"
+    ]
   },
   "standard_version": "ITG-REPORT-001/0.3",
   "template_versions": {
     "analytical_report": "itg-analytical-report-template/1.0",
     "written_conclusion": "itg-written-conclusion-template/1.0"
   },
-  "artifacts": [],
+  "artifacts": [
+    {
+      "artifact_id": "report_test_opaque",
+      "artifact_type": "ANALYTICAL_REPORT",
+      "template_version": "itg-analytical-report-template/1.0",
+      "content_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "storage_ref": "test://synthetic/report.pdf"
+    },
+    {
+      "artifact_id": "conclusion_test_opaque",
+      "artifact_type": "ZHAKIN_TEAM_CONCLUSION",
+      "template_version": "itg-written-conclusion-template/1.0",
+      "content_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "storage_ref": "test://synthetic/conclusion.pdf"
+    }
+  ],
   "qa": {
     "structural": "NOT_RUN",
     "traceability": "NOT_RUN",
