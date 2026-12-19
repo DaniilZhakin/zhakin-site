@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zhakin.rf/schemas/itg-report-package-manifest.schema.json",
+  "title": "ITG Report Package Manifest",
+  "description": "Contract for one immutable package binding a separate analytical report and ZHAKIN TEAM written conclusion. Synthetic or non-sensitive references only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "package_id",
+    "package_revision",
+    "package_status",
+    "manifest_hash",
+    "created_at",
+    "created_by",
+    "deal_binding",
+    "evidence_binding",
+    "gate_binding",
+    "standard_version",
+    "template_versions",
+    "artifacts",
+    "qa"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ITG-REPORT-PACKAGE-MANIFEST/1.0"
+    },
+    "package_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "package_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "package_status": {
+      "enum": [
+        "DRAFT",
+        "READY_FOR_REVIEW",
+        "APPROVED_FOR_ISSUE",
+        "FINAL",
+        "SUPERSEDED",
+        "WITHDRAWN"
+      ]
+    },
+    "manifest_hash": {
+      "$ref": "#/$defs/hash"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "deal_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deal_id",
+        "deal_version_id",
+        "deal_version_no",
+        "snapshot_hash"
+      ],
+      "properties": {
+        "deal_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "deal_version_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "deal_version_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "snapshot_hash": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "evidence_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_cutoff_at",
+        "evidence_set_hash",
+        "evidence_refs"
+      ],
+      "properties": {
+        "evidence_cutoff_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_set_hash": {
+          "$ref": "#/$defs/hash"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "evidence_id",
+              "evidence_version",
+              "status_at_cutoff",
+              "content_hash"
+            ],
+            "properties": {
+              "evidence_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "evidence_version": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "status_at_cutoff": {
+                "enum": [
+                  "RECEIVED",
+                  "VERIFIED",
+                  "NOT_PROVIDED",
+                  "NOT_CHECKED",
+                  "EXPIRED",
+                  "REJECTED",
+                  "SUPERSEDED",
+                  "CONFLICTING"
+                ]
+              },
+              "content_hash": {
+                "$ref": "#/$defs/hash"
+              }
+            }
+          }
+        }
+      }
+    },
+    "gate_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gate_decision_refs",
+        "gate_policy_refs"
+      ],
+      "properties": {
+        "gate_decision_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "gate_policy_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "standard_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "template_versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analytical_report",
+        "written_conclusion"
+      ],
+      "properties": {
+        "analytical_report": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "written_conclusion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "artifact_type",
+          "template_version",
+          "content_hash",
+          "storage_ref"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "artifact_type": {
+            "enum": [
+              "ANALYTICAL_REPORT",
+              "ZHAKIN_TEAM_CONCLUSION"
+            ]
+          },
+          "template_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "content_hash": {
+            "$ref": "#/$defs/hash"
+          },
+          "storage_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structural",
+        "traceability",
+        "cross_document_consistency",
+        "render_review",
+        "security_review",
+        "human_review"
+      ],
+      "properties": {
+        "structural": {
+          "$ref": "#/$defs/qaStatus"
+        },
+        "traceability": {
+          "$ref": "#/$defs/qaStatus"
+        },
+        "cross_document_consistency": {
+          "$ref": "#/$defs/qaStatus"
+        },
+        "render_review": {
+          "$ref": "#/$defs/qaStatus"
+        },
+        "security_review": {
+          "$ref": "#/$defs/qaStatus"
+        },
+        "human_review": {
+          "$ref": "#/$defs/qaStatus"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-fA-F0-9]{64}$"
+    },
+    "qaStatus": {
+      "enum": [
+        "NOT_RUN",
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    }
+  }
+}
