@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .zhakin-ai-model-stage{height:88px;max-width:220px;margin:8px auto 6px;border:1px solid rgba(212,175,55,.25);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#16382d,#071711 72%);position:relative}
       .zhakin-ai-model-stage model-viewer{display:block;width:100%;height:100%;--poster-color:transparent;background:transparent}
       .zhakin-ai-model-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#c9a32c;font-size:12px;letter-spacing:.08em;pointer-events:none}
-      @media(prefers-reduced-motion:reduce){#zhakin-ai-launcher .zhakin-ai-robot{animation:none}}
+      .zhakin-ai-avatar-img{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:contain;filter:drop-shadow(0 4px 7px rgba(0,0,0,.4));animation:jak-float 4s ease-in-out infinite}\n      .zhakin-ai-stage-avatar{display:block;width:100%;height:100%;object-fit:contain;padding:2px;filter:drop-shadow(0 5px 9px rgba(0,0,0,.4))}\n      @media(prefers-reduced-motion:reduce){#zhakin-ai-launcher .zhakin-ai-robot,.zhakin-ai-avatar-img{animation:none}}
       @media(max-width:480px){#zhakin-ai-launcher{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}.zhakin-ai-robot{width:38px;height:38px;flex-basis:38px}.zhakin-ai-model-stage{height:76px;max-width:190px;margin:6px auto 4px}}
       .zhakin-ai-panel{display:none}
       #zhakin-ai-panel[hidden]{display:none!important}#zhakin-ai-panel{position:fixed;right:18px;bottom:76px;width:min(360px,calc(100vw - 28px));margin:0;pointer-events:auto;border:1px solid rgba(212,175,55,.3);border-radius:18px;background:#081a16;color:#f4f1e8;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}
@@ -269,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="zhakin-ai-title"><span class="zhakin-ai-head-robot" aria-hidden="true"></span><span>ЖАК<small>Жакин AI · цифровой помощник</small></span></div>
           <button id="zhakin-ai-close" type="button" aria-label="Закрыть">×</button>
         </div>
-        <div class="zhakin-ai-model-stage" id="zhakin-ai-model-stage" aria-label="3D-модель ЖАКА"><div class="zhakin-ai-model-fallback">ЖАК · DIGITAL AVATAR</div></div>
+        <div class="zhakin-ai-model-stage" id="zhakin-ai-model-stage" aria-label="Фирменный образ ЖАКА"><img class="zhakin-ai-stage-avatar" src="/assets/jak/jak-approved-avatar.svg" alt="ЖАК — цифровой помощник Жакин.рф"></div>
         <div class="zhakin-ai-status" id="zhakin-ai-status">Готов к диалогу. Нажмите на ЖАК, чтобы открыть помощника.</div>
         <div id="zhakin-ai-messages" aria-live="polite"><div class="zhakin-ai-msg system">Здравствуйте. Я ЖАК — цифровой помощник Жакин.рф. Помогу найти информацию на сайте и покажу источники.</div></div>
         <form class="zhakin-ai-form" id="zhakin-ai-form">
@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="zhakin-ai-links"><a href="/intelligence.html">Открыть полный режим →</a></div>
       </div>
       <button id="zhakin-ai-launcher" type="button" aria-expanded="false" aria-controls="zhakin-ai-panel" aria-label="Открыть ЖАК">
-        <span class="zhakin-ai-robot" aria-hidden="true"><span class="zhakin-ai-antenna"></span></span><span>ЖАК</span>
+        <img class="zhakin-ai-avatar-img" src="/assets/jak/jak-approved-avatar.svg" alt="" aria-hidden="true"><span>ЖАК</span>
       </button>
     `;
     document.body.appendChild(widget);
@@ -309,39 +309,11 @@ document.addEventListener('DOMContentLoaded', () => {
       launcher.setAttribute('aria-label', 'Открыть ЖАК');
     };
 
-    let jakModelLoaded = false;
-    const loadJakModel = () => {
-      if (jakModelLoaded) return;
-      const stage = document.getElementById('zhakin-ai-model-stage');
-      if (!stage || !('customElements' in window)) return;
-      const script = document.createElement('script');
-      script.type = 'module';
-      script.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
-      script.onload = () => {
-        const viewer = document.createElement('model-viewer');
-        viewer.setAttribute('src', '/assets/jak/jak-avatar-v0.1.glb');
-        viewer.setAttribute('alt', 'Трёхмерная модель цифрового помощника ЖАК');
-        viewer.setAttribute('camera-orbit', '0deg 72deg 2.8m');
-        viewer.setAttribute('field-of-view', '30deg');
-        viewer.setAttribute('interaction-prompt', 'none');
-        viewer.setAttribute('disable-zoom', '');
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          viewer.setAttribute('auto-rotate', '');
-          viewer.setAttribute('rotation-per-second', '12deg');
-        }
-        stage.replaceChildren(viewer);
-        jakModelLoaded = true;
-      };
-      script.onerror = () => { stage.querySelector('.zhakin-ai-model-fallback').textContent = '3D-ПРЕДПРОСМОТР ВРЕМЕННО НЕДОСТУПЕН'; };
-      document.head.appendChild(script);
-    };
-
     const openAi = () => {
       panel.hidden = false;
       panel.classList.add('is-open');
       launcher.setAttribute('aria-expanded', 'true');
       launcher.setAttribute('aria-label', 'Закрыть ЖАК');
-      loadJakModel();
       loadAiConfig();
       setTimeout(() => input.focus(), 50);
     };
