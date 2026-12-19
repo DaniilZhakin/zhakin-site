@@ -25,7 +25,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "ITG-DEAL-CARD-001/0.1"
+      "const": "ITG-DEAL-CARD-001/0.2"
     },
     "request_id": {
       "type": "string",
