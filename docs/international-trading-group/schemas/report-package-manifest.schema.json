@@ -231,7 +231,39 @@
             "maxLength": 500
           }
         }
-      }
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "contains": {
+        "type": "object",
+        "properties": {
+          "artifact_type": {
+            "const": "ANALYTICAL_REPORT"
+          }
+        },
+        "required": [
+          "artifact_type"
+        ]
+      },
+      "minContains": 1,
+      "maxContains": 1,
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "artifact_type": {
+                "const": "ZHAKIN_TEAM_CONCLUSION"
+              }
+            },
+            "required": [
+              "artifact_type"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
     },
     "qa": {
       "type": "object",
