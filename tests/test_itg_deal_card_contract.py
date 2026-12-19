@@ -64,7 +64,9 @@ class ITGDealCardContractTests(unittest.TestCase):
     def test_report_package_binding_is_consistent_with_immutable_version(self):
         binding = self.schema["$defs"]["reportBinding"]
         for field in ("package_id", "package_revision", "deal_version_id",
-                      "snapshot_hash", "evidence_set_hash", "evidence_cutoff_at",\n                      "report_standard_version", "analytical_report_template_version",\n                      "written_conclusion_template_version"):
+                      "snapshot_hash", "evidence_set_hash", "evidence_cutoff_at",
+                      "report_standard_version", "analytical_report_template_version",
+                      "written_conclusion_template_version"):
             self.assertIn(field, binding["required"])
 
     def test_card_fields_map_to_canonical_data_model(self):
