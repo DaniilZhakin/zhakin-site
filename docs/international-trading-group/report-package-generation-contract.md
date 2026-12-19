@@ -281,3 +281,24 @@ As of 18 December 2026, this document is a working design artifact only. The rep
 The current browser Print / Save as PDF route is a manual output path. A generated browser PDF must still undergo actual render inspection and human review before it can be labelled FINAL.
 
 **No production data, live transaction, public intake endpoint or external counterparty document is authorized by this design.**
+
+
+## 13. Implemented contract validator (repository scope)
+
+The repository now includes `scripts/itg_validate_report_package.py`, a command-line validator for the manifest contract. It validates the Draft 2020-12 schema and additional cross-field invariants:
+
+- unique artifact IDs and unique evidence ID/version pairs;
+- exactly one analytical report and one separate ZHAKIN TEAM conclusion;
+- artifact template versions matching the package-level bindings;
+- evidence cut-off not later than package creation time;
+- opaque storage references without local absolute paths, embedded credentials or path traversal;
+- fail-closed QA requirements: a package marked FINAL must have every mandatory QA status set to PASS.
+
+Use `--require-final-ready` to require `APPROVED_FOR_ISSUE` and PASS for all mandatory QA checks. This is a readiness validation only: the tool does not approve, issue, render, store or mutate a package. It does not calculate or verify the cryptographic content hashes; it validates their declared schema format. Production canonicalization, trusted hash computation, protected storage, renderer, visual PDF inspection and authorized approval/issue services remain unimplemented.
+
+Example:
+
+```bash
+python scripts/itg_validate_report_package.py path/to/manifest.json
+python scripts/itg_validate_report_package.py path/to/manifest.json --require-final-ready
+```
