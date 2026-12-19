@@ -6,6 +6,8 @@ on:
     paths:
       - 'docs/international-trading-group/deal-card-specification.md'
       - 'docs/international-trading-group/schemas/deal-card.schema.json'
+      - 'docs/international-trading-group/schemas/report-package-manifest.schema.json'
+      - 'docs/international-trading-group/report-package-generation-contract.md'
       - 'tests/test_itg_deal_card_contract.py'
       - '.github/workflows/itg-deal-card-contract-tests.yml'
   workflow_dispatch:
