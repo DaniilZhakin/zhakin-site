@@ -30,7 +30,6 @@ class ITGReportTemplateTests(unittest.TestCase):
         cls.standard = STANDARD_PATH.read_text(encoding="utf-8")
 
     def test_001_html_document_parses_and_declares_russian_mobile_viewport(self):
-        parser = TolerantHTMLParser()
         for document in (self.html, self.conclusion_html):
             parser = TolerantHTMLParser()
             parser.feed(document)
