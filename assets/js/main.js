@@ -219,6 +219,23 @@ document.addEventListener('DOMContentLoaded', () => {
       .zhakin-ai-antenna{position:absolute;width:2px;height:7px;left:18px;top:-6px;border-radius:3px;background:#d4af37;transform:rotate(22deg);transform-origin:bottom}
       .zhakin-ai-antenna:after{content:"";position:absolute;width:5px;height:5px;left:-2px;top:-4px;border-radius:50%;background:#d4af37;box-shadow:0 0 8px rgba(212,175,55,.55)}
       .zhakin-ai-robot .zhakin-ai-antenna:before{content:"";position:absolute;width:3px;height:13px;right:-7px;bottom:-1px;border-radius:3px;background:rgba(212,175,55,.42);box-shadow:0 2px 0 rgba(212,175,55,.35)}
+      /* JAK Digital Avatar: progressive GLB preview, isolated to the existing assistant. */
+      .zhakin-ai-head-robot{position:relative;background:linear-gradient(145deg,#315448,#102a22 48%,#050d0a);border:2px solid #c9a32c;box-shadow:inset 3px 3px 5px rgba(255,255,255,.14),inset -4px -5px 8px rgba(0,0,0,.62),0 3px 9px rgba(0,0,0,.35)}
+      .zhakin-ai-head-robot:before{content:"";position:absolute;left:5px;top:9px;width:24px;height:16px;border:1px solid #d4af37;border-radius:7px;background:radial-gradient(ellipse at 50% 35%,#163d30,#06130f);box-shadow:inset 0 0 8px rgba(23,226,157,.24)}
+      .zhakin-ai-head-robot:after{content:"";position:absolute;left:11px;top:15px;width:4px;height:4px;border-radius:50%;background:#65ffd0;box-shadow:11px 0 0 #65ffd0,0 0 7px #27dba4,11px 0 7px #27dba4}
+      #zhakin-ai-launcher{gap:10px;padding:7px 13px 7px 7px;border-radius:18px;min-height:58px}
+      .zhakin-ai-robot{width:43px;height:43px;flex-basis:43px;border-radius:13px 13px 15px 15px;background:linear-gradient(145deg,#315448 0%,#102a22 42%,#050d0a 100%);border:2px solid #c9a32c;box-shadow:inset 3px 3px 5px rgba(255,255,255,.16),inset -5px -6px 9px rgba(0,0,0,.62),0 5px 12px rgba(0,0,0,.42);overflow:visible;transform:perspective(90px) rotateY(-7deg)}
+      .zhakin-ai-robot:before{left:6px;top:10px;width:27px;height:18px;border:1px solid rgba(226,190,70,.9);border-radius:8px 8px 9px 9px;background:radial-gradient(ellipse at 50% 35%,#163d30 0%,#06130f 72%);box-shadow:inset 0 0 9px rgba(23,226,157,.22),0 1px 2px rgba(0,0,0,.8)}
+      .zhakin-ai-robot:after{content:"";left:13px;top:17px;width:5px;height:5px;border-radius:50%;background:#65ffd0;box-shadow:12px 0 0 #65ffd0,0 0 8px #27dba4,12px 0 8px #27dba4}
+      .zhakin-ai-robot .zhakin-ai-antenna{left:24px;top:-9px;height:9px}
+      .zhakin-ai-robot .zhakin-ai-antenna:after{width:6px;height:6px;box-shadow:0 0 9px rgba(212,175,55,.8)}
+      #zhakin-ai-launcher .zhakin-ai-robot{animation:jak-float 4s ease-in-out infinite}
+      @keyframes jak-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+      .zhakin-ai-model-stage{height:148px;margin:10px 14px 8px;border:1px solid rgba(212,175,55,.25);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#16382d,#071711 72%);position:relative}
+      .zhakin-ai-model-stage model-viewer{display:block;width:100%;height:100%;--poster-color:transparent;background:transparent}
+      .zhakin-ai-model-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#c9a32c;font-size:12px;letter-spacing:.08em;pointer-events:none}
+      @media(prefers-reduced-motion:reduce){#zhakin-ai-launcher .zhakin-ai-robot{animation:none}}
+      @media(max-width:480px){#zhakin-ai-launcher{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}.zhakin-ai-robot{width:38px;height:38px;flex-basis:38px}.zhakin-ai-model-stage{height:128px;margin:8px 10px}}
       .zhakin-ai-panel{display:none}
       #zhakin-ai-panel[hidden]{display:none!important}#zhakin-ai-panel{position:fixed;right:18px;bottom:76px;width:min(360px,calc(100vw - 28px));margin:0;pointer-events:auto;border:1px solid rgba(212,175,55,.3);border-radius:18px;background:#081a16;color:#f4f1e8;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}
       #zhakin-ai-panel.is-open{display:block}
@@ -252,6 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="zhakin-ai-title"><span class="zhakin-ai-head-robot" aria-hidden="true"></span><span>ЖАК<small>Жакин AI · цифровой помощник</small></span></div>
           <button id="zhakin-ai-close" type="button" aria-label="Закрыть">×</button>
         </div>
+        <div class="zhakin-ai-model-stage" id="zhakin-ai-model-stage" aria-label="3D-модель ЖАКА"><div class="zhakin-ai-model-fallback">ЖАК · DIGITAL AVATAR</div></div>
         <div class="zhakin-ai-status" id="zhakin-ai-status">Готов к диалогу. Нажмите на ЖАК, чтобы открыть помощника.</div>
         <div id="zhakin-ai-messages" aria-live="polite"><div class="zhakin-ai-msg system">Здравствуйте. Я ЖАК — цифровой помощник Жакин.рф. Помогу найти информацию на сайте и покажу источники.</div></div>
         <form class="zhakin-ai-form" id="zhakin-ai-form">
@@ -291,11 +309,39 @@ document.addEventListener('DOMContentLoaded', () => {
       launcher.setAttribute('aria-label', 'Открыть ЖАК');
     };
 
+    let jakModelLoaded = false;
+    const loadJakModel = () => {
+      if (jakModelLoaded) return;
+      const stage = document.getElementById('zhakin-ai-model-stage');
+      if (!stage || !('customElements' in window)) return;
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
+      script.onload = () => {
+        const viewer = document.createElement('model-viewer');
+        viewer.setAttribute('src', '/assets/jak/jak-avatar-v0.1.glb');
+        viewer.setAttribute('alt', 'Трёхмерная модель цифрового помощника ЖАК');
+        viewer.setAttribute('camera-orbit', '0deg 72deg 2.8m');
+        viewer.setAttribute('field-of-view', '30deg');
+        viewer.setAttribute('interaction-prompt', 'none');
+        viewer.setAttribute('disable-zoom', '');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          viewer.setAttribute('auto-rotate', '');
+          viewer.setAttribute('rotation-per-second', '12deg');
+        }
+        stage.replaceChildren(viewer);
+        jakModelLoaded = true;
+      };
+      script.onerror = () => { stage.querySelector('.zhakin-ai-model-fallback').textContent = '3D-ПРЕДПРОСМОТР ВРЕМЕННО НЕДОСТУПЕН'; };
+      document.head.appendChild(script);
+    };
+
     const openAi = () => {
       panel.hidden = false;
       panel.classList.add('is-open');
       launcher.setAttribute('aria-expanded', 'true');
       launcher.setAttribute('aria-label', 'Закрыть ЖАК');
+      loadJakModel();
       loadAiConfig();
       setTimeout(() => input.focus(), 50);
     };
