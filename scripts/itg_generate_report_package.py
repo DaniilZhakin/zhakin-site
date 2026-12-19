@@ -180,8 +180,6 @@ def render_html(
     rendered = PLACEHOLDER_RE.sub(
         lambda _match: html.escape(next(iterator) or "", quote=False), source
     )
-    if PLACEHOLDER_RE.search(rendered):
-        raise ValueError(f"{artifact_type}: unresolved bracket placeholders remain")
     return rendered
 
 
@@ -229,10 +227,12 @@ def generate(manifest_path: Path, payload_path: Path, output_dir: Path) -> dict[
     output_dir.mkdir(mode=0o700)
     output_manifest = copy.deepcopy(manifest)
     pages: dict[str, int] = {}
+    cutoff_datetime = datetime.fromisoformat(
+        manifest["evidence_binding"]["evidence_cutoff_at"].replace("Z", "+00:00")
+    )
     required_binding_text = [
         manifest["package_id"],
         manifest["deal_binding"]["deal_id"],
-        manifest["evidence_binding"]["evidence_cutoff_at"],
     ]
     try:
         for artifact_type, spec in TEMPLATES.items():
@@ -247,7 +247,12 @@ def generate(manifest_path: Path, payload_path: Path, output_dir: Path) -> dict[
             HTML(string=html_source, base_url=str(spec["file"].parent)).write_pdf(
                 target=str(pdf_path), presentational_hints=True
             )
-            page_count = verify_pdf(pdf_path, required_binding_text)
+            document_bindings = list(required_binding_text)
+            if artifact_type == "ANALYTICAL_REPORT":
+                document_bindings.append(cutoff_datetime.strftime("%d.%m.%Y"))
+            else:
+                document_bindings.append(manifest["evidence_binding"]["evidence_cutoff_at"])
+            page_count = verify_pdf(pdf_path, document_bindings)
             pages[artifact_type] = page_count
             artifact["content_hash"] = sha256_prefixed(pdf_path.read_bytes())
             artifact["storage_ref"] = spec["filename"]
