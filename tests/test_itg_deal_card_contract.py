@@ -95,6 +95,26 @@ class ITGDealCardContractTests(unittest.TestCase):
         manifest["qa"]["render_review"] = "ASSUMED_PASS"
         self.assertTrue(list(Draft202012Validator(self.package_schema).iter_errors(manifest)))
 
+
+    def test_report_package_contains_exactly_one_of_each_pdf_artifact(self):
+        manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
+        Draft202012Validator(self.package_schema).validate(manifest)
+        self.assertEqual(
+            {item["artifact_type"] for item in manifest["artifacts"]},
+            {"ANALYTICAL_REPORT", "ZHAKIN_TEAM_CONCLUSION"},
+        )
+        manifest["artifacts"].pop()
+        self.assertTrue(list(Draft202012Validator(self.package_schema).iter_errors(manifest)))
+        manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
+        manifest["artifacts"][1]["artifact_type"] = "ANALYTICAL_REPORT"
+        self.assertTrue(list(Draft202012Validator(self.package_schema).iter_errors(manifest)))
+
+    def test_report_package_rejects_duplicate_artifact_ids(self):
+        manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
+        manifest["artifacts"][1]["artifact_id"] = manifest["artifacts"][0]["artifact_id"]
+        # IDs are unique at the package layer; enforce this in the manifest schema.
+        self.assertTrue(list(Draft202012Validator(self.package_schema).iter_errors(manifest)))
+
     def test_card_fields_map_to_canonical_data_model(self):
         for token in ("TradeRequest", "Counterparty", "ProductSpecification",
                       "DealVersion", "DealParty", "Route", "DealRestriction",
