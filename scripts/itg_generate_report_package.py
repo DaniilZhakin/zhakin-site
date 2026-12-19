@@ -73,12 +73,20 @@ def scaffold_payload(path: Path) -> None:
     documents: dict[str, Any] = {}
     for artifact_type, spec in TEMPLATES.items():
         tokens = placeholder_tokens(spec["file"])
+        auto_indices = (
+            {0, 1, 2, 3, 4, 5, 6, 7, 12, len(tokens) - 2, len(tokens) - 1}
+            if artifact_type == "ANALYTICAL_REPORT"
+            else set(range(8))
+        )
         documents[artifact_type] = {
             "template_file": spec["file"].name,
             "template_version_key": spec["version_key"],
             "values": [
-                {"placeholder": token, "value": None}
-                for token in tokens
+                {
+                    "placeholder": token,
+                    "value": None if index in auto_indices else "NOT PROVIDED",
+                }
+                for index, token in enumerate(tokens)
             ],
         }
     payload = {
