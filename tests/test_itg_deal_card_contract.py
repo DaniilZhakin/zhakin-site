@@ -22,6 +22,7 @@ class ITGDealCardContractTests(unittest.TestCase):
         Draft202012Validator.check_schema(self.schema)
 
     def test_schema_is_draft_2020_12_and_closed_to_unknown_root_fields(self):
+        self.assertEqual(self.schema["properties"]["schema_version"]["const"], "ITG-DEAL-CARD-001/0.2")
         self.assertEqual(self.schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
         self.assertFalse(self.schema["additionalProperties"])
 
