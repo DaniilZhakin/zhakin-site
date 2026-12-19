@@ -271,3 +271,18 @@ p { font-size: calc(18px * var(--zhakin-text-scale)); }
   transform:translateY(0);outline:2px solid #d4af37;outline-offset:3px;
 }
 #site-main{scroll-margin-top:24px}
+
+
+/* International Center for Humanitarian Technologies & AI — homepage video */
+.humanity-ai-section{max-width:none;padding:72px 32px 78px;border-radius:0;border-left:0;border-right:0;background:linear-gradient(145deg,#081c17 0%,#102820 58%,#071a16 100%)}
+.humanity-ai-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.18fr);align-items:center;gap:34px}
+.humanity-ai-copy{min-width:0}
+.humanity-ai-eyebrow{display:block;color:#d4af37;font-size:10px;font-weight:800;letter-spacing:1.8px;line-height:1.6}
+.humanity-ai-copy h2{margin:13px 0 14px;color:#f4f1e8;font-size:clamp(28px,3.6vw,42px);line-height:1.14}
+.humanity-ai-copy p{color:rgba(244,241,232,.78);font-size:16px;line-height:1.75}
+.humanity-ai-link{display:inline-flex;gap:9px;align-items:center;margin-top:12px;padding:12px 16px;border:1px solid rgba(212,175,55,.5);border-radius:9px;color:#ead9aa;text-decoration:none;font-size:13px;font-weight:700}
+.humanity-ai-link:hover{color:#d4af37;background:rgba(212,175,55,.07)}
+.humanity-ai-video-frame{min-width:0;padding:10px;border:1px solid rgba(212,175,55,.28);border-radius:17px;background:rgba(3,14,11,.72);box-shadow:0 18px 48px rgba(0,0,0,.24)}
+.humanity-ai-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:10px;background:#030b08}
+.humanity-ai-video-note{margin:9px 4px 2px;color:rgba(244,241,232,.5);font-size:11px;line-height:1.5}
+@media(max-width:760px){.humanity-ai-section{padding:54px 18px 60px}.humanity-ai-inner{grid-template-columns:1fr;gap:22px}.humanity-ai-copy h2{font-size:clamp(27px,8vw,36px)}.humanity-ai-copy p{font-size:15px}.humanity-ai-video-frame{padding:7px;border-radius:13px}}
