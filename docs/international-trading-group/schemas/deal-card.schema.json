@@ -1070,7 +1070,10 @@
         "deal_version_id",
         "snapshot_hash",
         "evidence_set_hash",
-        "evidence_cutoff_at"
+        "evidence_cutoff_at",
+        "report_standard_version",
+        "analytical_report_template_version",
+        "written_conclusion_template_version"
       ],
       "properties": {
         "package_id": {
@@ -1114,6 +1117,21 @@
             "SUPERSEDED",
             "WITHDRAWN"
           ]
+        },
+        "report_standard_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "analytical_report_template_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "written_conclusion_template_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
         }
       }
     }
