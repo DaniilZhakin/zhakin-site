@@ -84,15 +84,15 @@ class ITGReportTemplateTests(unittest.TestCase):
         self.assertNotIn("ОТДЕЛЬНОЕ АНАЛИТИЧЕСКОЕ ЗАКЛЮЧЕНИЕ", self.html)
         self.assertIn("ОТДЕЛЬНОЕ АНАЛИТИЧЕСКОЕ ЗАКЛЮЧЕНИЕ", self.conclusion_html)
         self.assertIn("ZHAKIN TEAM Written Conclusion", self.conclusion_html)
-        self.assertIn("<html lang=\\"ru\\">", self.conclusion_html)
+        self.assertIn('<html lang="ru">', self.conclusion_html)
         self.assertIn("</html>", self.conclusion_html)
 
 
     def test_005_both_documents_have_independent_a4_print_styles(self):
         for document in (self.html, self.conclusion_html):
-            self.assertRegex(document, r"@media\\s+print\\s*\\{")
-            self.assertRegex(document, r"@page\\s*\\{\\s*size:A4")
-            self.assertRegex(document, r"\\.toolbar\\s*\\{\\s*display:none")
+            self.assertRegex(document, r"@media\s+print\s*\{")
+            self.assertRegex(document, r"@page\s*\{\s*size:A4")
+            self.assertRegex(document, r"\.toolbar\s*\{\s*display:none")
             self.assertIn("window.print()", document)
 
 
