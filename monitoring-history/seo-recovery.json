@@ -1,14 +1,5 @@
 [
   {
-    "timestamp": "2026-11-18T14:36:05Z",
-    "source_incident_snapshot": "2026-11-18T14:36:05Z",
-    "state": "stable",
-    "active_incident_count": 0,
-    "recovery_plan_count": 0,
-    "resolved_incident_count": 0,
-    "plans": []
-  },
-  {
     "timestamp": "2026-11-20T14:24:10Z",
     "source_incident_snapshot": "2026-11-20T14:24:10Z",
     "state": "stable",
@@ -285,6 +276,15 @@
   {
     "timestamp": "2026-12-18T11:38:38Z",
     "source_incident_snapshot": "2026-12-18T11:38:38Z",
+    "state": "stable",
+    "active_incident_count": 0,
+    "recovery_plan_count": 0,
+    "resolved_incident_count": 0,
+    "plans": []
+  },
+  {
+    "timestamp": "2026-12-19T11:03:21Z",
+    "source_incident_snapshot": "2026-12-19T11:03:21Z",
     "state": "stable",
     "active_incident_count": 0,
     "recovery_plan_count": 0,
