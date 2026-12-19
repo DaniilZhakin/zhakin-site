@@ -219,6 +219,22 @@ document.addEventListener('DOMContentLoaded', () => {
       .zhakin-ai-antenna{position:absolute;width:2px;height:7px;left:18px;top:-6px;border-radius:3px;background:#d4af37;transform:rotate(22deg);transform-origin:bottom}
       .zhakin-ai-antenna:after{content:"";position:absolute;width:5px;height:5px;left:-2px;top:-4px;border-radius:50%;background:#d4af37;box-shadow:0 0 8px rgba(212,175,55,.55)}
       .zhakin-ai-robot .zhakin-ai-antenna:before{content:"";position:absolute;width:3px;height:13px;right:-7px;bottom:-1px;border-radius:3px;background:rgba(212,175,55,.42);box-shadow:0 2px 0 rgba(212,175,55,.35)}
+      /* JAK mascot: layered CSS 3D-style character, no external assets or runtime dependencies. */
+      #zhakin-ai-launcher{gap:10px;padding:7px 13px 7px 7px;border-radius:18px;min-height:58px}
+      .zhakin-ai-robot{width:43px;height:43px;flex-basis:43px;border-radius:13px 13px 15px 15px;background:linear-gradient(145deg,#315448 0%,#102a22 42%,#050d0a 100%);border:2px solid #c9a32c;box-shadow:inset 3px 3px 5px rgba(255,255,255,.16),inset -5px -6px 9px rgba(0,0,0,.62),0 5px 12px rgba(0,0,0,.42);overflow:visible;transform:perspective(90px) rotateY(-7deg)}
+      .zhakin-ai-robot:before{left:6px;top:10px;width:27px;height:18px;border:1px solid rgba(226,190,70,.9);border-radius:8px 8px 9px 9px;background:radial-gradient(ellipse at 50% 35%,#163d30 0%,#06130f 72%);box-shadow:inset 0 0 9px rgba(23,226,157,.22),0 1px 2px rgba(0,0,0,.8)}
+      .zhakin-ai-robot:after{content:"";left:13px;top:17px;width:5px;height:5px;border-radius:50%;background:#65ffd0;color:transparent;box-shadow:12px 0 0 #65ffd0,0 0 8px #27dba4,12px 0 8px #27dba4}
+      .zhakin-ai-robot .zhakin-ai-antenna{left:24px;top:-9px;height:9px}
+      .zhakin-ai-robot .zhakin-ai-antenna:after{width:6px;height:6px;box-shadow:0 0 9px rgba(212,175,55,.8)}
+      .zhakin-ai-robot:focus-visible,#zhakin-ai-launcher:focus-visible{outline:2px solid #f3d56a;outline-offset:4px}
+      #zhakin-ai-launcher>span:last-child{font-size:13px;letter-spacing:.08em}
+      .zhakin-ai-head-robot{width:38px;height:38px;flex:0 0 38px;border-radius:12px 12px 14px 14px;background:linear-gradient(145deg,#315448,#102a22 48%,#050d0a);border:2px solid #c9a32c;box-shadow:inset 3px 3px 5px rgba(255,255,255,.14),inset -4px -5px 8px rgba(0,0,0,.62),0 3px 9px rgba(0,0,0,.35)}
+      .zhakin-ai-head-robot:before{left:5px;top:9px;width:24px;height:16px;border:1px solid #d4af37;border-radius:7px;background:radial-gradient(ellipse at 50% 35%,#163d30,#06130f);box-shadow:inset 0 0 8px rgba(23,226,157,.24)}
+      .zhakin-ai-head-robot:after{content:"";left:11px;top:15px;width:4px;height:4px;border-radius:50%;background:#65ffd0;box-shadow:11px 0 0 #65ffd0,0 0 7px #27dba4,11px 0 7px #27dba4}
+      #zhakin-ai-launcher .zhakin-ai-robot{animation:jak-float 4s ease-in-out infinite}
+      #zhakin-ai-launcher:hover .zhakin-ai-robot{transform:perspective(90px) rotateY(0) rotateZ(-4deg) scale(1.05)}
+      @keyframes jak-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+      @media(prefers-reduced-motion:reduce){#zhakin-ai-launcher .zhakin-ai-robot{animation:none}#zhakin-ai-launcher{transition:none}}
       .zhakin-ai-panel{display:none}
       #zhakin-ai-panel[hidden]{display:none!important}#zhakin-ai-panel{position:fixed;right:18px;bottom:76px;width:min(360px,calc(100vw - 28px));margin:0;pointer-events:auto;border:1px solid rgba(212,175,55,.3);border-radius:18px;background:#081a16;color:#f4f1e8;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}
       #zhakin-ai-panel.is-open{display:block}
