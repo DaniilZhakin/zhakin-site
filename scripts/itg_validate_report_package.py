@@ -76,7 +76,7 @@ def validate_manifest(
         observed_types = [
             item.get("artifact_type")
             for item in artifacts
-            if isinstance(item, dict)
+            if isinstance(item, dict) and isinstance(item.get("artifact_type"), str)
         ]
         if len(observed_types) == 2 and set(observed_types) != set(EXPECTED_ARTIFACTS):
             errors.append(
@@ -122,7 +122,11 @@ def validate_manifest(
         if isinstance(refs, list):
             keys = [
                 (item.get("evidence_id"), item.get("evidence_version"))
-                for item in refs if isinstance(item, dict)
+                for item in refs
+                if isinstance(item, dict)
+                and isinstance(item.get("evidence_id"), str)
+                and isinstance(item.get("evidence_version"), int)
+                and not isinstance(item.get("evidence_version"), bool)
             ]
             if len(keys) != len(set(keys)):
                 errors.append(
