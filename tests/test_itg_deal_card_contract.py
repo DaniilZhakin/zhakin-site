@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "docs/international-trading-group/schemas/deal-card.schema.json"
 SPEC = ROOT / "docs/international-trading-group/deal-card-specification.md"
 CROSSWALK = ROOT / "docs/international-trading-group/deal-card-data-model-crosswalk.md"
+PACKAGE_SCHEMA = ROOT / "docs/international-trading-group/schemas/report-package-manifest.schema.json"
+PACKAGE_CONTRACT = ROOT / "docs/international-trading-group/report-package-generation-contract.md"
 
 
 class ITGDealCardContractTests(unittest.TestCase):
@@ -17,6 +19,8 @@ class ITGDealCardContractTests(unittest.TestCase):
         cls.schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
         cls.spec = SPEC.read_text(encoding="utf-8")
         cls.crosswalk = CROSSWALK.read_text(encoding="utf-8")
+        cls.package_schema = json.loads(PACKAGE_SCHEMA.read_text(encoding="utf-8"))
+        cls.package_contract = PACKAGE_CONTRACT.read_text(encoding="utf-8")
 
     def test_schema_passes_draft_2020_12_meta_validation(self):
         Draft202012Validator.check_schema(self.schema)
@@ -68,6 +72,28 @@ class ITGDealCardContractTests(unittest.TestCase):
                       "report_standard_version", "analytical_report_template_version",
                       "written_conclusion_template_version"):
             self.assertIn(field, binding["required"])
+
+
+    def test_report_package_manifest_schema_is_valid_and_example_conforms(self):
+        Draft202012Validator.check_schema(self.package_schema)
+        example = self.package_contract.split("```json", 1)[1].split("```", 1)[0]
+        manifest = json.loads(example)
+        Draft202012Validator(self.package_schema, format_checker=Draft202012Validator.FORMAT_CHECKER).validate(manifest)
+
+    def test_report_package_requires_two_independent_template_versions(self):
+        template_versions = self.package_schema["properties"]["template_versions"]
+        self.assertEqual(set(template_versions["required"]), {"analytical_report", "written_conclusion"})
+        manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
+        del manifest["template_versions"]["written_conclusion"]
+        self.assertTrue(list(Draft202012Validator(self.package_schema).iter_errors(manifest)))
+
+    def test_report_package_manifest_rejects_unknown_fields_and_invalid_qa_status(self):
+        manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
+        manifest["unapproved_extra"] = "must fail"
+        self.assertTrue(list(Draft202012Validator(self.package_schema).iter_errors(manifest)))
+        del manifest["unapproved_extra"]
+        manifest["qa"]["render_review"] = "ASSUMED_PASS"
+        self.assertTrue(list(Draft202012Validator(self.package_schema).iter_errors(manifest)))
 
     def test_card_fields_map_to_canonical_data_model(self):
         for token in ("TradeRequest", "Counterparty", "ProductSpecification",
