@@ -1,6 +1,8 @@
 """Structural checks for the ITG deal-card design contract."""
 import json
 import unittest
+
+from jsonschema import Draft202012Validator
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +17,9 @@ class ITGDealCardContractTests(unittest.TestCase):
         cls.schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
         cls.spec = SPEC.read_text(encoding="utf-8")
         cls.crosswalk = CROSSWALK.read_text(encoding="utf-8")
+
+    def test_schema_passes_draft_2020_12_meta_validation(self):
+        Draft202012Validator.check_schema(self.schema)
 
     def test_schema_is_draft_2020_12_and_closed_to_unknown_root_fields(self):
         self.assertEqual(self.schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
