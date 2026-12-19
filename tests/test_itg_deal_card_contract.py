@@ -92,6 +92,15 @@ class ITGDealCardContractTests(unittest.TestCase):
             self.assertIn(field, binding["required"])
 
 
+
+    def test_manifest_schema_enforces_exactly_two_artifact_types(self):
+        Draft202012Validator.check_schema(self.package_schema)
+        artifacts = self.package_schema["properties"]["artifacts"]
+        self.assertEqual((artifacts["minItems"], artifacts["maxItems"]), (2, 2))
+        self.assertEqual(artifacts["maxContains"], 1)
+        self.assertEqual(artifacts["allOf"][0]["minContains"], 1)
+        self.assertEqual(artifacts["allOf"][0]["maxContains"], 1)
+
     def test_report_package_manifest_schema_is_valid_and_example_conforms(self):
         Draft202012Validator.check_schema(self.package_schema)
         example = self.package_contract.split("```json", 1)[1].split("```", 1)[0]
