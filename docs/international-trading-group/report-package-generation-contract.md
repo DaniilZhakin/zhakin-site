@@ -17,7 +17,7 @@ One issued document package represents exactly one:
 - server-calculated `snapshot_hash`;
 - evidence cut-off timestamp and immutable evidence-set manifest;
 - set of gate-decision IDs and their policy/version references;
-- report standard version and template version.
+- report standard version plus separate analytical-report and written-conclusion template versions.
 
 The PDF Analytical Report and the separate ZHAKIN TEAM Written Conclusion MUST share the same package ID, Deal ID, Deal Version ID, snapshot hash, evidence-set hash, evidence cut-off, report standard version and package revision.
 
@@ -34,8 +34,8 @@ The package is a logical immutable aggregate. It does not replace the canonical 
 | DealBinding | deal_id, deal_version_id, deal_version_no, snapshot_hash | Exact immutable DealVersion |
 | EvidenceSnapshot | evidence_cutoff_at, evidence_set_hash, evidence_refs[] | Frozen list of evidence IDs and exact versions/statuses |
 | GateSnapshot | gate_decision_refs[], gate_policy_refs[] | Decisions bound to the same DealVersion |
-| ReportArtifact | report_id, artifact_type=ANALYTICAL_REPORT, template_version, content_hash, storage_ref | Separate PDF artifact |
-| ConclusionArtifact | conclusion_id, artifact_type=ZHAKIN_TEAM_CONCLUSION, template_version, content_hash, storage_ref | Separate PDF artifact |
+| ReportArtifact | report_id, artifact_type=ANALYTICAL_REPORT, analytical_template_version, content_hash, storage_ref | Separate PDF artifact |
+| ConclusionArtifact | conclusion_id, artifact_type=ZHAKIN_TEAM_CONCLUSION, conclusion_template_version, content_hash, storage_ref | Separate PDF artifact |
 | PackageQA | structural, traceability, consistency, render, security, reviewer checks | All required checks must pass before FINAL |
 | IssueEvent | issued_at, issuer, approval_ref, package_revision | Append-only issue record |
 
@@ -73,7 +73,7 @@ The server-generated manifest MUST contain, at minimum:
     "gate_policy_refs": ["policy_test_v1"]
   },
   "standard_version": "ITG-REPORT-001/0.3",
-  "template_version": "itg-report-template/1.0",
+  "template_versions": {\n    "analytical_report": "itg-analytical-report-template/1.0",\n    "written_conclusion": "itg-written-conclusion-template/1.0"\n  },
   "artifacts": [],
   "qa": {
     "structural": "NOT_RUN",
@@ -140,7 +140,7 @@ A package contains two separate, independently identifiable PDF artifacts:
 ### A. PDF Analytical Report
 
 - Full mandatory section structure from ITG-REPORT-001.
-- Report ID, package ID/revision, Deal ID/version, snapshot hash, evidence cut-off and standard/template versions.
+- Report ID, package ID/revision, Deal ID/version, snapshot hash, evidence cut-off and standard version and both artifact-specific template versions.
 - Evidence labels and traceability references throughout.
 - Explicit scope, assumptions, missing evidence, conflicts, risk register, open items and limitations.
 - Confidentiality classification and controlled distribution metadata.
@@ -175,7 +175,7 @@ Idempotency rules:
 - Same idempotency key and same canonical request returns the same draft package resource.
 - Same key with a different canonical payload returns 409 IDEMPOTENCY_CONFLICT.
 - A failed or interrupted render may be retried without duplicating an issued package.
-- A new evidence cut-off, DealVersion, template version or substantive content change requires a new package revision.
+- A new evidence cut-off, DealVersion, either artifact template version or substantive content change requires a new package revision.
 - An issued package cannot be mutated; corrections create a superseding package with a reason and relationship to the prior revision.
 
 ## 8. Failure and fail-closed behavior
