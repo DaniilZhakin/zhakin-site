@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_PATH = ROOT / "docs/international-trading-group/templates/itg-analytical-report-template.html"
+CONCLUSION_PATH = ROOT / "docs/international-trading-group/templates/itg-written-conclusion-template.html"
 STANDARD_PATH = ROOT / "docs/international-trading-group/pdf-analytical-report-standard.md"
 
 
@@ -25,15 +26,18 @@ class ITGReportTemplateTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.html = TEMPLATE_PATH.read_text(encoding="utf-8")
+        cls.conclusion_html = CONCLUSION_PATH.read_text(encoding="utf-8")
         cls.standard = STANDARD_PATH.read_text(encoding="utf-8")
 
     def test_001_html_document_parses_and_declares_russian_mobile_viewport(self):
         parser = TolerantHTMLParser()
-        parser.feed(self.html)
-        parser.close()
-        self.assertIn('<html lang="ru">', self.html)
-        self.assertIn('<meta name="viewport"', self.html)
-        self.assertEqual(parser.errors, [])
+        for document in (self.html, self.conclusion_html):
+            parser = TolerantHTMLParser()
+            parser.feed(document)
+            parser.close()
+            self.assertIn('<html lang="ru">', document)
+            self.assertIn('<meta name="viewport"', document)
+            self.assertEqual(parser.errors, [])
 
     def test_002_all_twenty_mandatory_report_sections_exist_in_order(self):
         headings = re.findall(r"<h2>(.*?)</h2>", self.html, flags=re.I | re.S)
@@ -57,7 +61,7 @@ class ITGReportTemplateTests(unittest.TestCase):
             "15. Реестр документов и доказательств",
             "16. Выводы, расхождения и красные флаги",
             "17. Незакрытые вопросы и условия следующего этапа",
-            "18. Заключение ZHAKIN TEAM",
+            "18. Итоговая аналитическая позиция",
             "19. Источники, допущения и ограничения",
             "20. Приложения",
         ]
@@ -77,26 +81,27 @@ class ITGReportTemplateTests(unittest.TestCase):
         ):
             self.assertIn(label, self.html)
 
-    def test_004_separate_written_conclusion_starts_after_explicit_page_break(self):
-        report_end = self.html.index("<h2>20. Приложения</h2>")
-        page_break = self.html.index('<div class="page-break"></div>', report_end)
-        conclusion = self.html.index("<h1>ОТДЕЛЬНОЕ АНАЛИТИЧЕСКОЕ ЗАКЛЮЧЕНИЕ</h1>")
-        self.assertLess(report_end, page_break)
-        self.assertLess(page_break, conclusion)
-        self.assertIn("ZHAKIN TEAM Written Conclusion", self.html)
+    def test_004_report_and_written_conclusion_are_separate_html_documents(self):
+        self.assertNotIn("ОТДЕЛЬНОЕ АНАЛИТИЧЕСКОЕ ЗАКЛЮЧЕНИЕ", self.html)
+        self.assertIn("ОТДЕЛЬНОЕ АНАЛИТИЧЕСКОЕ ЗАКЛЮЧЕНИЕ", self.conclusion_html)
+        self.assertIn("ZHAKIN TEAM Written Conclusion", self.conclusion_html)
+        self.assertIn("<html lang=\\"ru\\">", self.conclusion_html)
+        self.assertIn("</html>", self.conclusion_html)
 
-    def test_005_a4_print_styles_hide_controls_and_preserve_page_break(self):
-        self.assertRegex(self.html, r"@media\s+print\s*\{")
-        self.assertRegex(self.html, r"@page\s*\{\s*size:A4")
-        self.assertRegex(self.html, r"\.toolbar\s*\{\s*display:none")
-        self.assertRegex(self.html, r"\.page-break\s*\{\s*break-before:page")
-        self.assertIn("window.print()", self.html)
+
+    def test_005_both_documents_have_independent_a4_print_styles(self):
+        for document in (self.html, self.conclusion_html):
+            self.assertRegex(document, r"@media\\s+print\\s*\\{")
+            self.assertRegex(document, r"@page\\s*\\{\\s*size:A4")
+            self.assertRegex(document, r"\\.toolbar\\s*\\{\\s*display:none")
+            self.assertIn("window.print()", document)
+
 
     def test_006_conclusion_statuses_and_scope_limitations_are_explicit(self):
         for status in ("CONTINUE", "HOLD", "DECLINE"):
-            self.assertIn(status, self.html)
-        self.assertIn("Не является юридическим/банковским/регуляторным разрешением", self.html)
-        self.assertIn("Повторная оценка при изменении", self.html)
+            self.assertIn(status, self.conclusion_html)
+        self.assertIn("Не является юридическим/банковским/регуляторным разрешением", self.conclusion_html)
+        self.assertIn("Повторная оценка при изменении", self.conclusion_html)
 
     def test_007_geography_is_assessed_per_transaction_not_as_global_country_rule(self):
         self.assertIn("применительно к конкретной сделке", self.html)
@@ -108,9 +113,10 @@ class ITGReportTemplateTests(unittest.TestCase):
         self.assertIn("automated HTML tests alone do not certify the rendered PDF", self.standard)
 
     def test_009_report_and_conclusion_share_deal_version_and_evidence_cutoff(self):
-        self.assertGreaterEqual(self.html.count("Deal ID / Version"), 2)
+        self.assertIn("Deal ID / Version", self.html)
+        self.assertIn("Deal ID / Version", self.conclusion_html)
         self.assertIn("Дата актуальности доказательств", self.html)
-        self.assertIn("Дата / evidence cut-off", self.html)
+        self.assertIn("Дата / evidence cut-off", self.conclusion_html)
 
 
 if __name__ == "__main__":
