@@ -309,39 +309,11 @@ document.addEventListener('DOMContentLoaded', () => {
       launcher.setAttribute('aria-label', 'Открыть ЖАК');
     };
 
-    let jakModelLoaded = false;
-    const loadJakModel = () => {
-      if (jakModelLoaded) return;
-      const stage = document.getElementById('zhakin-ai-model-stage');
-      if (!stage || !('customElements' in window)) return;
-      const script = document.createElement('script');
-      script.type = 'module';
-      script.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
-      script.onload = () => {
-        const viewer = document.createElement('model-viewer');
-        viewer.setAttribute('src', '/assets/jak/jak-avatar-v0.1.glb');
-        viewer.setAttribute('alt', 'Трёхмерная модель цифрового помощника ЖАК');
-        viewer.setAttribute('camera-orbit', '0deg 72deg 2.8m');
-        viewer.setAttribute('field-of-view', '30deg');
-        viewer.setAttribute('interaction-prompt', 'none');
-        viewer.setAttribute('disable-zoom', '');
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          viewer.setAttribute('auto-rotate', '');
-          viewer.setAttribute('rotation-per-second', '12deg');
-        }
-        stage.replaceChildren(viewer);
-        jakModelLoaded = true;
-      };
-      script.onerror = () => { stage.querySelector('.zhakin-ai-model-fallback').textContent = '3D-ПРЕДПРОСМОТР ВРЕМЕННО НЕДОСТУПЕН'; };
-      document.head.appendChild(script);
-    };
-
     const openAi = () => {
       panel.hidden = false;
       panel.classList.add('is-open');
       launcher.setAttribute('aria-expanded', 'true');
       launcher.setAttribute('aria-label', 'Закрыть ЖАК');
-      loadJakModel();
       loadAiConfig();
       setTimeout(() => input.focus(), 50);
     };
