@@ -73,7 +73,10 @@ The server-generated manifest MUST contain, at minimum:
     "gate_policy_refs": ["policy_test_v1"]
   },
   "standard_version": "ITG-REPORT-001/0.3",
-  "template_versions": {\n    "analytical_report": "itg-analytical-report-template/1.0",\n    "written_conclusion": "itg-written-conclusion-template/1.0"\n  },
+  "template_versions": {
+    "analytical_report": "itg-analytical-report-template/1.0",
+    "written_conclusion": "itg-written-conclusion-template/1.0"
+  },
   "artifacts": [],
   "qa": {
     "structural": "NOT_RUN",
