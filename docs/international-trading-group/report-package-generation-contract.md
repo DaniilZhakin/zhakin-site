@@ -276,9 +276,9 @@ All reads and writes require server-side actor, role, deal-scope and package-sco
 
 ## 12. Current implementation boundary
 
-As of 18 December 2026, this document is a working design artifact only. The repository has a report standard and print-ready HTML template; structural automated template tests are being developed separately. There is no operational report-package API, database, protected evidence vault, automated PDF renderer, immutable package manifest store, approval workflow or production issue service claimed by this contract.
+The contract remains a design artifact for the operational service/API, database, protected evidence vault, immutable manifest store, approval workflow and production issue service. The repository now contains a local/CI draft PDF generator described in Section 14. It is not a production service and does not access live deal data or protected storage.
 
-The current browser Print / Save as PDF route is a manual output path. A generated browser PDF must still undergo actual render inspection and human review before it can be labelled FINAL.
+The generator creates two separate draft PDFs from a caller-supplied frozen manifest and template-version-specific content payload. It validates the manifest, pins supported template versions, escapes content as plain text, enforces shared deal/package/evidence bindings, computes PDF SHA-256 hashes, writes a generated manifest, verifies extractable bindings and A4 page dimensions, and refuses to overwrite an existing output directory. It does not approve or issue a package. Actual visual inspection of pagination, clipping, tables, typography and confidentiality remains a human QA requirement.
 
 **No production data, live transaction, public intake endpoint or external counterparty document is authorized by this design.**
 
@@ -302,3 +302,54 @@ Example:
 python scripts/itg_validate_report_package.py path/to/manifest.json
 python scripts/itg_validate_report_package.py path/to/manifest.json --require-final-ready
 ```
+
+
+## 14. Implemented local/CI draft PDF generator
+
+Repository entry point: `scripts/itg_generate_report_package.py`.
+
+### Dependencies
+
+Install the pinned-range dependencies from the repository root:
+
+```bash
+python -m pip install -r requirements-itg-report-generator.txt
+```
+
+The PDF renderer uses WeasyPrint. Linux environments must also provide Pango/Harfbuzz and fonts; the dedicated GitHub Actions workflow installs the required system packages.
+
+### Create a content payload scaffold
+
+```bash
+python scripts/itg_generate_report_package.py --scaffold /secure/work/itg-content.json
+```
+
+The scaffold is tied to the exact current template filenames and placeholder sequence. Manifest-derived identity fields are marked null and cannot be overridden by the payload. Other fields start as explicit `NOT PROVIDED`; replace them with approved plain-text content or keep the explicit missing-data label. The renderer HTML-escapes all supplied values. Do not put restricted personal, KYC/UBO or banking source data in a repository file.
+
+### Generate a draft package
+
+```bash
+python scripts/itg_generate_report_package.py \
+  --manifest /secure/work/package-manifest.json \
+  --payload /secure/work/itg-content.json \
+  --output-dir /secure/output/itg-package-rev1
+```
+
+The output directory must not already exist. A successful run writes:
+
+- `analytical-report.pdf` — the full analytical report;
+- `zhakin-team-conclusion.pdf` — the separate ZHAKIN TEAM conclusion;
+- `package-manifest.json` — manifest with actual PDF SHA-256 values and output references;
+- `generation-summary.json` — page counts, artifact hashes and explicit `release_issued: false`.
+
+The generated manifest hash is SHA-256 over canonical UTF-8 JSON (sorted keys, compact separators, Unicode preserved, non-finite numbers rejected) with the `manifest_hash` property omitted from the hash input. PDF artifact hashes are SHA-256 over the exact generated PDF bytes. The source manifest and content payload are never modified. If generation fails, the partial output directory is removed; an existing directory is never overwritten.
+
+### Fail-closed boundaries
+
+- Only `DRAFT` and `READY_FOR_REVIEW` manifests can be rendered.
+- The generator supports only `itg-analytical-report-template/1.0` and `itg-written-conclusion-template/1.0`; a different version blocks generation.
+- The same package ID, Deal ID, Deal Version, snapshot hash, evidence-set hash and evidence cut-off are inserted from the manifest into both outputs.
+- PDF page dimensions are checked against A4 and required binding text is extracted and verified.
+- The tool does not verify the truth/authenticity of evidence, recalculate the DealVersion/evidence-set hashes, run sanctions/KYC, decide transaction gates, approve, issue, upload to protected storage or mutate the source manifest.
+- Automated A4 dimension and text checks are not a substitute for visual page-by-page review on desktop and iPhone. Human render, security, traceability and approval gates remain outstanding.
+- Never label these generated drafts FINAL solely because the command completed successfully.
