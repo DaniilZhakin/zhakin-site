@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-18T22:48:29Z",
+  "timestamp": "2026-12-19T02:11:51Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -20,28 +20,19 @@
       "https://xn--80alhhq.xn--p1ai/wallet.html"
     ],
     "noindex_pages": 0,
-    "avg_response_time_ms": 182.2,
-    "max_response_time_ms": 651,
-    "health_score": 99.0,
+    "avg_response_time_ms": 207.3,
+    "max_response_time_ms": 600,
+    "health_score": 100.0,
     "health_grade": "healthy"
   },
-  "health_score": 99.0,
+  "health_score": 100.0,
   "health_grade": "healthy",
   "trend_direction": "stable",
-  "trend_delta": -0.3,
-  "baseline_timestamp": "2026-12-18T18:55:36Z",
-  "warnings": [
-    "page-level change: /publications/future-without-money.html"
-  ],
-  "page_changes": {
-    "/publications/future-without-money.html": [
-      "available: False -> True",
-      "canonical_ok: False -> True"
-    ]
-  },
+  "trend_delta": 0.0,
+  "baseline_timestamp": "2026-12-18T22:48:29Z",
+  "warnings": [],
+  "page_changes": {},
   "critical_pages": [],
-  "warning_pages": [
-    "/publications/future-without-money.html"
-  ],
-  "status": "warning"
+  "warning_pages": [],
+  "status": "ok"
 }
