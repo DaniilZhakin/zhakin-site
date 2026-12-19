@@ -26,11 +26,13 @@
 15. [Deal Intake → Report Integration Map](deal-intake-report-integration-map.md) — каноническая связь Request, Deal, DealVersion, Evidence, Gates, аналитического отчёта и отдельного заключения.
 16. [PDF Analytical Report & ZHAKIN TEAM Conclusion Standard](pdf-analytical-report-standard.md) — обязательные разделы отчёта, доказательные статусы, readiness gates, риски, контроль качества и ограничения.
 17. [Print-ready PDF Analytical Report template](templates/itg-analytical-report-template.html) — самостоятельный пустой HTML-шаблон A4 для отдельного аналитического отчёта.
-18. [Separate ZHAKIN TEAM Written Conclusion template](templates/itg-written-conclusion-template.html) — самостоятельный HTML-шаблон A4 второго PDF-артефакта; [Automated report-template QA](../../tests/test_itg_report_template.py) проверяет оба документа отдельно, но не заменяет ручную проверку экспортированных PDF.
-19. [Report Package Generation & Evidence-Binding Contract](report-package-generation-contract.md) — проектный контракт двух PDF-артефактов, неизменяемого манифеста, фиксации доказательств, версионности, QA и условий выпуска FINAL; сервис не реализован.
+18. [Separate ZHAKIN TEAM Written Conclusion template](templates/itg-written-conclusion-template.html) — самостоятельный HTML-шаблон A4 второго PDF-артефакта; [Automated report-template QA](../../tests/test_itg_report_template.py) проверяет структуру, а [PDF generator](../../scripts/itg_generate_report_package.py) формирует отдельные черновые PDF и проверяет A4-геометрию/текстовые привязки; визуальная проверка остаётся обязательной.
+19. [Report Package Generation & Evidence-Binding Contract](report-package-generation-contract.md) — контракт двух PDF-артефактов, неизменяемого манифеста, фиксации доказательств, версионности, QA и условий выпуска FINAL; production API/хранилище/approval service не реализованы.
 20. [Report Package Manifest JSON Schema](schemas/report-package-manifest.schema.json) — строгий контракт манифеста двух отдельных PDF-артефактов, неизменяемого snapshot/evidence binding, версий шаблонов и QA-статусов.
 21. [Full Trading Deal Card](deal-card-specification.md) и [JSON Schema](schemas/deal-card.schema.json) — единая карточка сделки, её 13 разделов, version binding, Gates A–H, доказательства, экономика, риски и связь с PDF-пакетом; только проектная спецификация.
 22. [Deal Card → Canonical Data Model Crosswalk](deal-card-data-model-crosswalk.md) — соответствие 13 разделов карточки каноническим сущностям ITG-DATA-001, обнаруженные пробелы схемы и условия перехода к реализации.
+
+23. [Draft PDF Package Generator](../../scripts/itg_generate_report_package.py) — WeasyPrint-генератор двух самостоятельных A4 PDF, scaffold контента, манифест с фактическими SHA-256 и защита от перезаписи; [generator tests](../../tests/test_itg_pdf_generator.py), [dependency set](../../requirements-itg-report-generator.txt), [CI workflow](../../.github/workflows/itg-pdf-package-generator.yml).
 
 ## Контрольные правила
 
