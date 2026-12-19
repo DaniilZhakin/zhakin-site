@@ -14,6 +14,15 @@ def validate_package_manifest(manifest, schema):
     artifact_ids = [item["artifact_id"] for item in manifest.get("artifacts", [])]
     if len(artifact_ids) != len(set(artifact_ids)):
         errors.append(ValueError("artifact_id values must be unique within a package"))
+    template_versions = manifest.get("template_versions", {})
+    expected_versions = {
+        "ANALYTICAL_REPORT": template_versions.get("analytical_report"),
+        "ZHAKIN_TEAM_CONCLUSION": template_versions.get("written_conclusion"),
+    }
+    for artifact in manifest.get("artifacts", []):
+        expected = expected_versions.get(artifact.get("artifact_type"))
+        if expected is not None and artifact.get("template_version") != expected:
+            errors.append(ValueError("artifact template_version must match its package-level template binding"))
     return errors
 SCHEMA = ROOT / "docs/international-trading-group/schemas/deal-card.schema.json"
 SPEC = ROOT / "docs/international-trading-group/deal-card-specification.md"
@@ -117,6 +126,12 @@ class ITGDealCardContractTests(unittest.TestCase):
         manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
         manifest["artifacts"][1]["artifact_type"] = "ANALYTICAL_REPORT"
         self.assertTrue(list(Draft202012Validator(self.package_schema).iter_errors(manifest)))
+
+
+    def test_artifact_template_versions_match_package_level_bindings(self):
+        manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
+        manifest["artifacts"][0]["template_version"] = "stale-template/0.9"
+        self.assertTrue(validate_package_manifest(manifest, self.package_schema))
 
     def test_report_package_rejects_duplicate_artifact_ids(self):
         manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
