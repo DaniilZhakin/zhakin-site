@@ -26,6 +26,10 @@ SCHEMA_PATH = ROOT / "docs/international-trading-group/schemas/report-package-ma
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from itg_validate_report_package import validate_manifest  # noqa: E402
 
+SUPPORTED_TEMPLATE_VERSIONS = {
+    "analytical_report": "itg-analytical-report-template/1.0",
+    "written_conclusion": "itg-written-conclusion-template/1.0",
+}
 TEMPLATES = {
     "ANALYTICAL_REPORT": {
         "file": TEMPLATE_ROOT / "itg-analytical-report-template.html",
@@ -210,6 +214,11 @@ def generate(manifest_path: Path, payload_path: Path, output_dir: Path) -> dict[
     payload = load_json(payload_path)
     schema = load_json(SCHEMA_PATH)
     errors = validate_manifest(manifest, schema)
+    for key, supported_version in SUPPORTED_TEMPLATE_VERSIONS.items():
+        if manifest.get("template_versions", {}).get(key) != supported_version:
+            errors.append(
+                f"unsupported {key} template version; generator supports {supported_version}"
+            )
     if errors:
         raise ValueError("manifest validation failed:\n- " + "\n- ".join(errors))
     if manifest["package_status"] not in ("DRAFT", "READY_FOR_REVIEW"):
