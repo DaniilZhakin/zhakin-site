@@ -88,7 +88,11 @@ def validate_manifest(
             if not isinstance(item, dict):
                 continue
             artifact_type = item.get("artifact_type")
-            version_key = EXPECTED_ARTIFACTS.get(artifact_type)
+            version_key = (
+                EXPECTED_ARTIFACTS.get(artifact_type)
+                if isinstance(artifact_type, str)
+                else None
+            )
             if version_key:
                 expected = template_versions.get(version_key)
                 if expected is not None and item.get("template_version") != expected:
