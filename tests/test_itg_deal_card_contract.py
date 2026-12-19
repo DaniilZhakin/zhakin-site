@@ -6,6 +6,15 @@ from jsonschema import Draft202012Validator
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def validate_package_manifest(manifest, schema):
+    """Apply JSON Schema plus cross-item identity invariants."""
+    errors = list(Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER).iter_errors(manifest))
+    artifact_ids = [item["artifact_id"] for item in manifest.get("artifacts", [])]
+    if len(artifact_ids) != len(set(artifact_ids)):
+        errors.append(ValueError("artifact_id values must be unique within a package"))
+    return errors
 SCHEMA = ROOT / "docs/international-trading-group/schemas/deal-card.schema.json"
 SPEC = ROOT / "docs/international-trading-group/deal-card-specification.md"
 CROSSWALK = ROOT / "docs/international-trading-group/deal-card-data-model-crosswalk.md"
@@ -112,8 +121,8 @@ class ITGDealCardContractTests(unittest.TestCase):
     def test_report_package_rejects_duplicate_artifact_ids(self):
         manifest = json.loads(self.package_contract.split("```json", 1)[1].split("```", 1)[0])
         manifest["artifacts"][1]["artifact_id"] = manifest["artifacts"][0]["artifact_id"]
-        # IDs are unique at the package layer; enforce this in the manifest schema.
-        self.assertTrue(list(Draft202012Validator(self.package_schema).iter_errors(manifest)))
+        # JSON Schema cannot express uniqueness of one selected property across array items.
+        self.assertTrue(validate_package_manifest(manifest, self.package_schema))
 
     def test_card_fields_map_to_canonical_data_model(self):
         for token in ("TradeRequest", "Counterparty", "ProductSpecification",
