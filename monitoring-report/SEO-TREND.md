@@ -1,10 +1,10 @@
 # SEO 3.1 — Health & Trend Intelligence
 
-Snapshot: `2026-12-20T13:20:23Z`
+Snapshot: `2026-12-20T18:23:28Z`
 History points: **30**
 Status: **WARNING**
-Health score: **100.0/100 (HEALTHY)**
-Trend: **STABLE** (+0.0)
+Health score: **96.0/100 (HEALTHY)**
+Trend: **DECLINING** (-4.0)
 
 ## Current signals
 
@@ -21,15 +21,16 @@ Trend: **STABLE** (+0.0)
 - `jsonld_recommended_missing_pages`: **[]**
 - `jsonld_optional_missing_pages`: **['https://xn--80alhhq.xn--p1ai/investment-disclaimer.html', 'https://xn--80alhhq.xn--p1ai/legal.html', 'https://xn--80alhhq.xn--p1ai/privacy.html', 'https://xn--80alhhq.xn--p1ai/wallet.html']**
 - `noindex_pages`: **0**
-- `avg_response_time_ms`: **480.1**
-- `max_response_time_ms`: **828**
-- `health_score`: **100.0**
+- `avg_response_time_ms`: **505.7**
+- `max_response_time_ms`: **1700**
+- `health_score`: **96.0**
 - `health_grade`: **healthy**
 
 ## Page-level intelligence
 
-No page-level change detected.
+### `/publications/sanctions-new-generation.html`
+- response_time_ms: 373 -> 1700
 
 ## Anomaly detection
 
-- average response time increased from 195.3ms to 480.1ms
+- page-level change: /publications/sanctions-new-generation.html

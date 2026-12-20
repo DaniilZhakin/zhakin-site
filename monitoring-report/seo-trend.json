@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T13:20:23Z",
+  "timestamp": "2026-12-20T18:23:28Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -20,21 +20,27 @@
       "https://xn--80alhhq.xn--p1ai/wallet.html"
     ],
     "noindex_pages": 0,
-    "avg_response_time_ms": 480.1,
-    "max_response_time_ms": 828,
-    "health_score": 100.0,
+    "avg_response_time_ms": 505.7,
+    "max_response_time_ms": 1700,
+    "health_score": 96.0,
     "health_grade": "healthy"
   },
-  "health_score": 100.0,
+  "health_score": 96.0,
   "health_grade": "healthy",
-  "trend_direction": "stable",
-  "trend_delta": 0.0,
-  "baseline_timestamp": "2026-12-20T12:53:35Z",
+  "trend_direction": "declining",
+  "trend_delta": -4.0,
+  "baseline_timestamp": "2026-12-20T13:20:23Z",
   "warnings": [
-    "average response time increased from 195.3ms to 480.1ms"
+    "page-level change: /publications/sanctions-new-generation.html"
   ],
-  "page_changes": {},
+  "page_changes": {
+    "/publications/sanctions-new-generation.html": [
+      "response_time_ms: 373 -> 1700"
+    ]
+  },
   "critical_pages": [],
-  "warning_pages": [],
+  "warning_pages": [
+    "/publications/sanctions-new-generation.html"
+  ],
   "status": "warning"
 }
