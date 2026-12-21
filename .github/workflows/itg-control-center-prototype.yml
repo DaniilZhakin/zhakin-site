@@ -1,0 +1,26 @@
+name: ITG Control Center Synthetic Prototype Tests
+
+on:
+  pull_request:
+    paths:
+      - 'prototypes/itg-control-center/**'
+      - 'tests/test_itg_control_center_prototype.py'
+      - '.github/workflows/itg-control-center-prototype.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prototype-contract:
+    name: Synthetic prototype static checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate prototype boundary and navigation
+        run: python -m unittest tests/test_itg_control_center_prototype.py -v
