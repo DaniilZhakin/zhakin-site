@@ -266,6 +266,18 @@ document.addEventListener('DOMContentLoaded', () => {
       #zhakin-ai-submit{border:1px solid #d4af37;border-radius:11px;background:#d4af37;color:#071a16;padding:0 12px;font-weight:800;cursor:pointer}
       #zhakin-ai-submit:disabled{opacity:.42;cursor:not-allowed}
       .zhakin-ai-links{padding:0 13px 12px;font-size:11px}.zhakin-ai-links a{color:#d4af37;text-decoration:none}
+      .zhakin-ai-catalog{padding:10px 12px;border-bottom:1px solid rgba(212,175,55,.14)}
+      .zhakin-ai-catalog summary{color:#d4af37;font-size:12px;font-weight:700;cursor:pointer;list-style-position:inside}
+      .zhakin-ai-catalog-body{padding-top:9px}
+      .zhakin-ai-catalog-label{display:block;color:rgba(244,241,232,.62);font-size:10px;line-height:1.4}
+      #zhakin-ai-catalog-search{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:9px 10px;border:1px solid rgba(212,175,55,.28);border-radius:9px;background:#06130f;color:#f4f1e8;font:inherit;font-size:12px}
+      #zhakin-ai-catalog-search:focus{outline:2px solid rgba(212,175,55,.4);outline-offset:1px}
+      #zhakin-ai-catalog-results{display:grid;gap:6px;max-height:28vh;overflow-y:auto;margin-top:8px;overscroll-behavior:contain}
+      .zhakin-ai-catalog-link{display:block;padding:8px 9px;border:1px solid rgba(212,175,55,.14);border-radius:9px;color:#f4f1e8;text-decoration:none;background:rgba(244,241,232,.025)}
+      .zhakin-ai-catalog-link:hover,.zhakin-ai-catalog-link:focus-visible{border-color:rgba(212,175,55,.55);background:rgba(212,175,55,.08);outline:none}
+      .zhakin-ai-catalog-link strong{display:block;font-size:11px;line-height:1.35}
+      .zhakin-ai-catalog-link small{display:block;margin-top:2px;color:rgba(244,241,232,.55);font-size:10px}
+      .zhakin-ai-catalog-note{color:rgba(244,241,232,.58);font-size:10px;line-height:1.4}
       @media(max-width:520px){#zhakin-ai-launcher{right:10px;bottom:max(10px,env(safe-area-inset-bottom));padding:5px 9px 5px 5px}.zhakin-ai-robot{width:28px;height:28px;flex-basis:28px}#zhakin-ai-panel{right:10px;bottom:64px;width:calc(100vw - 20px);max-height:calc(100dvh - 88px);overflow-y:auto}#zhakin-ai-messages{max-height:16vh}.zhakin-ai-directory{max-height:36vh}}
     `;
     document.head.appendChild(style);
@@ -290,6 +302,15 @@ document.addEventListener('DOMContentLoaded', () => {
           <a class="zhakin-ai-destination" href="/#userdie"><span class="zhakin-ai-destination-index">07</span><span><strong>Фонд «УСЕРДИЕ»</strong><small>Гуманитарные и общественные программы</small></span><b aria-hidden="true">→</b></a>
           <a class="zhakin-ai-destination" href="/reception.html"><span class="zhakin-ai-destination-index">08</span><span><strong>Приёмная и контакты</strong><small>Обратиться и связаться</small></span><b aria-hidden="true">→</b></a>
         </nav>
+        <details class="zhakin-ai-catalog" id="zhakin-ai-catalog">
+          <summary>Все страницы сайта</summary>
+          <div class="zhakin-ai-catalog-body">
+            <label class="zhakin-ai-catalog-label" for="zhakin-ai-catalog-search">Найти раздел, проект или публикацию
+              <input id="zhakin-ai-catalog-search" type="search" placeholder="Например: международная торговля" autocomplete="off">
+            </label>
+            <div id="zhakin-ai-catalog-results" role="list" aria-live="polite"><span class="zhakin-ai-catalog-note">Каталог откроется после ввода поискового запроса.</span></div>
+          </div>
+        </details>
         <div id="zhakin-ai-messages" aria-live="polite"><div class="zhakin-ai-msg system">Здравствуйте. Я ЖАК — цифровой помощник Жакин.рф. Помогу найти информацию на сайте и покажу источники.</div></div>
         <form class="zhakin-ai-form" id="zhakin-ai-form">
           <textarea id="zhakin-ai-input" rows="1" placeholder="Задайте вопрос…" aria-label="Вопрос для ЖАК"></textarea>
@@ -336,6 +357,79 @@ document.addEventListener('DOMContentLoaded', () => {
       tip.textContent = guidance.title + ' ' + guidance.hint;
       const directory = document.querySelector('#zhakin-ai-panel .zhakin-ai-directory');
       if (directory) directory.parentNode.insertBefore(tip, directory);
+    }
+
+    // Search the public sitemap-backed index; only same-origin paths are rendered as links.
+    const catalog = document.getElementById('zhakin-ai-catalog');
+    const catalogInput = document.getElementById('zhakin-ai-catalog-search');
+    const catalogResults = document.getElementById('zhakin-ai-catalog-results');
+    let catalogPages = [];
+    let catalogLoaded = false;
+    const renderCatalog = (query = '') => {
+      if (!catalogResults) return;
+      catalogResults.replaceChildren();
+      const normalizedQuery = query.trim().toLocaleLowerCase('ru');
+      if (!normalizedQuery) {
+        const note = document.createElement('span');
+        note.className = 'zhakin-ai-catalog-note';
+        note.textContent = 'Введите название раздела, проекта или публикации.';
+        catalogResults.appendChild(note);
+        return;
+      }
+      const matches = catalogPages.filter(page => {
+        const haystack = [page.title, page.section, page.path].filter(Boolean).join(' ').toLocaleLowerCase('ru');
+        return haystack.includes(normalizedQuery);
+      });
+      if (!matches.length) {
+        const empty = document.createElement('span');
+        empty.className = 'zhakin-ai-catalog-note';
+        empty.textContent = 'Ничего не найдено. Попробуйте изменить запрос.';
+        catalogResults.appendChild(empty);
+        return;
+      }
+      matches.slice(0, 20).forEach(page => {
+        if (typeof page.path !== 'string' || !page.path.startsWith('/')) return;
+        const target = new URL(page.path, window.location.origin);
+        if (target.origin !== window.location.origin) return;
+        const link = document.createElement('a');
+        link.className = 'zhakin-ai-catalog-link';
+        link.href = target.pathname;
+        link.setAttribute('role', 'listitem');
+        if (target.pathname.replace(/\/$/, '') === currentPath) link.setAttribute('aria-current', 'page');
+        const title = document.createElement('strong');
+        title.textContent = page.title || page.path;
+        const section = document.createElement('small');
+        section.textContent = page.section || 'Раздел сайта';
+        link.append(title, section);
+        catalogResults.appendChild(link);
+      });
+      if (matches.length > 20) {
+        const note = document.createElement('span');
+        note.className = 'zhakin-ai-catalog-note';
+        note.textContent = 'Показаны первые 20 из ' + matches.length + ' результатов. Уточните запрос.';
+        catalogResults.appendChild(note);
+      } else {
+        const note = document.createElement('span');
+        note.className = 'zhakin-ai-catalog-note';
+        note.textContent = 'Найдено: ' + matches.length;
+        catalogResults.appendChild(note);
+      }
+    };
+    if (catalog && catalogInput && catalogResults) {
+      catalog.addEventListener('toggle', async () => {
+        if (!catalog.open || catalogLoaded) return;
+        try {
+          const response = await fetch('/data/site-index.json', {cache: 'no-store'});
+          if (!response.ok) throw new Error('catalog');
+          const index = await response.json();
+          catalogPages = Array.isArray(index.pages) ? index.pages : [];
+          catalogLoaded = true;
+          renderCatalog(catalogInput.value);
+        } catch (_) {
+          catalogResults.textContent = 'Каталог временно недоступен. Используйте основные разделы выше.';
+        }
+      });
+      catalogInput.addEventListener('input', () => renderCatalog(catalogInput.value));
     }
 
     const addAiMessage = (text, role='system') => {
