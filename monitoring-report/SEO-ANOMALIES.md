@@ -1,6 +1,6 @@
 # SEO 3.2 — Persistent Anomaly Intelligence
 
-Snapshot: `2026-12-20T11:13:54Z`
+Snapshot: `2026-12-21T13:35:21Z`
 History points: **30**
 Persistent anomalies: **0**
 Transient signals: **0**
