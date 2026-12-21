@@ -76,7 +76,7 @@ class ITGPrototypeTests(unittest.TestCase):
         self.assertEqual(len(self.parser.ids), len(set(self.parser.ids)), "HTML IDs must be unique")
 
     def test_no_real_clearance_or_production_claim(self):
-        for phrase in ("не выполняются", "не содержит backend", "NOT FOR COMMERCIAL OPERATIONS"):
+        for phrase in ("не выполняются", "не имеет backend", "NOT FOR COMMERCIAL OPERATIONS"):
             self.assertIn(phrase, self.html)
         self.assertIn("не результаты проверки", self.html)
         self.assertIn("юридического clearance", self.html)
