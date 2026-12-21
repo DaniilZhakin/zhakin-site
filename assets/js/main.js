@@ -332,7 +332,8 @@ document.addEventListener('DOMContentLoaded', () => {
       launcher.setAttribute('aria-expanded', 'true');
       launcher.setAttribute('aria-label', 'Закрыть ЖАК');
       loadAiConfig();
-      setTimeout(() => input.focus(), 50);
+      // Keep the directory immediately usable on touch devices; do not summon the mobile keyboard on open.
+      setTimeout(() => close.focus(), 50);
     };
 
     // ЖАК всегда стартует закрытым и остаётся в нижнем правом углу.
