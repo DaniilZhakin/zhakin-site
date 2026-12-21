@@ -311,6 +311,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const messages = document.getElementById('zhakin-ai-messages');
     let endpoint = null;
 
+    // Page-aware guidance is local and deterministic; it does not send browsing data to a server.
+    const pageGuidance = [
+      {match: /^\\/international-trading-group(?:\\.html)?\\/?$/, title: 'Вы на странице международной торговли.', hint: 'Можно также посмотреть международную географию и аналитические исследования.'},
+      {match: /^\\/centers(?:\\/|$)/, title: 'Вы в разделе экспертных центров.', hint: 'Здесь доступны аналитический центр и центр предварительной оценки активов.'},
+      {match: /^\\/institutional(?:\\.html)?$/, title: 'Вы в разделе международных инициатив.', hint: 'Посмотрите также экспертные центры и гуманитарные технологические проекты.'},
+      {match: /^\\/publications(?:\\/|\\.html|$)/, title: 'Вы в разделе публикаций.', hint: 'Для тематического поиска воспользуйтесь направлениями аналитического центра.'},
+      {match: /^\\/reception(?:\\.html)?$/, title: 'Вы в приёмной.', hint: 'Здесь можно перейти к контактам и профессиональному профилю.'}
+    ];
+    const currentPath = window.location.pathname;
+    const guidance = pageGuidance.find(item => item.match.test(currentPath));
+    if (guidance) {
+      const tip = document.createElement('div');
+      tip.className = 'zhakin-ai-status zhakin-ai-context-tip';
+      tip.setAttribute('role', 'note');
+      tip.textContent = guidance.title + ' ' + guidance.hint;
+      const directory = document.querySelector('#zhakin-ai-panel .zhakin-ai-directory');
+      if (directory) directory.parentNode.insertBefore(tip, directory);
+    }
+
     const addAiMessage = (text, role='system') => {
       const el = document.createElement('div');
       el.className = 'zhakin-ai-msg ' + role;
