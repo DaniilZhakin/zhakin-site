@@ -26,7 +26,7 @@ It is not the public INTERNATIONAL TRADING GROUP landing page and does not repla
 
 - Every fixture uses TEST-prefixed identifiers and fictional entities.
 - The page carries `noindex,nofollow,noarchive` metadata and an explicit SYNTHETIC DEMO label.
-- No API, network request, cookie, browser storage, authentication, MFA, authorization, evidence vault, or persistence is implemented.
+- No API, network request, cookie, browser storage, authentication, MFA, authorization, evidence vault, or persistence is implemented. The GitHub Pages deployment workflow explicitly skips this file during the site-wide assistant/widget injection step, preserving the prototype's isolated static boundary.
 - A request created in the form exists only in JavaScript memory for the current tab and disappears on reload.
 - No real counterparty, contact, registration number, UBO, bank, transaction, route, contract, shipment or source document may be entered.
 - Demo statuses are not screening results, legal opinions, sanctions decisions, approvals or transaction clearances.

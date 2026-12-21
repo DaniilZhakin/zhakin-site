@@ -81,6 +81,11 @@ class ITGPrototypeTests(unittest.TestCase):
         self.assertIn("не результаты проверки", self.html)
         self.assertIn("юридического clearance", self.html)
 
+    def test_pages_deployment_skips_global_site_scripts(self):
+        deploy = (ROOT / ".github" / "workflows" / "pages-deploy.yml").read_text(encoding="utf-8")
+        self.assertIn("if path.as_posix() == 'prototypes/itg-control-center/index.html':", deploy)
+        self.assertIn("continue", deploy)
+
     def test_request_creation_is_present_but_local(self):
         self.assertEqual(self.parser.forms, 1)
         self.assertIn("addEventListener(\"submit\"", self.html)
