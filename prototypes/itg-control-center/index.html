@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#071a16">
+<title>ITG Control Center — Synthetic Demo | ZHAKIN TEAM</title>
+<style>
+:root{color-scheme:dark;--bg:#071510;--panel:#0d2119;--panel2:#10291f;--line:rgba(212,175,55,.22);--gold:#d4af37;--gold2:#ead9aa;--text:#edf3ee;--muted:#a9bbb1;--green:#7fc49c;--red:#e28a82;--amber:#e7c36e;--radius:15px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,rgba(212,175,55,.07),transparent 28%),var(--bg);color:var(--text);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:24px 16px;background:rgba(5,18,13,.92)}.brand{padding:10px 12px 24px;border-bottom:1px solid var(--line)}.brand strong{display:block;color:var(--gold);letter-spacing:.23em;font-size:1.2rem}.brand span{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.16em;margin-top:7px}.demo{display:inline-flex;margin-top:16px;border:1px solid rgba(231,195,110,.45);border-radius:99px;padding:5px 9px;color:var(--amber);font-size:.68rem;letter-spacing:.12em;font-weight:800}.nav{display:grid;gap:6px;margin-top:22px}.nav button{background:transparent;border:1px solid transparent;color:var(--muted);text-align:left;padding:11px 12px;border-radius:9px}.nav button:hover,.nav button.active{background:var(--panel2);border-color:var(--line);color:var(--gold2)}.side-note{margin:28px 8px 0;color:#82978c;font-size:.74rem;line-height:1.6}.main{min-width:0;padding:25px clamp(16px,3vw,38px) 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}.eyebrow{color:var(--gold);font-size:.72rem;letter-spacing:.17em;font-weight:800}.top h1{font-size:clamp(1.35rem,3vw,2rem);margin:6px 0 0}.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--gold2);font-size:.75rem}.btn{border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.1);color:var(--gold2);padding:10px 14px;border-radius:9px;font-weight:700}.btn:hover{background:rgba(212,175,55,.18)}.btn.primary{background:var(--gold);color:#10180f;border-color:var(--gold)}.btn.ghost{background:transparent}.btn:focus-visible,.nav button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.banner{border:1px solid rgba(231,195,110,.35);background:linear-gradient(100deg,rgba(212,175,55,.1),rgba(212,175,55,.025));border-radius:12px;padding:13px 16px;color:#d8d9c8;line-height:1.5;font-size:.83rem;margin-bottom:22px}.banner strong{color:var(--amber)}.view{display:none}.view.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 17px}.section-head h2{font-size:1.25rem;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:.83rem}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}.card,.kpi{border:1px solid var(--line);background:linear-gradient(145deg,var(--panel),rgba(8,26,18,.9));border-radius:var(--radius);padding:17px}.kpi small{display:block;color:var(--muted);font-size:.76rem}.kpi strong{display:block;font-size:1.75rem;margin:10px 0 4px;color:var(--gold2)}.kpi span{color:#81988b;font-size:.7rem}.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.card h3{margin:0 0 14px;font-size:1rem}.list{display:grid;gap:10px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(212,175,55,.12)}.row:last-child{border:0}.row strong{font-size:.84rem}.row small{display:block;color:var(--muted);font-size:.73rem;margin-top:4px}.status{display:inline-flex;white-space:nowrap;border-radius:99px;padding:5px 8px;font-size:.67rem;font-weight:800;letter-spacing:.04em;border:1px solid currentColor}.status.hold{color:var(--amber)}.status.pass{color:var(--green)}.status.open{color:#a8c6d7}.status.fail{color:var(--red)}.status.neutral{color:#b6c1b9}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:rgba(10,29,21,.72)}table{border-collapse:collapse;width:100%;min-width:690px}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid rgba(212,175,55,.12);font-size:.8rem;vertical-align:middle}th{color:var(--gold2);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;background:rgba(212,175,55,.045)}td{color:#d7e1da}tr:last-child td{border:0}.muted{color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.field{background:#071a13;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 11px;min-height:40px}.field::placeholder{color:#83978c}.toolbar .field{min-width:190px}.empty{padding:30px;text-align:center;color:var(--muted)}.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.detail{padding:13px;border:1px solid rgba(212,175,55,.16);border-radius:10px;background:rgba(4,17,13,.3)}.detail small{display:block;color:var(--muted);font-size:.7rem}.detail strong{display:block;margin-top:7px;font-size:.86rem;overflow-wrap:anywhere}.steps{display:grid;gap:9px}.step{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border:1px solid rgba(212,175,55,.14);border-radius:9px}.step span:first-child{font-size:.82rem}.foot{color:#82978c;font-size:.72rem;line-height:1.6;margin-top:24px}.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:10;align-items:center;justify-content:center;padding:16px}.modal-backdrop.open{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#0c2118;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 80px #0008}.modal-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.modal h2{margin:0;font-size:1.2rem}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.form-grid label{display:grid;gap:6px;color:var(--muted);font-size:.75rem}.form-grid label.full{grid-column:1/-1}.form-grid input,.form-grid select{width:100%}.modal-actions{display:flex;justify-content:flex-end;gap:9px}.close{border:0;background:transparent;color:var(--muted);font-size:1.4rem}.toast{position:fixed;bottom:20px;right:20px;max-width:min(360px,calc(100vw - 40px));background:#173b2a;border:1px solid var(--line);padding:12px 15px;border-radius:10px;color:var(--text);display:none;z-index:20}.toast.show{display:block}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:13px 16px}.brand{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 12px}.brand span{margin:0}.demo{margin:0}.nav{display:flex;overflow:auto;margin-top:12px;padding-bottom:2px}.nav button{white-space:nowrap;padding:9px 11px}.side-note{display:none}.main{padding-top:20px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr 1fr}.main{padding-left:13px;padding-right:13px}.top{align-items:flex-start}.top-actions{width:100%}.form-grid{grid-template-columns:1fr}.form-grid label.full{grid-column:auto}.kpi{padding:14px}.kpi strong{font-size:1.5rem}.banner{font-size:.78rem}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div><strong>ZHAKIN TEAM</strong><span>INTERNATIONAL TRADING GROUP</span></div><span class="demo">SYNTHETIC DEMO</span></div>
+  <nav class="nav" aria-label="Разделы центра">
+    <button class="active" data-view="overview">Обзор</button><button data-view="requests">Запросы</button><button data-view="deals">Сделки</button><button data-view="counterparties">Контрагенты</button><button data-view="products">Товары</button><button data-view="controls">Контроль</button><button data-view="reports">Отчёты</button><button data-view="audit">Журнал</button>
+  </nav>
+  <p class="side-note">Демонстрационный интерфейс. Данные существуют только в памяти открытой вкладки и исчезают после перезагрузки.</p>
+</aside>
+<main class="main">
+  <header class="top"><div><div class="eyebrow">GLOBAL COMMODITIES · FOOD · AGRICULTURE</div><h1 id="page-title">Рабочий обзор</h1></div><div class="top-actions"><span class="pill">СРЕДА: TEST</span><span class="pill">ДОСТУП: DEMO / READ-WRITE</span><button class="btn primary" id="add-request">＋ Новый запрос</button></div></header>
+  <div class="banner"><strong>ТОЛЬКО СИНТЕТИЧЕСКИЕ ДАННЫЕ.</strong> Это UX-прототип, а не защищённая CRM и не действующая торговая система. Не вводите реальные сведения, персональные данные, банковские реквизиты, документы или информацию о контрагентах. Проверки, approvals, санкционные и юридические решения здесь не выполняются.</div>
+
+  <section class="view active" id="view-overview">
+    <div class="section-head"><div><h2>Состояние демонстрационного контура</h2><p>Все записи вымышлены; показатели отражают только локальный набор TEST.</p></div><span class="muted" id="updated-at"></span></div>
+    <div class="kpis">
+      <div class="kpi"><small>Trade Requests</small><strong id="kpi-requests">3</strong><span>Синтетические обращения</span></div>
+      <div class="kpi"><small>Сделки в работе</small><strong id="kpi-deals">2</strong><span>Не являются реальными сделками</span></div>
+      <div class="kpi"><small>Контрольные HOLD</small><strong id="kpi-hold">2</strong><span>Демо-состояния, не clearance</span></div>
+      <div class="kpi"><small>Ожидают действий</small><strong id="kpi-actions">3</strong><span>Пример очереди</span></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Последние запросы</h3><div class="list" id="overview-requests"></div></div>
+      <div class="card"><h3>Контрольные правила</h3><div class="steps">
+        <div class="step"><span>Версия сделки и доказательства</span><b class="status pass">ОБЯЗАТЕЛЬНО</b></div>
+        <div class="step"><span>Неполные данные</span><b class="status hold">HOLD</b></div>
+        <div class="step"><span>Ручное независимое решение</span><b class="status neutral">НЕ РЕАЛИЗОВАНО</b></div>
+        <div class="step"><span>Реальные контрагенты и документы</span><b class="status fail">ЗАПРЕЩЕНО</b></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-requests">
+    <div class="section-head"><div><h2>Реестр Trade Requests</h2><p>Первичные обращения не являются сделками или обязательствами.</p></div><button class="btn primary" id="add-request-2">＋ Добавить запрос</button></div>
+    <div class="toolbar"><input class="field" id="request-search" placeholder="Поиск по TEST ID или товару" aria-label="Поиск запросов"><select class="field" id="request-status" aria-label="Фильтр статуса"><option value="">Все статусы</option><option>RECEIVED</option><option>IN_REVIEW</option><option>HOLD</option></select></div>
+    <div class="table-wrap"><table><thead><tr><th>Request ID</th><th>Направление</th><th>Товар</th><th>Объём</th><th>Статус</th><th>Следующий шаг</th></tr></thead><tbody id="requests-table"></tbody></table></div>
+  </section>
+
+  <section class="view" id="view-deals">
+    <div class="section-head"><div><h2>Сделки и версии</h2><p>Пример связи Deal → DealVersion → Gate Decisions.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Deal ID</th><th>Версия</th><th>Товар</th><th>Маршрут</th><th>Состояние</th><th>Контроль</th></tr></thead><tbody id="deals-table"></tbody></table></div>
+    <div class="card" style="margin-top:14px"><h3>Карточка выбранной демонстрационной сделки</h3><div id="deal-detail" class="detail-grid"></div></div>
+  </section>
+
+  <section class="view" id="view-counterparties">
+    <div class="section-head"><div><h2>Контрагенты</h2><p>Вымышленные организации с зарезервированными доменами .invalid.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Counterparty ID</th><th>Демо-наименование</th><th>Роль</th><th>Юрисдикция</th><th>Состояние записи</th></tr></thead><tbody id="counterparties-table"></tbody></table></div>
+  </section>
+
+  <section class="view" id="view-products">
+    <div class="section-head"><div><h2>Товарный реестр</h2><p>Категории и тестовые спецификации; наличие товара не подтверждается.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Product ID</th><th>Категория</th><th>Спецификация</th><th>Единица</th><th>Статус доказательств</th></tr></thead><tbody id="products-table"></tbody></table></div>
+  </section>
+
+  <section class="view" id="view-controls">
+    <div class="section-head"><div><h2>Контрольные ворота</h2><p>Статусы ниже — фиктивные примеры интерфейса, не результаты проверки.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Deal Version</th><th>Контроль</th><th>Демо-статус</th><th>Примечание</th></tr></thead><tbody id="controls-table"></tbody></table></div>
+    <p class="foot">В настоящей системе решение PASS может появляться только после серверной проверки, подтверждённого полномочия, доказательств и записи в защищённом журнале. Этот прототип таких механизмов не содержит.</p>
+  </section>
+
+  <section class="view" id="view-reports">
+    <div class="section-head"><div><h2>Отчётный пакет</h2><p>Две отдельные сущности с единой привязкой к версии сделки.</p></div></div>
+    <div class="grid2">
+      <div class="card"><h3>01 · ANALYTICAL REPORT</h3><p class="muted">Аналитический отчёт — отдельный документ, содержащий условия, источники, доказательства, риски, допущения и ограничения.</p><span class="status neutral">DEMO TEMPLATE ONLY</span></div>
+      <div class="card"><h3>02 · ZHAKIN TEAM CONCLUSION</h3><p class="muted">Самостоятельное заключение ZHAKIN TEAM. Не подменяет юридическое, санкционное, банковское или регуляторное заключение.</p><span class="status neutral">DEMO TEMPLATE ONLY</span></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Путь к выпуску</h3><div class="steps"><div class="step"><span>Привязка к DealVersion и snapshot hash</span><b class="status pass">КОНТРАКТ</b></div><div class="step"><span>Проверка состава доказательств</span><b class="status hold">НЕ РЕАЛИЗОВАНО</b></div><div class="step"><span>Независимый QA и полномочие на выпуск</span><b class="status hold">НЕ РЕАЛИЗОВАНО</b></div><div class="step"><span>Выпуск и архивирование PDF</span><b class="status neutral">НЕ ДОСТУПНО</b></div></div></div>
+  </section>
+
+  <section class="view" id="view-audit">
+    <div class="section-head"><div><h2>Журнал демонстрационных событий</h2><p>Локальная лента текущей вкладки; не является защищённым audit log.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Время</th><th>Событие</th><th>Объект</th><th>Результат</th></tr></thead><tbody id="audit-table"></tbody></table></div>
+  </section>
+  <p class="foot">INTERNATIONAL TRADING GROUP · UX PROTOTYPE v0.1 · SYNTHETIC DATA ONLY · NOT FOR COMMERCIAL OPERATIONS. Прототип не имеет backend, аутентификации, MFA, разграничения доступа, постоянного хранения, реального screening, юридического clearance или интеграций.</p>
+</main>
+</div>
+
+<div class="modal-backdrop" id="request-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+ <div class="modal"><div class="modal-head"><h2 id="modal-title">Новый синтетический запрос</h2><button class="close" id="modal-close" aria-label="Закрыть">×</button></div>
+ <form id="request-form"><div class="form-grid">
+  <label>Направление<select class="field" name="direction"><option>BUY_REQUEST</option><option>SELL_OFFER</option><option>PARTNERSHIP</option></select></label>
+  <label>Товар<input class="field" name="product" required maxlength="60" placeholder="Например, TEST wheat"></label>
+  <label>Объём (демо)<input class="field" name="quantity" required maxlength="30" placeholder="Например, 500 TEST MT"></label>
+  <label>Юрисдикция (демо)<input class="field" name="jurisdiction" maxlength="40" placeholder="TEST jurisdiction"></label>
+  <label class="full">Следующий шаг<input class="field" name="next" required maxlength="100" placeholder="Запросить недостающие синтетические сведения"></label>
+ </div><div class="modal-actions"><button type="button" class="btn ghost" id="cancel-modal">Отмена</button><button class="btn primary" type="submit">Создать TEST-запрос</button></div></form>
+ </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+const requests=[
+{id:"TEST-REQ-0001",direction:"BUY_REQUEST",product:"TEST milling wheat",quantity:"500 TEST MT",status:"IN_REVIEW",next:"Уточнить спецификацию"},
+{id:"TEST-REQ-0002",direction:"SELL_OFFER",product:"TEST feed barley",quantity:"1,000 TEST MT",status:"HOLD",next:"Недостаточно синтетических доказательств"},
+{id:"TEST-REQ-0003",direction:"BUY_REQUEST",product:"TEST sunflower oil",quantity:"120 TEST MT",status:"RECEIVED",next:"Назначить демо-ответственного"}
+];
+const deals=[
+{id:"TEST-DEAL-0001",version:"TEST-DV-0001-v1",product:"TEST milling wheat",route:"TEST Origin → TEST Destination",state:"IN_REVIEW",control:"HOLD",owner:"TEST user A"},
+{id:"TEST-DEAL-0002",version:"TEST-DV-0002-v2",product:"TEST feed barley",route:"TEST Origin → TEST Destination",state:"ON_HOLD",control:"HOLD",owner:"TEST user B"}
+];
+const counterparties=[
+{id:"TEST-CP-0001",name:"TEST Producer Alpha Ltd",role:"SUPPLIER",jurisdiction:"TEST-JURISDICTION-A",status:"UNVERIFIED"},
+{id:"TEST-CP-0002",name:"TEST Buyer Beta GmbH",role:"BUYER",jurisdiction:"TEST-JURISDICTION-B",status:"PENDING_REVIEW"},
+{id:"TEST-CP-0003",name:"TEST Logistics Gamma SA",role:"LOGISTICS",jurisdiction:"TEST-JURISDICTION-C",status:"UNVERIFIED"}
+];
+const products=[
+{id:"TEST-PRD-0001",name:"TEST milling wheat",spec:"TEST SPEC v1 · illustrative only",unit:"TEST MT",evidence:"NOT ASSESSED"},
+{id:"TEST-PRD-0002",name:"TEST feed barley",spec:"TEST SPEC v1 · illustrative only",unit:"TEST MT",evidence:"NOT ASSESSED"},
+{id:"TEST-PRD-0003",name:"TEST sunflower oil",spec:"TEST SPEC v1 · illustrative only",unit:"TEST MT",evidence:"NOT ASSESSED"}
+];
+const controls=[
+{version:"TEST-DV-0001-v1",gate:"Counterparty identity",status:"HOLD",note:"TEST evidence not supplied"},
+{version:"TEST-DV-0001-v1",gate:"Product / origin",status:"NOT ASSESSED",note:"No verification performed"},
+{version:"TEST-DV-0001-v1",gate:"Route / geography",status:"NOT ASSESSED",note:"No screening performed"},
+{version:"TEST-DV-0001-v1",gate:"Banking / payment",status:"HOLD",note:"No banking data; no real data permitted"},
+{version:"TEST-DV-0002-v2",gate:"Buyer / demand",status:"HOLD",note:"TEST demand evidence missing"},
+{version:"TEST-DV-0002-v2",gate:"Legal / compliance",status:"NOT ASSESSED",note:"Requires qualified human review"}
+];
+let audit=[{time:"DEMO",event:"Прототип открыт",object:"TEST-ENVIRONMENT",result:"LOCAL ONLY"},{time:"DEMO",event:"Загружен синтетический набор",object:"TEST-DATASET-v0.1",result:"NO NETWORK"}];
+let selectedDeal=deals[0].id;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const badge=s=>'<span class="status '+(s==="PASS"?"pass":s==="HOLD"||s==="ON_HOLD"?"hold":s==="FAIL"||s==="EXPIRED"?"fail":s==="RECEIVED"||s==="IN_REVIEW"?"open":"neutral")+'">'+esc(s)+'</span>';
+function render(){
+ $("kpi-requests").textContent=requests.length;$("kpi-deals").textContent=deals.length;$("kpi-hold").textContent=controls.filter(x=>x.status==="HOLD").length;$("kpi-actions").textContent=requests.filter(x=>x.status!=="CLOSED").length;
+ $("updated-at").textContent="Обновлено: "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+ $("overview-requests").innerHTML=requests.slice(-4).reverse().map(x=>'<div class="row"><div><strong>'+esc(x.id)+'</strong><small>'+esc(x.product)+' · '+esc(x.direction)+'</small></div>'+badge(x.status)+'</div>').join("");
+ const q=($("request-search")?.value||"").toLowerCase(),st=$("request-status")?.value||"";
+ $("requests-table").innerHTML=requests.filter(x=>(!q||(x.id+" "+x.product).toLowerCase().includes(q))&&(!st||x.status===st)).map(x=>'<tr><td><strong>'+esc(x.id)+'</strong></td><td>'+esc(x.direction)+'</td><td>'+esc(x.product)+'</td><td>'+esc(x.quantity)+'</td><td>'+badge(x.status)+'</td><td>'+esc(x.next)+'</td></tr>').join("")||'<tr><td colspan="6" class="empty">Нет записей по выбранному фильтру.</td></tr>';
+ $("deals-table").innerHTML=deals.map(x=>'<tr data-deal="'+esc(x.id)+'"><td><strong>'+esc(x.id)+'</strong></td><td>'+esc(x.version)+'</td><td>'+esc(x.product)+'</td><td>'+esc(x.route)+'</td><td>'+badge(x.state)+'</td><td>'+badge(x.control)+'</td></tr>').join("");
+ const d=deals.find(x=>x.id===selectedDeal)||deals[0];
+ $("deal-detail").innerHTML=[["Deal ID",d.id],["Deal Version",d.version],["Товар",d.product],["Маршрут",d.route],["Ответственный",d.owner],["Контроль",d.control]].map(x=>'<div class="detail"><small>'+esc(x[0])+'</small><strong>'+esc(x[1])+'</strong></div>').join("");
+ $("counterparties-table").innerHTML=counterparties.map(x=>'<tr><td>'+esc(x.id)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.role)+'</td><td>'+esc(x.jurisdiction)+'</td><td>'+badge(x.status)+'</td></tr>').join("");
+ $("products-table").innerHTML=products.map(x=>'<tr><td>'+esc(x.id)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.spec)+'</td><td>'+esc(x.unit)+'</td><td>'+badge(x.evidence)+'</td></tr>').join("");
+ $("controls-table").innerHTML=controls.map(x=>'<tr><td>'+esc(x.version)+'</td><td>'+esc(x.gate)+'</td><td>'+badge(x.status)+'</td><td>'+esc(x.note)+'</td></tr>').join("");
+ $("audit-table").innerHTML=audit.slice().reverse().map(x=>'<tr><td>'+esc(x.time)+'</td><td>'+esc(x.event)+'</td><td>'+esc(x.object)+'</td><td>'+esc(x.result)+'</td></tr>').join("");
+}
+const titles={overview:"Рабочий обзор",requests:"Trade Requests",deals:"Сделки и версии",counterparties:"Реестр контрагентов",products:"Товарный реестр",controls:"Контрольные ворота",reports:"Отчётный пакет",audit:"Журнал событий"};
+document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+btn.dataset.view));$("page-title").textContent=titles[btn.dataset.view];}));
+function openModal(){$("request-modal").classList.add("open");$("request-form").querySelector("input").focus()}
+function closeModal(){$("request-modal").classList.remove("open")}
+$("add-request").addEventListener("click",openModal);$("add-request-2").addEventListener("click",openModal);$("modal-close").addEventListener("click",closeModal);$("cancel-modal").addEventListener("click",closeModal);
+$("request-modal").addEventListener("click",e=>{if(e.target===$("request-modal"))closeModal()});
+$("request-form").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);const id="TEST-REQ-"+String(requests.length+1).padStart(4,"0");requests.push({id,direction:f.get("direction"),product:"TEST "+String(f.get("product")).replace(/^TEST\s*/i,""),quantity:String(f.get("quantity")).replace(/\b(?!TEST\b)(\d[\d, .]*)\s*(MT|т|тонн?)?\b/gi,"$1 TEST MT"),status:"RECEIVED",next:String(f.get("next"))});audit.push({time:"DEMO",event:"Создан синтетический Trade Request",object:id,result:"LOCAL ONLY"});e.currentTarget.reset();closeModal();render();showToast("Создан "+id+". Запись существует только в памяти этой вкладки.");});
+$("request-search").addEventListener("input",render);$("request-status").addEventListener("change",render);
+$("deals-table").addEventListener("click",e=>{const row=e.target.closest("[data-deal]");if(row){selectedDeal=row.dataset.deal;render()}});
+function showToast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),4200)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+render();
+})();
+</script>
+</body>
+</html>
