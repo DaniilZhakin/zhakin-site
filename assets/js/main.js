@@ -231,6 +231,13 @@ document.addEventListener('DOMContentLoaded', () => {
       .zhakin-ai-robot .zhakin-ai-antenna:after{width:6px;height:6px;box-shadow:0 0 9px rgba(212,175,55,.8)}
       #zhakin-ai-launcher .zhakin-ai-robot{animation:jak-float 4s ease-in-out infinite}
       @keyframes jak-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+      .zhakin-ai-directory{display:grid;grid-template-columns:1fr;gap:7px;padding:10px 12px 12px;max-height:min(39vh,330px);overflow-y:auto;border-bottom:1px solid rgba(212,175,55,.14);overscroll-behavior:contain}
+      .zhakin-ai-destination{display:grid;grid-template-columns:27px minmax(0,1fr) 16px;align-items:center;gap:9px;padding:9px 10px;border:1px solid rgba(212,175,55,.18);border-radius:11px;background:rgba(244,241,232,.035);color:#f4f1e8;text-decoration:none;transition:background .18s ease,border-color .18s ease}
+      .zhakin-ai-destination:hover,.zhakin-ai-destination:focus-visible{background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.55);outline:none}
+      .zhakin-ai-destination-index{color:#d4af37;font-size:10px;letter-spacing:.08em}
+      .zhakin-ai-destination strong{display:block;font-size:12px;line-height:1.3;font-weight:700}
+      .zhakin-ai-destination small{display:block;margin-top:2px;color:rgba(244,241,232,.58);font-size:10px;line-height:1.35}
+      .zhakin-ai-destination b{color:#d4af37;font-size:16px;font-weight:500}
       .zhakin-ai-model-stage{height:88px;max-width:220px;margin:8px auto 6px;border:1px solid rgba(212,175,55,.25);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#16382d,#071711 72%);position:relative}
       .zhakin-ai-model-stage model-viewer{display:block;width:100%;height:100%;--poster-color:transparent;background:transparent}
       .zhakin-ai-model-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#c9a32c;font-size:12px;letter-spacing:.08em;pointer-events:none}
@@ -257,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
       #zhakin-ai-submit{border:1px solid #d4af37;border-radius:11px;background:#d4af37;color:#071a16;padding:0 12px;font-weight:800;cursor:pointer}
       #zhakin-ai-submit:disabled{opacity:.42;cursor:not-allowed}
       .zhakin-ai-links{padding:0 13px 12px;font-size:11px}.zhakin-ai-links a{color:#d4af37;text-decoration:none}
-      @media(max-width:520px){#zhakin-ai-launcher{right:10px;bottom:max(10px,env(safe-area-inset-bottom));padding:5px 9px 5px 5px}.zhakin-ai-robot{width:28px;height:28px;flex-basis:28px}#zhakin-ai-panel{right:10px;bottom:64px;width:calc(100vw - 20px)}#zhakin-ai-messages{max-height:32vh}}
+      @media(max-width:520px){#zhakin-ai-launcher{right:10px;bottom:max(10px,env(safe-area-inset-bottom));padding:5px 9px 5px 5px}.zhakin-ai-robot{width:28px;height:28px;flex-basis:28px}#zhakin-ai-panel{right:10px;bottom:64px;width:calc(100vw - 20px);max-height:calc(100dvh - 88px);overflow-y:auto}#zhakin-ai-messages{max-height:16vh}.zhakin-ai-directory{max-height:36vh}}
     `;
     document.head.appendChild(style);
 
@@ -270,7 +277,17 @@ document.addEventListener('DOMContentLoaded', () => {
           <button id="zhakin-ai-close" type="button" aria-label="Закрыть">×</button>
         </div>
         <div class="zhakin-ai-model-stage" id="zhakin-ai-model-stage" aria-label="Фирменный образ ЖАКА"><img class="zhakin-ai-stage-avatar" src="/assets/jak/jak-approved-avatar.svg" alt="ЖАК — цифровой помощник Жакин.рф"></div>
-        <div class="zhakin-ai-status" id="zhakin-ai-status">Готов к диалогу. Нажмите на ЖАК, чтобы открыть помощника.</div>
+        <div class="zhakin-ai-status" id="zhakin-ai-status">Я помогу выбрать нужный раздел сайта. Нажмите на направление — и я переведу вас туда.</div>
+        <nav class="zhakin-ai-directory" aria-label="Навигация по разделам сайта">
+          <a class="zhakin-ai-destination" href="/#about"><span class="zhakin-ai-destination-index">01</span><span><strong>Профессиональный профиль</strong><small>О Данииле Жакине и профессиональном пути</small></span><b aria-hidden="true">→</b></a>
+          <a class="zhakin-ai-destination" href="/#international"><span class="zhakin-ai-destination-index">02</span><span><strong>Международная деятельность</strong><small>Сотрудничество и внешнеэкономические проекты</small></span><b aria-hidden="true">→</b></a>
+          <a class="zhakin-ai-destination" href="/international-trading-group.html"><span class="zhakin-ai-destination-index">03</span><span><strong>International Trading Group</strong><small>Международная торговля и commodities</small></span><b aria-hidden="true">→</b></a>
+          <a class="zhakin-ai-destination" href="/centers/"><span class="zhakin-ai-destination-index">04</span><span><strong>Экспертные центры</strong><small>Аналитика, исследования и оценка активов</small></span><b aria-hidden="true">→</b></a>
+          <a class="zhakin-ai-destination" href="/institutional.html"><span class="zhakin-ai-destination-index">05</span><span><strong>Международные инициативы</strong><small>Гуманитарные технологии и институциональные проекты</small></span><b aria-hidden="true">→</b></a>
+          <a class="zhakin-ai-destination" href="/publications.html"><span class="zhakin-ai-destination-index">06</span><span><strong>Публикации</strong><small>Материалы, обзоры и экспертные статьи</small></span><b aria-hidden="true">→</b></a>
+          <a class="zhakin-ai-destination" href="/#userdie"><span class="zhakin-ai-destination-index">07</span><span><strong>Фонд «УСЕРДИЕ»</strong><small>Гуманитарные и общественные программы</small></span><b aria-hidden="true">→</b></a>
+          <a class="zhakin-ai-destination" href="/reception.html"><span class="zhakin-ai-destination-index">08</span><span><strong>Приёмная и контакты</strong><small>Обратиться и связаться</small></span><b aria-hidden="true">→</b></a>
+        </nav>
         <div id="zhakin-ai-messages" aria-live="polite"><div class="zhakin-ai-msg system">Здравствуйте. Я ЖАК — цифровой помощник Жакин.рф. Помогу найти информацию на сайте и покажу источники.</div></div>
         <form class="zhakin-ai-form" id="zhakin-ai-form">
           <textarea id="zhakin-ai-input" rows="1" placeholder="Задайте вопрос…" aria-label="Вопрос для ЖАК"></textarea>
