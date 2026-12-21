@@ -234,6 +234,8 @@ document.addEventListener('DOMContentLoaded', () => {
       .zhakin-ai-directory{display:grid;grid-template-columns:1fr;gap:7px;padding:10px 12px 12px;max-height:min(39vh,330px);overflow-y:auto;border-bottom:1px solid rgba(212,175,55,.14);overscroll-behavior:contain}
       .zhakin-ai-destination{display:grid;grid-template-columns:27px minmax(0,1fr) 16px;align-items:center;gap:9px;padding:9px 10px;border:1px solid rgba(212,175,55,.18);border-radius:11px;background:rgba(244,241,232,.035);color:#f4f1e8;text-decoration:none;transition:background .18s ease,border-color .18s ease}
       .zhakin-ai-destination:hover,.zhakin-ai-destination:focus-visible{background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.55);outline:none}
+      .zhakin-ai-destination[aria-current='page']{background:rgba(212,175,55,.12);border-color:rgba(212,175,55,.62)}
+      .zhakin-ai-destination[aria-current='page'] strong:after{content:' · вы здесь';color:#d4af37;font-size:10px;font-weight:500}
       .zhakin-ai-destination-index{color:#d4af37;font-size:10px;letter-spacing:.08em}
       .zhakin-ai-destination strong{display:block;font-size:12px;line-height:1.3;font-weight:700}
       .zhakin-ai-destination small{display:block;margin-top:2px;color:rgba(244,241,232,.58);font-size:10px;line-height:1.35}
@@ -319,7 +321,13 @@ document.addEventListener('DOMContentLoaded', () => {
       {match: /^\\/publications(?:\\/|\\.html|$)/, title: 'Вы в разделе публикаций.', hint: 'Для тематического поиска воспользуйтесь направлениями аналитического центра.'},
       {match: /^\\/reception(?:\\.html)?$/, title: 'Вы в приёмной.', hint: 'Здесь можно перейти к контактам и профессиональному профилю.'}
     ];
-    const currentPath = window.location.pathname;
+    const currentPath = window.location.pathname.replace(/\\/$/, '') || '/';
+    const destinations = document.querySelectorAll('#zhakin-ai-panel .zhakin-ai-destination');
+    destinations.forEach(link => {
+      const target = new URL(link.href, window.location.origin);
+      const targetPath = target.pathname.replace(/\\/$/, '') || '/';
+      if (targetPath === currentPath && !target.hash) link.setAttribute('aria-current', 'page');
+    });
     const guidance = pageGuidance.find(item => item.match.test(currentPath));
     if (guidance) {
       const tip = document.createElement('div');
