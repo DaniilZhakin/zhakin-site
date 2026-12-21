@@ -336,17 +336,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Page-aware guidance is local and deterministic; it does not send browsing data to a server.
     const pageGuidance = [
-      {match: /^\\/international-trading-group(?:\\.html)?\\/?$/, title: 'Вы на странице международной торговли.', hint: 'Можно также посмотреть международную географию и аналитические исследования.'},
-      {match: /^\\/centers(?:\\/|$)/, title: 'Вы в разделе экспертных центров.', hint: 'Здесь доступны аналитический центр и центр предварительной оценки активов.'},
-      {match: /^\\/institutional(?:\\.html)?$/, title: 'Вы в разделе международных инициатив.', hint: 'Посмотрите также экспертные центры и гуманитарные технологические проекты.'},
-      {match: /^\\/publications(?:\\/|\\.html|$)/, title: 'Вы в разделе публикаций.', hint: 'Для тематического поиска воспользуйтесь направлениями аналитического центра.'},
-      {match: /^\\/reception(?:\\.html)?$/, title: 'Вы в приёмной.', hint: 'Здесь можно перейти к контактам и профессиональному профилю.'}
+      {match: /^\/international-trading-group(?:\.html)?\/?$/, title: 'Вы на странице международной торговли.', hint: 'Можно также посмотреть международную географию и аналитические исследования.'},
+      {match: /^\/centers(?:\/|$)/, title: 'Вы в разделе экспертных центров.', hint: 'Здесь доступны аналитический центр и центр предварительной оценки активов.'},
+      {match: /^\/institutional(?:\.html)?$/, title: 'Вы в разделе международных инициатив.', hint: 'Посмотрите также экспертные центры и гуманитарные технологические проекты.'},
+      {match: /^\/publications(?:\/|\.html|$)/, title: 'Вы в разделе публикаций.', hint: 'Для тематического поиска воспользуйтесь направлениями аналитического центра.'},
+      {match: /^\/reception(?:\.html)?$/, title: 'Вы в приёмной.', hint: 'Здесь можно перейти к контактам и профессиональному профилю.'}
     ];
-    const currentPath = window.location.pathname.replace(/\\/$/, '') || '/';
+    const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
     const destinations = document.querySelectorAll('#zhakin-ai-panel .zhakin-ai-destination');
     destinations.forEach(link => {
       const target = new URL(link.href, window.location.origin);
-      const targetPath = target.pathname.replace(/\\/$/, '') || '/';
+      const targetPath = target.pathname.replace(/\/$/, '') || '/';
       if (targetPath === currentPath && !target.hash) link.setAttribute('aria-current', 'page');
     });
     const guidance = pageGuidance.find(item => item.match.test(currentPath));
