@@ -25,7 +25,7 @@
 14. [Register Lifecycle Alignment](register-lifecycle-alignment.md) — единая модель Product, Counterparty и Trade Request registers, DealVersion и deal-scoped controls.
 15. [Deal Intake → Report Integration Map](deal-intake-report-integration-map.md) — каноническая связь Request, Deal, DealVersion, Evidence, Gates, аналитического отчёта и отдельного заключения.
 16. [PDF Analytical Report & ZHAKIN TEAM Conclusion Standard](pdf-analytical-report-standard.md) — обязательные разделы отчёта, доказательные статусы, readiness gates, риски, контроль качества и ограничения.
-17. [Print-ready PDF report template](templates/itg-analytical-report-template.html) — пустой фирменный HTML-шаблон A4 для заполнения и сохранения в PDF; содержит основной отчёт и отдельное заключение ZHAKIN TEAM.
+17. [Print-ready PDF report template](templates/itg-analytical-report-template.html) — пустой фирменный HTML-шаблон A4 для заполнения и сохранения в PDF; содержит основной отчёт и отдельное заключение ZHAKIN TEAM.\n18. [Deal API & Report Package Contract](deal-api-contract.md) — проектный API-контракт Request → Deal → immutable DealVersion → Evidence/Gates → два отдельных отчётных документа; не реализован.
 
 ## Контрольные правила
 
