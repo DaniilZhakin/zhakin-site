@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21T08:46:48Z",
+  "timestamp": "2026-12-21T08:55:37Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -20,8 +20,8 @@
       "https://xn--80alhhq.xn--p1ai/wallet.html"
     ],
     "noindex_pages": 0,
-    "avg_response_time_ms": 118.7,
-    "max_response_time_ms": 248,
+    "avg_response_time_ms": 420.5,
+    "max_response_time_ms": 951,
     "health_score": 100.0,
     "health_grade": "healthy"
   },
@@ -29,10 +29,12 @@
   "health_grade": "healthy",
   "trend_direction": "stable",
   "trend_delta": 0.0,
-  "baseline_timestamp": "2026-12-21T02:06:33Z",
-  "warnings": [],
+  "baseline_timestamp": "2026-12-21T08:46:48Z",
+  "warnings": [
+    "average response time increased from 118.7ms to 420.5ms"
+  ],
   "page_changes": {},
   "critical_pages": [],
   "warning_pages": [],
-  "status": "ok"
+  "status": "warning"
 }
