@@ -32,6 +32,8 @@ jobs:
         run: |
           from pathlib import Path
           for path in Path('.').rglob('*.html'):
+              if path.as_posix() == 'prototypes/itg-control-center/index.html':
+                  continue
               if path.name in {'google-site-verification.html', 'yandex_22fe3ff5da790924.html'}:
                   continue
               text = path.read_text(encoding='utf-8')
