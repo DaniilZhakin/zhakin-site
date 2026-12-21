@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21T13:35:21Z",
+  "timestamp": "2026-12-21T15:33:36Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -20,27 +20,19 @@
       "https://xn--80alhhq.xn--p1ai/wallet.html"
     ],
     "noindex_pages": 0,
-    "avg_response_time_ms": 173.4,
-    "max_response_time_ms": 1454,
-    "health_score": 99.0,
+    "avg_response_time_ms": 220.0,
+    "max_response_time_ms": 645,
+    "health_score": 100.0,
     "health_grade": "healthy"
   },
-  "health_score": 99.0,
+  "health_score": 100.0,
   "health_grade": "healthy",
   "trend_direction": "stable",
-  "trend_delta": -1.0,
-  "baseline_timestamp": "2026-12-21T10:15:11Z",
-  "warnings": [
-    "page-level change: /publications/platform-economy-infrastructure.html"
-  ],
-  "page_changes": {
-    "/publications/platform-economy-infrastructure.html": [
-      "response_time_ms: 104 -> 1454"
-    ]
-  },
+  "trend_delta": 0.0,
+  "baseline_timestamp": "2026-12-21T13:35:21Z",
+  "warnings": [],
+  "page_changes": {},
   "critical_pages": [],
-  "warning_pages": [
-    "/publications/platform-economy-infrastructure.html"
-  ],
-  "status": "warning"
+  "warning_pages": [],
+  "status": "ok"
 }
