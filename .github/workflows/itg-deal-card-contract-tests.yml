@@ -1,0 +1,37 @@
+name: ITG Deal Card Contract Tests
+
+on:
+  pull_request:
+    branches: [main, 'feat/itg-report-generation-contract-20261218']
+    paths:
+      - 'docs/international-trading-group/deal-card-specification.md'
+      - 'docs/international-trading-group/schemas/deal-card.schema.json'
+      - 'docs/international-trading-group/schemas/report-package-manifest.schema.json'
+      - 'docs/international-trading-group/report-package-generation-contract.md'
+      - 'tests/test_itg_deal_card_contract.py'
+      - 'scripts/itg_validate_report_package.py'
+      - '.github/workflows/itg-deal-card-contract-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: itg-deal-card-contract-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deal-card-contract:
+    name: ITG deal card contract checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install JSON Schema validator
+        run: python -m pip install 'jsonschema>=4.23,<5'
+      - name: Run deal card contract tests
+        run: python -m unittest discover -s tests -p 'test_itg_deal_card_contract.py' -v

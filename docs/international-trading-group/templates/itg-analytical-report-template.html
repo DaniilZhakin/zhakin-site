@@ -14,7 +14,7 @@ button{border:1px solid #c9a84d;background:#c9a84d;color:#10271f;border-radius:6
 h1{font-size:34px;line-height:1.12;color:var(--emerald);margin:12px 0}h2{font-size:20px;color:var(--emerald);border-bottom:2px solid var(--gold);padding-bottom:7px;margin:34px 0 14px;break-after:avoid}
 h3{font-size:15px;color:var(--emerald);margin:20px 0 8px;break-after:avoid}p{margin:7px 0}.sub{font-size:16px;color:var(--muted)}.meta,.field{border:1px solid var(--line);padding:10px 12px;margin:8px 0;min-height:42px}.label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}.placeholder{color:#77857d}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.callout{background:var(--pale);border-left:4px solid var(--gold);padding:14px;margin:14px 0}.status{display:inline-block;border:1px solid var(--gold);padding:7px 12px;margin:4px 5px 4px 0;font-weight:700;color:var(--emerald)}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:var(--pale);color:var(--emerald)}ul,ol{padding-left:22px}li{margin:4px 0}.page-break{break-before:page}.footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
 @media(max-width:700px){.document{margin:0;padding:28px 18px}.grid{grid-template-columns:1fr}.toolbar{position:static}}
-@media print{@page{size:A4;margin:16mm 15mm}body{background:#fff;font-size:10pt}.toolbar{display:none}.document{max-width:none;margin:0;padding:0;box-shadow:none}h1{font-size:26pt}h2{font-size:15pt;margin-top:22pt}h3{font-size:11pt}.field,.meta,.callout,table{break-inside:avoid}.page-break{break-before:page}a{color:inherit;text-decoration:none}}
+@media print{@page{size:A4;margin:16mm 15mm;@bottom-right{content:"Страница " counter(page) " из " counter(pages);font:8pt Arial,Helvetica,sans-serif;color:#58665f}}body{background:#fff;font-size:10pt}.toolbar{display:none}.document{max-width:none;margin:0;padding:0;box-shadow:none}h1{font-size:26pt}h2{font-size:15pt;margin-top:22pt}h3{font-size:11pt}.field,.meta,.callout,table{break-inside:avoid}.page-break{break-before:page}a{color:inherit;text-decoration:none}}
 </style>
 </head>
 <body>
@@ -24,14 +24,25 @@ h3{font-size:15px;color:var(--emerald);margin:20px 0 8px;break-after:avoid}p{mar
 <div class="kicker">Confidential · Analytical review</div>
 <h1>АНАЛИТИЧЕСКИЙ ОТЧЁТ<br>ПО ТОРГОВОЙ СДЕЛКЕ</h1>
 <p class="sub">PDF Analytical Report · Рабочий шаблон ITG-REPORT-001</p>
+<h2>0. Контроль документа</h2>
 <div class="grid">
 <div class="meta"><span class="label">Report ID</span><span class="placeholder">[ITG-RPT-YYYY-NNN]</span></div>
+<div class="meta"><span class="label">Report Package ID / Revision</span><span class="placeholder">[PACKAGE-ID / rN]</span></div>
+<div class="meta"><span class="label">Deal Snapshot SHA-256</span><span class="placeholder">[SHA-256 canonical DealVersion]</span></div>
+<div class="meta"><span class="label">Evidence Set SHA-256</span><span class="placeholder">[SHA-256 frozen evidence manifest]</span></div>
 <div class="meta"><span class="label">Deal ID / Version</span><span class="placeholder">[DEAL-ID / vX]</span></div>
 <div class="meta"><span class="label">Дата выпуска</span><span class="placeholder">[ДД.ММ.ГГГГ]</span></div>
 <div class="meta"><span class="label">Дата актуальности доказательств</span><span class="placeholder">[ДД.ММ.ГГГГ]</span></div>
 <div class="meta"><span class="label">Статус документа</span><span class="placeholder">[DRAFT / FINAL / SUPERSEDED]</span></div>
 <div class="meta"><span class="label">Конфиденциальность</span><span class="placeholder">[CONFIDENTIAL / RESTRICTED]</span></div>
+<div class="meta"><span class="label">Заказчик / инициатор</span><span class="placeholder">[Ссылка на запрос или код клиента]</span></div>
+<div class="meta"><span class="label">Подготовил / проверил</span><span class="placeholder">[Назначенные лица и роли]</span></div>
+<div class="meta"><span class="label">Список распространения</span><span class="placeholder">[Уполномоченные получатели]</span></div>
+<div class="meta"><span class="label">Стандарт / версия</span><span class="placeholder">[ITG-REPORT-001 / vX]</span></div>
 </div>
+<h3>История редакций</h3>
+<table><tr><th>Версия</th><th>Дата</th><th>Автор / reviewer</th><th>Изменение</th><th>Статус</th></tr>
+<tr><td>[0.1]</td><td>[ ]</td><td>[ ]</td><td>[Первичный выпуск / изменение]</td><td>[DRAFT / FINAL / SUPERSEDED]</td></tr></table>
 <div class="callout"><strong>Важно.</strong> Заполняется только на основании согласованного задания и фактически полученных/проверенных материалов. Пустое поле не является положительным результатом проверки. Удалите персональные и банковские данные, не необходимые адресату.</div>
 <h2>1. Резюме для руководства</h2>
 <div class="field"><span class="label">Краткое описание сделки</span>[Стороны, товар, объём, происхождение, направление, маршрут, сроки, коммерческая модель]</div>
@@ -77,26 +88,14 @@ h3{font-size:15px;color:var(--emerald);margin:20px 0 8px;break-after:avoid}p{mar
 <h2>17. Незакрытые вопросы и условия следующего этапа</h2>
 <table><tr><th>Условие / документ</th><th>Критичность</th><th>Ответственный</th><th>Срок / критерий закрытия</th></tr>
 <tr><td>[ ]</td><td>[BLOCKING / FOLLOW-UP]</td><td>[ ]</td><td>[ ]</td></tr></table>
-<h2>18. Заключение ZHAKIN TEAM</h2>
-<div class="field">[Сделка и версия; объём рассмотрения; материалы; ключевые выводы; существенные риски; основания итогового статуса; условия и следующие шаги; вопросы для внешних специалистов.]</div>
+<h2>18. Итоговая аналитическая позиция</h2>
+<div class="field">[Кратко зафиксировать статус CONTINUE / HOLD / DECLINE, его доказательные основания и существенные ограничения. Развёрнутая позиция, условия и дальнейшие действия оформляются отдельным PDF-документом ZHAKIN TEAM Written Conclusion с теми же Deal ID, Deal Version и evidence cut-off.]</div>
 <p><strong>Итоговый статус:</strong> <span class="status">CONTINUE</span><span class="status">HOLD</span><span class="status">DECLINE</span> [Оставить один.]</p>
 <h2>19. Источники, допущения и ограничения</h2>
 <div class="field">[Ссылки/контролируемые ID источников, даты доступа, источники третьих сторон, допущения, неполнота данных, исключения, дата следующего пересмотра.]</div>
 <h2>20. Приложения</h2>
 <div class="field">[Схема сделки, карта маршрута, спецификация, расчётная модель, сценарии, матрица рисков, чек-листы, словарь, редактированные подтверждающие материалы.]</div>
-<div class="footer">ZHAKIN TEAM · INTERNATIONAL TRADING GROUP · ITG-REPORT-001 · [Report ID] · [Version] · Страница [ ] из [ ]</div>
-<div class="page-break"></div>
-<div class="brand">ZHAKIN TEAM · INTERNATIONAL TRADING GROUP</div>
-<h1>ОТДЕЛЬНОЕ АНАЛИТИЧЕСКОЕ ЗАКЛЮЧЕНИЕ</h1>
-<p class="sub">ZHAKIN TEAM Written Conclusion · ITG-REPORT-001</p>
-<div class="grid"><div class="meta"><span class="label">Deal ID / Version</span>[ ]</div><div class="meta"><span class="label">Дата / evidence cut-off</span>[ ]</div></div>
-<h2>1. Предмет и пределы рассмотрения</h2><div class="field">[Цель, объём, стороны, товар, маршрут, что проверено и что исключено.]</div>
-<h2>2. Основные положительные выводы</h2><div class="field">[Кратко, со ссылками на разделы и Evidence ID.]</div>
-<h2>3. Существенные риски и незакрытые вопросы</h2><div class="field">[Критические риски, blockers, условия.]</div>
-<h2>4. Итоговая позиция ZHAKIN TEAM</h2><p><span class="status">CONTINUE</span><span class="status">HOLD</span><span class="status">DECLINE</span></p><div class="field">[Оставить один статус. Обосновать его в привязке к фактам, gates и ограничениям.]</div>
-<h2>5. Условия и дальнейшие действия</h2><div class="field">[Действие — ответственный — срок — критерий закрытия.]</div>
-<h2>6. Ограничения и повторная оценка</h2><div class="field">[Не является юридическим/банковским/регуляторным разрешением или гарантией. Повторная оценка при изменении сторон, UBO, товара, происхождения, маршрута, банков, страховщика, end user/end use, договора или применимого права.]</div>
-<div class="footer">Подготовил: [назначенный автор] · Проверил: [назначенный рецензент] · Утвердил: [только при наличии формальных полномочий] · Дата: [ ]</div>
+<div class="footer">ZHAKIN TEAM · INTERNATIONAL TRADING GROUP · ITG-REPORT-001 · [Report ID] · [Version] · Нумерация страниц формируется PDF-движком автоматически</div>
 </article>
 </body>
 </html>
