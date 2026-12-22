@@ -48,3 +48,33 @@ test('mobile header keeps accessibility controls compact and brand text shrinkab
   assert.match(mobileHeader, /\.brand\s*\{[\s\S]*?min-width:\s*0\s*;/);
   assert.match(mobileHeader, /\.brand-subtitle\s*\{[\s\S]*?overflow-wrap:\s*anywhere\s*;/);
 });
+
+test('mobile analytical publication tables use accessible horizontal scroll regions', () => {
+  const responsiveTablesCss = fs.readFileSync('assets/css/responsive-article-tables.css', 'utf8');
+  assert.ok(responsiveTablesCss.includes('overflow-x:auto'));
+  assert.ok(responsiveTablesCss.includes('.table-scroll:focus-visible'));
+  assert.ok(responsiveTablesCss.includes('width:max-content'));
+  assert.ok(responsiveTablesCss.includes('overflow-wrap:anywhere'));
+});
+
+test('every analytical publication table has exactly one responsive scroll region', () => {
+  const pages = [
+    'publications/ai-markets-valuation.html',
+    'publications/digital-sovereignty-satellite-networks.html',
+    'publications/food-infrastructure.html',
+    'publications/future-without-money.html',
+    'publications/global-dependence-map.html',
+    'publications/global-economy-after-sanctions.html',
+    'publications/machiavelli-to-hobbes-state-security.html',
+    'publications/platform-economy-infrastructure.html',
+    'publications/price-discovery.html',
+    'publications/system-workability.html'
+  ];
+  for (const page of pages) {
+    const html = fs.readFileSync(page, 'utf8');
+    assert.ok(html.includes('responsive-article-tables.css'), page + ': responsive stylesheet is required');
+    const tableCount = html.split('<table').length - 1;
+    const regionCount = html.split('class="table-scroll"').length - 1;
+    assert.equal(regionCount, tableCount, page + ': each table must have exactly one scroll region');
+  }
+});
