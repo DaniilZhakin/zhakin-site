@@ -9,6 +9,7 @@ on:
       - "assets/**"
       - "publications.html"
       - "sitemap.xml"
+      - "data/site-index.json"
       - ".github/workflows/pr-preview-artifact.yml"
   workflow_dispatch:
 
@@ -40,6 +41,7 @@ jobs:
               Path("publications/economy-growth-living-standards.html"),
               Path("publications/future-office-operating-model.html"),
               Path("sitemap.xml"),
+              Path("data/site-index.json"),
               Path("data/analytical-monitoring/observations.json"),
               Path("preview.html"),
           ]
@@ -72,6 +74,7 @@ jobs:
             centers/
             assets/
             data/analytical-monitoring/
+            data/site-index.json
             sitemap.xml
             robots.txt
           if-no-files-found: error
