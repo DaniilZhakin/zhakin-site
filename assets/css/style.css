@@ -286,3 +286,30 @@ p { font-size: calc(18px * var(--zhakin-text-scale)); }
 .humanity-ai-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:10px;background:#030b08}
 .humanity-ai-video-note{margin:9px 4px 2px;color:rgba(244,241,232,.5);font-size:11px;line-height:1.5}
 @media(max-width:760px){.humanity-ai-section{padding:54px 18px 60px}.humanity-ai-inner{grid-template-columns:1fr;gap:22px}.humanity-ai-copy h2{font-size:clamp(27px,8vw,36px)}.humanity-ai-copy p{font-size:15px}.humanity-ai-video-frame{padding:7px;border-radius:13px}}
+
+/* Responsive article tables: keep wide data readable without widening the page. */
+@media(max-width:700px){
+  table{
+    display:block;
+    width:100%;
+    max-width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  table th,
+  table td{
+    white-space:nowrap;
+  }
+  table:focus-visible{
+    outline:2px solid #d4af37;
+    outline-offset:2px;
+  }
+  a,
+  p,
+  li,
+  h1,
+  h2,
+  h3{
+    overflow-wrap:anywhere;
+  }
+}
