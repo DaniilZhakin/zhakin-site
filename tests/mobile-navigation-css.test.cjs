@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const css = fs.readFileSync('assets/css/style.css', 'utf8');
+const responsiveTablesCss = fs.readFileSync('assets/css/responsive-article-tables.css', 'utf8');
 const start = css.indexOf('@media (min-width:701px) and (max-width:1000px)');
 assert.notEqual(start, -1, 'tablet navigation media query must exist');
 const end = css.indexOf('\n}', start);
@@ -32,9 +33,9 @@ test('tablet navigation remains hidden until activated', () => {
 });
 
 test('mobile article tables scroll inside the viewport and preserve column readability', () => {
-  const start = css.lastIndexOf('/* Responsive article tables:');
+  const start = responsiveTablesCss.lastIndexOf('/* Responsive analytical tables:');
   assert.notEqual(start, -1, 'responsive article table rules must exist');
-  const mobileTables = css.slice(start);
+  const mobileTables = responsiveTablesCss.slice(start);
   assert.match(mobileTables, /table\s*\{[\s\S]*?display:\s*block\s*;/);
   assert.match(mobileTables, /width:\s*100%\s*;/);
   assert.match(mobileTables, /max-width:\s*100%\s*;/);
