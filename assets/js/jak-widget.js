@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const style = document.createElement('style');
     style.textContent = `
       #zhakin-ai-widget{position:fixed;inset:0;z-index:9999;pointer-events:none;font-family:inherit}
-      #zhakin-ai-launcher{pointer-events:auto;position:fixed;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;border:1px solid rgba(212,175,55,.55);border-radius:14px;padding:6px 11px 6px 6px;background:#071a15;color:#f4f1e8;box-shadow:0 12px 34px rgba(0,0,0,.32);cursor:pointer;font:800 12px/1 inherit;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+      #zhakin-ai-launcher{pointer-events:auto;position:fixed;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;border:1px solid rgba(212,175,55,.55);border-radius:14px;padding:6px 11px 6px 6px;background:#071a15;color:#f4f1e8;box-shadow:0 12px 34px rgba(0,0,0,.32);cursor:pointer;font:800 12px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
       #zhakin-ai-launcher:hover{border-color:#d4af37;transform:translateY(-2px);box-shadow:0 15px 38px rgba(0,0,0,.38)}
       .zhakin-ai-robot{position:relative;width:31px;height:31px;flex:0 0 31px;border-radius:9px 7px 10px 10px;background:linear-gradient(135deg,#1b302b 0%,#0a1814 68%);border:1px solid rgba(212,175,55,.7);box-shadow:inset -5px 0 0 rgba(0,0,0,.13),inset 0 -5px 0 rgba(0,0,0,.14),0 4px 12px rgba(0,0,0,.28);overflow:visible}
       .zhakin-ai-robot:before{content:"";position:absolute;left:5px;top:7px;width:16px;height:11px;border:1px solid rgba(212,175,55,.78);border-radius:5px 3px 3px 5px;background:#050e0b;box-shadow:inset 0 0 8px rgba(31,199,143,.09)}
@@ -35,7 +35,9 @@ document.addEventListener('DOMContentLoaded', () => {
       .zhakin-ai-model-stage{height:88px;max-width:220px;margin:8px auto 6px;border:1px solid rgba(212,175,55,.25);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#16382d,#071711 72%);position:relative}
       .zhakin-ai-model-stage model-viewer{display:block;width:100%;height:100%;--poster-color:transparent;background:transparent}
       .zhakin-ai-model-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#c9a32c;font-size:12px;letter-spacing:.08em;pointer-events:none}
-      .zhakin-ai-avatar-img{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:contain;filter:drop-shadow(0 4px 7px rgba(0,0,0,.4));animation:jak-float 4s ease-in-out infinite}\n      .zhakin-ai-stage-avatar{display:block;width:100%;height:100%;object-fit:contain;padding:2px;filter:drop-shadow(0 5px 9px rgba(0,0,0,.4))}\n      @media(prefers-reduced-motion:reduce){#zhakin-ai-launcher .zhakin-ai-robot,.zhakin-ai-avatar-img{animation:none}}
+      .zhakin-ai-avatar-img{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:contain;filter:drop-shadow(0 4px 7px rgba(0,0,0,.4));animation:jak-float 4s ease-in-out infinite}
+      .zhakin-ai-stage-avatar{display:block;width:100%;height:100%;object-fit:contain;padding:2px;filter:drop-shadow(0 5px 9px rgba(0,0,0,.4))}
+      @media(prefers-reduced-motion:reduce){#zhakin-ai-launcher .zhakin-ai-robot,.zhakin-ai-avatar-img{animation:none}}
       @media(max-width:480px){#zhakin-ai-launcher{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}.zhakin-ai-robot{width:38px;height:38px;flex-basis:38px}.zhakin-ai-model-stage{height:76px;max-width:190px;margin:6px auto 4px}}
       .zhakin-ai-panel{display:none}
       #zhakin-ai-panel[hidden]{display:none!important}#zhakin-ai-panel{position:fixed;right:18px;bottom:76px;width:min(360px,calc(100vw - 28px));margin:0;pointer-events:auto;border:1px solid rgba(212,175,55,.3);border-radius:18px;background:#081a16;color:#f4f1e8;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}
@@ -125,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const status = document.getElementById('zhakin-ai-status');
     const messages = document.getElementById('zhakin-ai-messages');
     let endpoint = null;
+    let aiConfigPromise = null;
 
     // Page-aware guidance is local and deterministic; it does not send browsing data to a server.
     const pageGuidance = [
@@ -282,18 +285,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const loadAiConfig = async () => {
-      try {
-        const response = await fetch('/data/intelligence-config.json', {cache:'no-store'});
-        if (!response.ok) throw new Error('config');
-        const config = await response.json();
-        endpoint = typeof config.endpoint === 'string' && config.endpoint.trim() ? config.endpoint.trim() : null;
-        status.textContent = endpoint
-          ? 'Контур подключён. Можно задавать вопросы.'
-          : 'Интерфейс готов. Серверный AI пока не подключён; API-ключ не хранится в браузере.';
-        submit.disabled = false;
-      } catch (_) {
-        status.textContent = 'Конфигурация помощника временно недоступна.';
+      if (!aiConfigPromise) {
+        aiConfigPromise = (async () => {
+          try {
+            const response = await fetch('/data/intelligence-config.json', {cache:'no-store'});
+            if (!response.ok) throw new Error('config');
+            const config = await response.json();
+            const candidate = typeof config.endpoint === 'string' ? config.endpoint.trim() : '';
+            let parsedEndpoint = null;
+            if (candidate) {
+              try {
+                const parsed = new URL(candidate, window.location.origin);
+                if ((parsed.protocol === 'https:' || parsed.origin === window.location.origin) && !parsed.username && !parsed.password) {
+                  parsedEndpoint = parsed.href;
+                }
+              } catch (_) {}
+            }
+            endpoint = parsedEndpoint;
+            status.textContent = endpoint
+              ? 'Контур подключён. Можно задавать вопросы.'
+              : 'Интерфейс готов. Серверный AI пока не подключён; API-ключ не хранится в браузере.';
+            submit.disabled = false;
+          } catch (_) {
+            aiConfigPromise = null;
+            status.textContent = 'Конфигурация помощника временно недоступна.';
+          }
+        })();
       }
+      return aiConfigPromise;
     };
 
     form.addEventListener('submit', async event => {
@@ -317,8 +336,16 @@ document.addEventListener('DOMContentLoaded', () => {
           data.sources.forEach(source => {
             if (!source || !source.url) return;
             const link = document.createElement('a');
-            link.href = source.url;
-            link.textContent = source.title || source.url;
+            let safeSourceUrl;
+            try {
+              const parsedSourceUrl = new URL(source.url, window.location.origin);
+              if (!['https:', 'http:'].includes(parsedSourceUrl.protocol) || parsedSourceUrl.username || parsedSourceUrl.password) return;
+              safeSourceUrl = parsedSourceUrl.href;
+            } catch (_) {
+              return;
+            }
+            link.href = safeSourceUrl;
+            link.textContent = source.title || safeSourceUrl;
             link.target = '_blank';
             link.rel = 'noopener';
             const wrap = document.createElement('div');
