@@ -1,10 +1,10 @@
 # SEO 3.1 — Health & Trend Intelligence
 
-Snapshot: `2026-12-22T16:47:03Z`
+Snapshot: `2026-12-22T21:58:23Z`
 History points: **30**
-Status: **OK**
-Health score: **100.0/100 (HEALTHY)**
-Trend: **STABLE** (+0.0)
+Status: **WARNING**
+Health score: **96.0/100 (HEALTHY)**
+Trend: **DECLINING** (-4.0)
 
 ## Current signals
 
@@ -21,15 +21,17 @@ Trend: **STABLE** (+0.0)
 - `jsonld_recommended_missing_pages`: **[]**
 - `jsonld_optional_missing_pages`: **['https://xn--80alhhq.xn--p1ai/investment-disclaimer.html', 'https://xn--80alhhq.xn--p1ai/legal.html', 'https://xn--80alhhq.xn--p1ai/privacy.html', 'https://xn--80alhhq.xn--p1ai/wallet.html']**
 - `noindex_pages`: **0**
-- `avg_response_time_ms`: **152.1**
-- `max_response_time_ms`: **248**
-- `health_score`: **100.0**
+- `avg_response_time_ms`: **549.5**
+- `max_response_time_ms`: **1177**
+- `health_score`: **96.0**
 - `health_grade`: **healthy**
 
 ## Page-level intelligence
 
-No page-level change detected.
+### `/political-analysis.html`
+- response_time_ms: 207 -> 1177
 
 ## Anomaly detection
 
-No regression detected.
+- average response time increased from 152.1ms to 549.5ms
+- page-level change: /political-analysis.html
