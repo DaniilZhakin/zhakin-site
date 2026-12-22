@@ -30,3 +30,40 @@ test('tablet navigation remains hidden until activated', () => {
   assert.match(tablet, /\.main-navigation\s*\{[\s\S]*?display:\s*none\s*;/);
   assert.match(tablet, /\.main-navigation\.active\s*\{\s*display:\s*flex\s*;/);
 });
+
+test('mobile article tables scroll inside the viewport and preserve column readability', () => {
+  const start = css.lastIndexOf('/* Responsive article tables:');
+  assert.notEqual(start, -1, 'responsive article table rules must exist');
+  const mobileTables = css.slice(start);
+  assert.match(mobileTables, /table\s*\{[\s\S]*?display:\s*block\s*;/);
+  assert.match(mobileTables, /width:\s*100%\s*;/);
+  assert.match(mobileTables, /max-width:\s*100%\s*;/);
+  assert.match(mobileTables, /overflow-x:\s*auto\s*;/);
+  assert.match(mobileTables, /-webkit-overflow-scrolling:\s*touch\s*;/);
+  assert.match(mobileTables, /table th,[\s\S]*?white-space:\s*nowrap\s*;/);
+  assert.match(mobileTables, /overflow-wrap:\s*anywhere\s*;/);
+});
+
+test('wide publication tables are keyboard focusable and named', () => {
+  const pages = [
+    'publications/ai-markets-valuation.html',
+    'publications/digital-sovereignty-satellite-networks.html',
+    'publications/food-infrastructure.html',
+    'publications/future-without-money.html',
+    'publications/global-dependence-map.html',
+    'publications/global-economy-after-sanctions.html',
+    'publications/machiavelli-to-hobbes-state-security.html',
+    'publications/platform-economy-infrastructure.html',
+    'publications/price-discovery.html',
+    'publications/system-workability.html'
+  ];
+  for (const page of pages) {
+    const html = fs.readFileSync(page, 'utf8');
+    const tables = [...html.matchAll(/<table\b[^>]*>/gi)].map(match => match[0]);
+    assert.ok(tables.length > 0, page + ' must contain at least one table');
+    for (const table of tables) {
+      assert.match(table, /tabindex="0"/, page + ' table must be keyboard focusable');
+      assert.match(table, /aria-label="/, page + ' table must have an accessible name');
+    }
+  }
+});
