@@ -1,6 +1,6 @@
 # SEO 3.1 — Health & Trend Intelligence
 
-Snapshot: `2026-12-22T14:38:59Z`
+Snapshot: `2026-12-22T16:47:03Z`
 History points: **30**
 Status: **OK**
 Health score: **100.0/100 (HEALTHY)**
@@ -21,8 +21,8 @@ Trend: **STABLE** (+0.0)
 - `jsonld_recommended_missing_pages`: **[]**
 - `jsonld_optional_missing_pages`: **['https://xn--80alhhq.xn--p1ai/investment-disclaimer.html', 'https://xn--80alhhq.xn--p1ai/legal.html', 'https://xn--80alhhq.xn--p1ai/privacy.html', 'https://xn--80alhhq.xn--p1ai/wallet.html']**
 - `noindex_pages`: **0**
-- `avg_response_time_ms`: **201.7**
-- `max_response_time_ms`: **631**
+- `avg_response_time_ms`: **152.1**
+- `max_response_time_ms`: **248**
 - `health_score`: **100.0**
 - `health_grade`: **healthy**
 
