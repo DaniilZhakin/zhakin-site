@@ -48,3 +48,48 @@ test('mobile header keeps accessibility controls compact and brand text shrinkab
   assert.match(mobileHeader, /\.brand\s*\{[\s\S]*?min-width:\s*0\s*;/);
   assert.match(mobileHeader, /\.brand-subtitle\s*\{[\s\S]*?overflow-wrap:\s*anywhere\s*;/);
 });
+
+const walletHtml = fs.readFileSync('wallet.html', 'utf8');
+
+test('ZHAKIN Wallet mobile layout retains responsive and touch-safe controls', () => {
+  assert.match(walletHtml, /@media\s*\(max-width:\s*600px\)/);
+  assert.match(walletHtml, /\.wallet-page\s*\{[^}]*overflow-wrap:\s*anywhere/s);
+  assert.match(walletHtml, /\.wallet-action\s*\{[^}]*min-height:\s*44px/s);
+  assert.match(walletHtml, /wallet-dialog[^}]*max-height:\s*calc\(100dvh/s);
+});
+
+test('ZHAKIN Wallet clearly labels demo balances and disconnected real accounts', () => {
+  assert.match(walletHtml, /Демо-режим\s*·\s*только тестовые данные/);
+  assert.match(walletHtml, /Личный аккаунт, реальный баланс и операции пока не подключены/);
+  assert.match(walletHtml, /Вымышленное значение для демонстрации интерфейса/);
+});
+
+const itgHtml = fs.readFileSync('international-trading-group.html', 'utf8');
+const itgCss = fs.readFileSync('assets/css/itg-commercial-tools.css', 'utf8');
+const itgJs = fs.readFileSync('assets/js/itg-deal-calculator.js', 'utf8');
+const itgPresentation = fs.readFileSync('international-trading-group-presentation.html', 'utf8');
+
+test('INTERNATIONAL TRADING GROUP exposes PDF-ready presentation and calculator from the hero', () => {
+  const heroEnd = itgHtml.indexOf('</section>', itgHtml.indexOf('class="itg-hero"'));
+  const actionsStart = itgHtml.indexOf('class="itg-actions"');
+  assert.ok(heroEnd !== -1 && actionsStart > heroEnd && actionsStart < heroEnd + 500);
+  assert.match(itgHtml, /international-trading-group-presentation\.html/);
+  assert.match(itgHtml, /href="#deal-calculator"/);
+  assert.match(itgHtml, /id="deal-calculator"/);
+  assert.match(itgHtml, /itg-deal-calculator\.js/);
+  assert.match(itgCss, /@media\s*\(max-width:\s*600px\)/);
+});
+
+test('deal calculator calculates locally and does not imply a live quote or FX conversion', () => {
+  assert.match(itgJs, /qty\s*\*\s*price/);
+  assert.match(itgJs, /addEventListener\('input'/);
+  assert.match(itgJs, /Intl\.NumberFormat/);
+  assert.match(itgHtml, /Валюта — единица отображения введённых значений, конвертация не производится/);
+  assert.match(itgHtml, /не является офертой, котировкой/);
+});
+
+test('ITG presentation includes explicit print-to-PDF action and formation-stage disclaimer', () => {
+  assert.match(itgPresentation, /window\.print\(\)/);
+  assert.match(itgPresentation, /Направление находится в стадии формирования/);
+  assert.match(itgPresentation, /@media print/);
+});
