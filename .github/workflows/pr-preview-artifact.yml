@@ -8,6 +8,9 @@ on:
       - "centers/**"
       - "assets/**"
       - "publications.html"
+      - "international-trading-group*.html"
+      - "assets/css/itg-commercial-tools.css"
+      - "assets/js/itg-deal-calculator.js"
       - "sitemap.xml"
       - ".github/workflows/pr-preview-artifact.yml"
   workflow_dispatch:
