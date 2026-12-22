@@ -1,0 +1,26 @@
+/* Responsive analytical tables: contain horizontal scrolling within the data region. */
+@media(max-width:700px){
+  table{
+    display:block;
+    width:100%;
+    max-width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  table th,
+  table td{
+    white-space:nowrap;
+  }
+  table:focus-visible{
+    outline:2px solid #d4af37;
+    outline-offset:2px;
+  }
+  a,
+  p,
+  li,
+  h1,
+  h2,
+  h3{
+    overflow-wrap:anywhere;
+  }
+}
