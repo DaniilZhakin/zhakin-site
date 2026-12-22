@@ -59,6 +59,10 @@ test('mobile analytical publication tables use accessible horizontal scroll regi
 
 test('every analytical publication table has exactly one responsive scroll region', () => {
   const pages = [
+    'publications/ai-infrastructure-economy.html',
+    'publications/ai-infrastructure.html',
+    'publications/ai-parliament.html',
+    'publications/personal-growth-hidden-meanings.html',
     'publications/ai-markets-valuation.html',
     'publications/digital-sovereignty-satellite-networks.html',
     'publications/food-infrastructure.html',
