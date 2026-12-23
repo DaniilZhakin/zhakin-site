@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T21:58:23Z",
+  "timestamp": "2026-12-23T02:21:45Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -20,28 +20,19 @@
       "https://xn--80alhhq.xn--p1ai/wallet.html"
     ],
     "noindex_pages": 0,
-    "avg_response_time_ms": 549.5,
-    "max_response_time_ms": 1177,
-    "health_score": 96.0,
+    "avg_response_time_ms": 214.8,
+    "max_response_time_ms": 513,
+    "health_score": 100.0,
     "health_grade": "healthy"
   },
-  "health_score": 96.0,
+  "health_score": 100.0,
   "health_grade": "healthy",
-  "trend_direction": "declining",
-  "trend_delta": -4.0,
-  "baseline_timestamp": "2026-12-22T16:47:03Z",
-  "warnings": [
-    "average response time increased from 152.1ms to 549.5ms",
-    "page-level change: /political-analysis.html"
-  ],
-  "page_changes": {
-    "/political-analysis.html": [
-      "response_time_ms: 207 -> 1177"
-    ]
-  },
+  "trend_direction": "improving",
+  "trend_delta": 3.0,
+  "baseline_timestamp": "2026-12-22T21:58:23Z",
+  "warnings": [],
+  "page_changes": {},
   "critical_pages": [],
-  "warning_pages": [
-    "/political-analysis.html"
-  ],
-  "status": "warning"
+  "warning_pages": [],
+  "status": "ok"
 }
