@@ -63,12 +63,41 @@
 @media(max-width:800px){.itg-register-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.itg-register-grid,.itg-register-steps{grid-template-columns:1fr}.itg-register-nav a,.itg-register-link{width:100%;text-align:center}}
 </style>
+<link rel="stylesheet" href="/assets/css/itg-commercial-tools.css">
 </head>
 <body>
 <a class="site-skip-link" href="#site-main">Перейти к основному содержимому</a>
 <header class="site-header"><div class="header-container"><a class="brand" href="/"><span class="brand-title">ЖАКИН</span><span class="brand-subtitle">ZHAKIN TEAM</span></a><button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button><nav id="site-navigation" class="main-navigation" aria-label="Основная навигация"><a href="/">Главная</a><a href="/#international">Международная деятельность</a><a href="/international-geography.html">Международная география</a><a href="/projects.html">Проекты</a><a href="/international-trading-group.html" aria-current="page">International Trading Group</a><a href="/publications.html">Публикации</a><a href="/reception.html">Контакты</a></nav></div></header>
 <main id="site-main" class="itg-main" tabindex="-1">
 <section class="itg-hero"><span class="itg-eyebrow">ZHAKIN TEAM · INTERNATIONAL COMMERCE</span><h1>INTERNATIONAL TRADING GROUP</h1><h2>GLOBAL COMMODITIES · FOOD · AGRICULTURE</h2><p>Формируемое международное коммерческое направление ZHAKIN TEAM, ориентированное на развитие экспортно-импортных проектов, торговых партнёрств и поставок сырьевых, аграрных и продовольственных товаров.</p><p>Первое товарное направление — <strong>GRAIN & FOOD TRADE</strong>: зерновые культуры, мукомольная и продовольственная продукция.</p><p class="itg-tagline">От производителя — к международному рынку.</p></section>
+<div class="itg-actions" aria-label="Инструменты INTERNATIONAL TRADING GROUP">
+<a class="itg-action" href="/international-trading-group-presentation.html"><span aria-hidden="true">↓</span> Скачать PDF-презентацию</a>
+<a class="itg-action" href="#deal-calculator"><span aria-hidden="true">▦</span> Рассчитать сделку</a>
+</div>
+<p class="itg-tools-note">Презентация доступна в версии для печати и сохранения в PDF. Калькулятор выполняет предварительную оценку по введённым вами данным.</p>
+<section class="itg-calculator" id="deal-calculator" data-itg-calculator aria-labelledby="itg-calculator-title">
+<h2 id="itg-calculator-title">Предварительный калькулятор сделки</h2>
+<p class="itg-calculator-intro">Введите параметры партии и дополнительные расходы. Расчёт выполняется локально в браузере и не отправляет введённые значения на сервер.</p>
+<div class="itg-calc-grid">
+<label class="itg-calc-field">Объём партии, тонн<input data-calc-input="quantity" data-default-value="1000" type="number" min="0" step="0.01" value="1000" inputmode="decimal"></label>
+<label class="itg-calc-field">Цена закупки за тонну<input data-calc-input="price" data-default-value="250" type="number" min="0" step="0.01" value="250" inputmode="decimal"></label>
+<label class="itg-calc-field">Валюта расчёта<select data-calc-currency><option value="USD">USD · доллар США</option><option value="EUR">EUR · евро</option><option value="RUB">RUB · рубль</option></select></label>
+<label class="itg-calc-field">Внутренняя логистика, всего<input data-calc-input="logistics" data-default-value="0" type="number" min="0" step="0.01" value="0" inputmode="decimal"></label>
+<label class="itg-calc-field">Портовые и терминальные расходы<input data-calc-input="port" data-default-value="0" type="number" min="0" step="0.01" value="0" inputmode="decimal"></label>
+<label class="itg-calc-field">Международный фрахт<input data-calc-input="freight" data-default-value="0" type="number" min="0" step="0.01" value="0" inputmode="decimal"></label>
+<label class="itg-calc-field">Страхование<input data-calc-input="insurance" data-default-value="0" type="number" min="0" step="0.01" value="0" inputmode="decimal"></label>
+<label class="itg-calc-field">Прочие расходы<input data-calc-input="other" data-default-value="0" type="number" min="0" step="0.01" value="0" inputmode="decimal"></label>
+<label class="itg-calc-field">Финансирование, %<input data-calc-input="financing" data-default-value="0" type="number" min="0" step="0.01" value="0" inputmode="decimal"><small>Процент применяется к закупочной стоимости и введённым дополнительным расходам.</small></label>
+</div>
+<div class="itg-calc-results" aria-live="polite">
+<div class="itg-calc-result"><span>Закупочная стоимость</span><strong data-calc-purchase>—</strong></div>
+<div class="itg-calc-result"><span>Дополнительные расходы</span><strong data-calc-extras>—</strong></div>
+<div class="itg-calc-result"><span>Ориентировочная стоимость партии</span><strong data-calc-total>—</strong></div>
+<div class="itg-calc-result"><span>Ориентировочная стоимость на тонну</span><strong data-calc-unit>—</strong></div>
+</div>
+<button class="itg-calc-reset" type="button" data-calc-reset>Сбросить параметры</button>
+<p class="itg-calc-disclaimer">Расчёт справочный: не является офертой, котировкой, подтверждением наличия товара или стоимости перевозки. Не включает налоги, таможенные платежи, потери, курсовые разницы и иные расходы, если они не внесены пользователем. Валюта — единица отображения введённых значений, конвертация не производится. Перед сделкой требуется проверка актуальных ставок, Incoterms®, документов, контрагентов и применимых ограничений.</p>
+</section>
 
 <section class="itg-section"><h2>01. Концепция и задачи</h2><p>INTERNATIONAL TRADING GROUP формируется как самостоятельное коммерческое направление внутри экосистемы ZHAKIN TEAM. Его задача — выстраивать проверяемые торговые цепочки между производителями, экспортёрами, импортёрами, переработчиками и логистическими партнёрами.</p><p>Работа строится не на простом сопоставлении заявок продавца и покупателя, а на комплексной проверке спроса, происхождения и характеристик товара, полномочий контрагентов, логистической реализуемости, расчётной модели и договорных обязательств.</p><div class="itg-grid"><article class="itg-card"><h3>Торговая координация</h3><p>Сбор и проверка коммерческих запросов, поиск поставщиков, сопоставление спецификаций и подготовка предложений.</p></article><article class="itg-card"><h3>Партнёрская инфраструктура</h3><p>Развитие связей с производителями, экспортёрами, переработчиками, транспортными и финансовыми организациями.</p></article></div></section>
 
@@ -223,4 +252,5 @@
 </main>
 <footer class="site-footer"><div class="footer-container"><p>© 2026 ZHAKIN TEAM · INTERNATIONAL TRADING GROUP</p><p><a href="/privacy.html">Политика конфиденциальности</a> · <a href="/legal.html">Правовая информация</a> · <a href="/reception.html">Официальная приёмная</a></p></div></footer>
 <script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/itg-deal-calculator.js" defer></script>
 </body></html>

@@ -48,3 +48,103 @@ test('mobile header keeps accessibility controls compact and brand text shrinkab
   assert.match(mobileHeader, /\.brand\s*\{[\s\S]*?min-width:\s*0\s*;/);
   assert.match(mobileHeader, /\.brand-subtitle\s*\{[\s\S]*?overflow-wrap:\s*anywhere\s*;/);
 });
+
+const walletHtml = fs.readFileSync('wallet.html', 'utf8');
+
+test('ZHAKIN Wallet mobile layout retains responsive and touch-safe controls', () => {
+  assert.match(walletHtml, /@media\s*\(max-width:\s*600px\)/);
+  assert.match(walletHtml, /\.wallet-page\s*\{[^}]*overflow-wrap:\s*anywhere/s);
+  assert.match(walletHtml, /\.wallet-action\s*\{[^}]*min-height:\s*44px/s);
+  assert.match(walletHtml, /wallet-dialog[^}]*max-height:\s*calc\(100dvh/s);
+});
+
+test('ZHAKIN Wallet clearly labels demo balances and disconnected real accounts', () => {
+  assert.match(walletHtml, /Демо-режим\s*·\s*только тестовые данные/);
+  assert.match(walletHtml, /Личный аккаунт, реальный баланс и операции пока не подключены/);
+  assert.match(walletHtml, /Вымышленное значение для демонстрации интерфейса/);
+});
+
+const itgHtml = fs.readFileSync('international-trading-group.html', 'utf8');
+const itgCss = fs.readFileSync('assets/css/itg-commercial-tools.css', 'utf8');
+const itgJs = fs.readFileSync('assets/js/itg-deal-calculator.js', 'utf8');
+const itgPresentation = fs.readFileSync('international-trading-group-presentation.html', 'utf8');
+
+test('INTERNATIONAL TRADING GROUP exposes PDF-ready presentation and calculator from the hero', () => {
+  const heroEnd = itgHtml.indexOf('</section>', itgHtml.indexOf('class="itg-hero"'));
+  const actionsStart = itgHtml.indexOf('class="itg-actions"');
+  assert.ok(heroEnd !== -1 && actionsStart > heroEnd && actionsStart < heroEnd + 500);
+  assert.match(itgHtml, /international-trading-group-presentation\.html/);
+  assert.match(itgHtml, /href="#deal-calculator"/);
+  assert.match(itgHtml, /id="deal-calculator"/);
+  assert.match(itgHtml, /itg-deal-calculator\.js/);
+  assert.match(itgCss, /@media\s*\(max-width:\s*600px\)/);
+});
+
+test('deal calculator calculates locally and does not imply a live quote or FX conversion', () => {
+  assert.match(itgJs, /qty\s*\*\s*price/);
+  assert.match(itgJs, /addEventListener\('input'/);
+  assert.match(itgJs, /Intl\.NumberFormat/);
+  assert.match(itgHtml, /Валюта — единица отображения введённых значений, конвертация не производится/);
+  assert.match(itgHtml, /не является офертой, котировкой/);
+});
+
+test('ITG presentation includes explicit print-to-PDF action and formation-stage disclaimer', () => {
+  assert.match(itgPresentation, /window\.print\(\)/);
+  assert.match(itgPresentation, /Направление находится в стадии формирования/);
+  assert.match(itgPresentation, /@media print/);
+});
+
+
+// Exercise calculator behaviour without a browser or network.
+const vm = require('node:vm');
+function calculatorFixture() {
+  const values = { quantity: '1000', price: '250', logistics: '1000', port: '500',
+    freight: '2000', insurance: '100', other: '400', financing: '2' };
+  const makeElement = (value = '') => ({
+    value, textContent: '', dataset: {}, handlers: {},
+    addEventListener(type, fn) { this.handlers[type] = fn; },
+    emit(type) { this.handlers[type]?.(); }
+  });
+  const inputs = Object.fromEntries(Object.entries(values).map(([key, value]) => {
+    const el = makeElement(value);
+    el.dataset.defaultValue = key === 'quantity' ? '1000' : key === 'price' ? '250' : '0';
+    return [key, el];
+  }));
+  const currency = makeElement('USD'), reset = makeElement();
+  const outputs = Object.fromEntries(['purchase','extras','total','unit'].map(k => [k, makeElement()]));
+  const root = {
+    querySelectorAll: () => Object.values(inputs),
+    querySelector(selector) {
+      if (selector === '[data-calc-currency]') return currency;
+      if (selector === '[data-calc-reset]') return reset;
+      const input = selector.match(/^\[data-calc-input="([^"]+)"\]$/);
+      if (input) return inputs[input[1]];
+      const output = selector.match(/^\[data-calc-(purchase|extras|total|unit)\]$/);
+      return output ? outputs[output[1]] : null;
+    }
+  };
+  vm.runInNewContext(itgJs, { document: { querySelector: () => root }, Intl });
+  return { inputs, currency, reset, outputs };
+}
+
+test('ITG calculator includes financing on purchase and all entered expenses', () => {
+  const { outputs } = calculatorFixture();
+  assert.equal(outputs.purchase.textContent, '250\u00a0000,00 USD');
+  assert.equal(outputs.extras.textContent, '9\u00a0080,00 USD');
+  assert.equal(outputs.total.textContent, '259\u00a0080,00 USD');
+  assert.equal(outputs.unit.textContent, '259,08 USD');
+});
+
+test('ITG calculator updates inputs, currency label, zero quantity and reset', () => {
+  const { inputs, currency, reset, outputs } = calculatorFixture();
+  inputs.quantity.value = '0'; inputs.quantity.emit('input');
+  assert.equal(outputs.unit.textContent, '—');
+  currency.value = 'EUR'; currency.emit('change');
+  assert.match(outputs.total.textContent, / EUR$/);
+  inputs.price.value = '-10'; inputs.price.emit('input');
+  assert.equal(outputs.purchase.textContent, '0,00 EUR');
+  reset.emit('click');
+  assert.equal(currency.value, 'USD');
+  assert.equal(outputs.total.textContent, '250\u00a0000,00 USD');
+  assert.equal(outputs.unit.textContent, '250,00 USD');
+});
