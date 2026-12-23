@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T14:38:22Z",
+  "timestamp": "2026-12-23T12:10:22Z",
   "site": "https://xn--80alhhq.xn--p1ai",
   "recovery_state": "stable",
   "verification_state": "stable",
@@ -8,13 +8,13 @@
     {
       "name": "robots.txt",
       "ok": true,
-      "response_time_ms": 519,
+      "response_time_ms": 461,
       "error": ""
     },
     {
       "name": "sitemap.xml",
       "ok": true,
-      "response_time_ms": 138,
+      "response_time_ms": 426,
       "url_count": 68,
       "error": ""
     },
