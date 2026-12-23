@@ -1,10 +1,10 @@
 # SEO 3.1 — Health & Trend Intelligence
 
-Snapshot: `2026-12-23T12:43:43Z`
+Snapshot: `2026-12-23T13:55:40Z`
 History points: **30**
-Status: **OK**
-Health score: **100.0/100 (HEALTHY)**
-Trend: **STABLE** (+0.0)
+Status: **WARNING**
+Health score: **99.0/100 (HEALTHY)**
+Trend: **STABLE** (-1.0)
 
 ## Current signals
 
@@ -21,15 +21,16 @@ Trend: **STABLE** (+0.0)
 - `jsonld_recommended_missing_pages`: **[]**
 - `jsonld_optional_missing_pages`: **['https://xn--80alhhq.xn--p1ai/investment-disclaimer.html', 'https://xn--80alhhq.xn--p1ai/legal.html', 'https://xn--80alhhq.xn--p1ai/privacy.html', 'https://xn--80alhhq.xn--p1ai/wallet.html']**
 - `noindex_pages`: **0**
-- `avg_response_time_ms`: **247.9**
-- `max_response_time_ms`: **623**
-- `health_score`: **100.0**
+- `avg_response_time_ms`: **240.3**
+- `max_response_time_ms`: **1025**
+- `health_score`: **99.0**
 - `health_grade`: **healthy**
 
 ## Page-level intelligence
 
-No page-level change detected.
+### `/publications/personal-growth-hidden-meanings.html`
+- response_time_ms: 169 -> 1025
 
 ## Anomaly detection
 
-No regression detected.
+- page-level change: /publications/personal-growth-hidden-meanings.html
