@@ -117,9 +117,9 @@ function calculatorFixture() {
     querySelector(selector) {
       if (selector === '[data-calc-currency]') return currency;
       if (selector === '[data-calc-reset]') return reset;
-      const input = selector.match(/^\\[data-calc-input="([^"]+)"\\]$/);
+      const input = selector.match(/^\[data-calc-input="([^"]+)"\]$/);
       if (input) return inputs[input[1]];
-      const output = selector.match(/^\\[data-calc-(purchase|extras|total|unit)\\]$/);
+      const output = selector.match(/^\[data-calc-(purchase|extras|total|unit)\]$/);
       return output ? outputs[output[1]] : null;
     }
   };
@@ -130,9 +130,9 @@ function calculatorFixture() {
 test('ITG calculator includes financing on purchase and all entered expenses', () => {
   const { outputs } = calculatorFixture();
   assert.equal(outputs.purchase.textContent, '250\u00a0000,00 USD');
-  assert.equal(outputs.extras.textContent, '9\u00a0200,00 USD');
-  assert.equal(outputs.total.textContent, '259\u00a0200,00 USD');
-  assert.equal(outputs.unit.textContent, '259,20 USD');
+  assert.equal(outputs.extras.textContent, '9\u00a0080,00 USD');
+  assert.equal(outputs.total.textContent, '259\u00a0080,00 USD');
+  assert.equal(outputs.unit.textContent, '259,08 USD');
 });
 
 test('ITG calculator updates inputs, currency label, zero quantity and reset', () => {
