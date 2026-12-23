@@ -148,3 +148,22 @@ test('ITG calculator updates inputs, currency label, zero quantity and reset', (
   assert.equal(outputs.total.textContent, '250\u00a0000,00 USD');
   assert.equal(outputs.unit.textContent, '250,00 USD');
 });
+
+
+test('analytical publication tables use accessible horizontal scroll regions on mobile', () => {
+  const css = fs.readFileSync('assets/css/responsive-article-tables.css', 'utf8');
+  assert.match(css, /overflow-x:\s*auto/);
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /overscroll-behavior-x:\s*contain/);
+  const pages = ["publications/ai-infrastructure-economy.html","publications/ai-infrastructure.html","publications/ai-parliament.html","publications/personal-growth-hidden-meanings.html","publications/ai-markets-valuation.html","publications/digital-sovereignty-satellite-networks.html","publications/food-infrastructure.html","publications/future-without-money.html","publications/global-dependence-map.html","publications/global-economy-after-sanctions.html","publications/machiavelli-to-hobbes-state-security.html","publications/platform-economy-infrastructure.html","publications/price-discovery.html","publications/system-workability.html"];
+  let totalTables = 0;
+  for (const page of pages) {
+    const html = fs.readFileSync(page, 'utf8');
+    assert.ok(html.includes('responsive-article-tables.css'), page + ': stylesheet is required');
+    const tableCount = (html.match(/<table\b/g) || []).length;
+    const regionCount = (html.match(/class="table-scroll"/g) || []).length;
+    assert.equal(regionCount, tableCount, page + ': each table needs exactly one scroll region');
+    totalTables += tableCount;
+  }
+  assert.equal(totalTables, 13);
+});
