@@ -26,5 +26,6 @@
   <script>
   (async()=>{const root=document.getElementById('profiles');try{const r=await fetch('/data/profiles.json',{cache:'no-store'});if(!r.ok)throw new Error('registry request failed');const d=await r.json();root.innerHTML=d.profiles.map(p=>'<article class="hero-card"><h3>'+p.name+'</h3><p><strong>Тип:</strong> '+p.type+'</p><p>'+p.role_summary+'</p><p><a href="'+p.canonical_url+'">Канонический источник →</a></p></article>').join('')}catch(e){root.innerHTML='<p>Реестр профилей временно недоступен.</p>'}})();
   </script>
+<script src="/assets/js/jak-widget.js" defer></script>
 </body>
 </html>
