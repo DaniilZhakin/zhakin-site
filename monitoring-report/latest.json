@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-23T13:55:40Z",
+  "timestamp": "2026-12-23T14:22:34Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -20,27 +20,19 @@
       "https://xn--80alhhq.xn--p1ai/wallet.html"
     ],
     "noindex_pages": 0,
-    "avg_response_time_ms": 240.3,
-    "max_response_time_ms": 1025,
-    "health_score": 99.0,
+    "avg_response_time_ms": 224.1,
+    "max_response_time_ms": 564,
+    "health_score": 100.0,
     "health_grade": "healthy"
   },
-  "health_score": 99.0,
+  "health_score": 100.0,
   "health_grade": "healthy",
   "trend_direction": "stable",
-  "trend_delta": -1.0,
-  "baseline_timestamp": "2026-12-23T12:43:43Z",
-  "warnings": [
-    "page-level change: /publications/personal-growth-hidden-meanings.html"
-  ],
-  "page_changes": {
-    "/publications/personal-growth-hidden-meanings.html": [
-      "response_time_ms: 169 -> 1025"
-    ]
-  },
+  "trend_delta": 0.0,
+  "baseline_timestamp": "2026-12-23T13:55:40Z",
+  "warnings": [],
+  "page_changes": {},
   "critical_pages": [],
-  "warning_pages": [
-    "/publications/personal-growth-hidden-meanings.html"
-  ],
-  "status": "warning"
+  "warning_pages": [],
+  "status": "ok"
 }
