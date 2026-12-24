@@ -46,6 +46,7 @@ jobs:
           sys.path.insert(0, '.')
           from intelligence.seo_schema_policy import classify_jsonld_routes, is_jsonld_recommended, is_jsonld_regression
           from intelligence.seo_health import calculate_health
+          from intelligence.seo_page_probe import confirm_page_probe
 
           site = 'https://xn--80alhhq.xn--p1ai'
           core_pages = [
@@ -61,6 +62,38 @@ jobs:
               raw_headers = p.stdout
               body = Path('/tmp/seo-body').read_text(encoding='utf-8', errors='replace')
               return raw_headers, body, elapsed, ''
+
+          def fetch_page(url):
+              started = time.monotonic()
+              p = subprocess.run(
+                  ['curl', '-L', '--silent', '--show-error', '--max-time', '20',
+                   '-D', '-', '-o', '/tmp/seo-page-body', '-w', '\n__SEO_HTTP_STATUS__:%{http_code}', url],
+                  text=True, capture_output=True
+              )
+              elapsed = round((time.monotonic() - started) * 1000)
+              marker = '__SEO_HTTP_STATUS__:'
+              headers, status_text = (p.stdout.rsplit(marker, 1) if marker in p.stdout else (p.stdout, '0'))
+              try:
+                  status_code = int(status_text.strip())
+              except ValueError:
+                  status_code = 0
+              body_path = Path('/tmp/seo-page-body')
+              body = body_path.read_text(encoding='utf-8', errors='replace') if body_path.exists() else ''
+              canonical = re.findall(
+                  r'<link\b(?=[^>]*\brel=["\']canonical["\'])(?=[^>]*\bhref=["\']([^"\']+))[^>]*>',
+                  body, flags=re.I
+              )
+              available = 200 <= status_code < 300 and bool(body)
+              canonical_ok = bool(canonical and canonical[0].rstrip('/') == url.rstrip('/')) if available else False
+              return {
+                  'available': available,
+                  'canonical_ok': canonical_ok,
+                  'response_time_ms': elapsed,
+                  'http_status': status_code,
+                  'probe_error': p.stderr.strip() or None,
+                  'headers': headers,
+                  'html': body,
+              }
 
           def page_diff(path, previous_page, current_page):
               changes = []
@@ -100,14 +133,19 @@ jobs:
 
           for path in required:
               url = urljoin(site, path)
-              headers, html, elapsed, err = fetch(url)
-              canonical = re.findall(r'<link\b(?=[^>]*\brel=["\']canonical["\'])(?=[^>]*\bhref=["\']([^"\']+))[^>]*>', html, flags=re.I)
+              probe = confirm_page_probe(lambda: fetch_page(url), attempts=3, delay_seconds=2)
+              headers = probe.pop('headers', '')
+              html = probe.pop('html', '')
               header_noindex = bool(re.search(r'^X-Robots-Tag:\s*.*noindex', headers, flags=re.I|re.M))
               html_noindex = bool(re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', html, flags=re.I))
               snapshot['pages'][path] = {
-                  'available': bool(html),
-                  'response_time_ms': elapsed,
-                  'canonical_ok': bool(canonical and canonical[0].rstrip('/') == url.rstrip('/')),
+                  'available': probe['available'],
+                  'response_time_ms': probe['response_time_ms'],
+                  'canonical_ok': probe['canonical_ok'],
+                  'http_status': probe['http_status'],
+                  'probe_attempts': probe['probe_attempts'],
+                  'probe_history': probe['probe_history'],
+                  'probe_error': probe.get('probe_error'),
                   'noindex': header_noindex or html_noindex,
                   'x_robots_tag': header_noindex,
                   'jsonld': bool(re.search(r'application/ld\+json', html, flags=re.I)),

@@ -10,6 +10,8 @@ on:
       - 'intelligence/seo_schema_policy.py'
       - 'intelligence/seo_health.py'
       - 'tests/test_seo_schema_policy.py'
+      - 'intelligence/seo_page_probe.py'
+      - 'tests/test_seo_page_probe.py'
       - '.github/workflows/seo-trend-intelligence.yml'
   push:
     branches:
@@ -40,3 +42,5 @@ jobs:
         run: python3 -m unittest discover -s tests/ops -p 'test_*.py' -v
       - name: Run shared SEO policy tests
         run: python3 -m unittest discover -s tests -p 'test_seo_schema_policy.py' -v
+      - name: Run SEO page probe tests
+        run: python3 -m unittest discover -s tests -p 'test_seo_page_probe.py' -v
