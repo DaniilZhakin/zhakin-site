@@ -1,0 +1,27 @@
+/* Mobile analytical tables: keep wide data readable without expanding the page viewport. */
+@media (max-width: 700px) {
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .table-scroll:focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
+  }
+  .table-scroll table {
+    display: table;
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+  }
+  .table-scroll th,
+  .table-scroll td {
+    white-space: nowrap;
+  }
+  a, p, li, h1, h2, h3 {
+    overflow-wrap: anywhere;
+  }
+}
