@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24T13:59:18Z",
+  "timestamp": "2026-12-24T14:10:42Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -20,19 +20,38 @@
       "https://xn--80alhhq.xn--p1ai/wallet.html"
     ],
     "noindex_pages": 0,
-    "avg_response_time_ms": 76.9,
-    "max_response_time_ms": 178,
-    "health_score": 100.0,
+    "avg_response_time_ms": 573.3,
+    "max_response_time_ms": 2467,
+    "health_score": 94.0,
     "health_grade": "healthy"
   },
-  "health_score": 100.0,
+  "health_score": 94.0,
   "health_grade": "healthy",
-  "trend_direction": "stable",
-  "trend_delta": 0.0,
-  "baseline_timestamp": "2026-12-24T12:49:52Z",
-  "warnings": [],
-  "page_changes": {},
+  "trend_direction": "declining",
+  "trend_delta": -6.0,
+  "baseline_timestamp": "2026-12-24T13:59:18Z",
+  "warnings": [
+    "average response time increased from 76.9ms to 573.3ms",
+    "page-level change: /international-trading-group.html",
+    "page-level change: /political-timeline.html",
+    "page-level change: /publications/management-modernization-technology-era.html"
+  ],
+  "page_changes": {
+    "/international-trading-group.html": [
+      "response_time_ms: 178 -> 2467"
+    ],
+    "/political-timeline.html": [
+      "response_time_ms: 100 -> 1236"
+    ],
+    "/publications/management-modernization-technology-era.html": [
+      "response_time_ms: 80 -> 1147"
+    ]
+  },
   "critical_pages": [],
-  "warning_pages": [],
-  "status": "ok"
+  "warning_pages": [
+    "/international-trading-group.html",
+    "/political-timeline.html",
+    "/publications/management-modernization-technology-era.html"
+  ],
+  "status": "warning"
 }
