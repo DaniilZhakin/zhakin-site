@@ -1,10 +1,10 @@
 # SEO 3.1 — Health & Trend Intelligence
 
-Snapshot: `2026-12-24T14:10:42Z`
+Snapshot: `2026-12-24T14:23:14Z`
 History points: **30**
-Status: **WARNING**
-Health score: **94.0/100 (HEALTHY)**
-Trend: **DECLINING** (-6.0)
+Status: **OK**
+Health score: **100.0/100 (HEALTHY)**
+Trend: **IMPROVING** (+3.0)
 
 ## Current signals
 
@@ -21,23 +21,15 @@ Trend: **DECLINING** (-6.0)
 - `jsonld_recommended_missing_pages`: **[]**
 - `jsonld_optional_missing_pages`: **['https://xn--80alhhq.xn--p1ai/investment-disclaimer.html', 'https://xn--80alhhq.xn--p1ai/legal.html', 'https://xn--80alhhq.xn--p1ai/privacy.html', 'https://xn--80alhhq.xn--p1ai/wallet.html']**
 - `noindex_pages`: **0**
-- `avg_response_time_ms`: **573.3**
-- `max_response_time_ms`: **2467**
-- `health_score`: **94.0**
+- `avg_response_time_ms`: **229.6**
+- `max_response_time_ms`: **630**
+- `health_score`: **100.0**
 - `health_grade`: **healthy**
 
 ## Page-level intelligence
 
-### `/international-trading-group.html`
-- response_time_ms: 178 -> 2467
-### `/political-timeline.html`
-- response_time_ms: 100 -> 1236
-### `/publications/management-modernization-technology-era.html`
-- response_time_ms: 80 -> 1147
+No page-level change detected.
 
 ## Anomaly detection
 
-- average response time increased from 76.9ms to 573.3ms
-- page-level change: /international-trading-group.html
-- page-level change: /political-timeline.html
-- page-level change: /publications/management-modernization-technology-era.html
+No regression detected.
