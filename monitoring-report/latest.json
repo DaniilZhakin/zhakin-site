@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24T22:56:15Z",
+  "timestamp": "2026-12-25T03:07:54Z",
   "history_points": 30,
   "current": {
     "robots_ok": true,
@@ -20,19 +20,27 @@
       "https://xn--80alhhq.xn--p1ai/wallet.html"
     ],
     "noindex_pages": 0,
-    "avg_response_time_ms": 145.4,
-    "max_response_time_ms": 415,
-    "health_score": 100.0,
+    "avg_response_time_ms": 252.1,
+    "max_response_time_ms": 1191,
+    "health_score": 99.0,
     "health_grade": "healthy"
   },
-  "health_score": 100.0,
+  "health_score": 99.0,
   "health_grade": "healthy",
   "trend_direction": "stable",
-  "trend_delta": 0.0,
-  "baseline_timestamp": "2026-12-24T17:45:27Z",
-  "warnings": [],
-  "page_changes": {},
+  "trend_delta": -1.0,
+  "baseline_timestamp": "2026-12-24T22:56:15Z",
+  "warnings": [
+    "page-level change: /publications/legal-architecture.html"
+  ],
+  "page_changes": {
+    "/publications/legal-architecture.html": [
+      "response_time_ms: 162 -> 1191"
+    ]
+  },
   "critical_pages": [],
-  "warning_pages": [],
-  "status": "ok"
+  "warning_pages": [
+    "/publications/legal-architecture.html"
+  ],
+  "status": "warning"
 }
