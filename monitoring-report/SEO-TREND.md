@@ -1,6 +1,6 @@
 # SEO 3.1 — Health & Trend Intelligence
 
-Snapshot: `2026-12-25T03:07:54Z`
+Snapshot: `2026-12-25T10:34:08Z`
 History points: **30**
 Status: **WARNING**
 Health score: **99.0/100 (HEALTHY)**
@@ -21,16 +21,16 @@ Trend: **STABLE** (-1.0)
 - `jsonld_recommended_missing_pages`: **[]**
 - `jsonld_optional_missing_pages`: **['https://xn--80alhhq.xn--p1ai/investment-disclaimer.html', 'https://xn--80alhhq.xn--p1ai/legal.html', 'https://xn--80alhhq.xn--p1ai/privacy.html', 'https://xn--80alhhq.xn--p1ai/wallet.html']**
 - `noindex_pages`: **0**
-- `avg_response_time_ms`: **252.1**
-- `max_response_time_ms`: **1191**
+- `avg_response_time_ms`: **248.8**
+- `max_response_time_ms`: **1942**
 - `health_score`: **99.0**
 - `health_grade`: **healthy**
 
 ## Page-level intelligence
 
-### `/publications/legal-architecture.html`
-- response_time_ms: 162 -> 1191
+### `/centers/`
+- response_time_ms: 461 -> 1942
 
 ## Anomaly detection
 
-- page-level change: /publications/legal-architecture.html
+- page-level change: /centers/
