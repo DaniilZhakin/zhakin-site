@@ -1,8 +1,8 @@
 # SEO 3.1 — Health & Trend Intelligence
 
-Snapshot: `2026-12-25T17:46:40Z`
+Snapshot: `2026-12-25T22:56:11Z`
 History points: **30**
-Status: **WARNING**
+Status: **OK**
 Health score: **100.0/100 (HEALTHY)**
 Trend: **STABLE** (+0.0)
 
@@ -21,8 +21,8 @@ Trend: **STABLE** (+0.0)
 - `jsonld_recommended_missing_pages`: **[]**
 - `jsonld_optional_missing_pages`: **['https://xn--80alhhq.xn--p1ai/investment-disclaimer.html', 'https://xn--80alhhq.xn--p1ai/legal.html', 'https://xn--80alhhq.xn--p1ai/privacy.html', 'https://xn--80alhhq.xn--p1ai/wallet.html']**
 - `noindex_pages`: **0**
-- `avg_response_time_ms`: **461.0**
-- `max_response_time_ms`: **836**
+- `avg_response_time_ms`: **163.0**
+- `max_response_time_ms`: **420**
 - `health_score`: **100.0**
 - `health_grade`: **healthy**
 
@@ -32,4 +32,4 @@ No page-level change detected.
 
 ## Anomaly detection
 
-- average response time increased from 18.0ms to 461.0ms
+No regression detected.
