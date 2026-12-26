@@ -8,6 +8,56 @@
   const topics = document.querySelectorAll('.ai-topic');
 
   let endpoint = null;
+  let siteIndex = null;
+
+  const loadSiteIndex = async () => {
+    if (siteIndex) return siteIndex;
+    const response = await fetch('/data/site-index.json');
+    if (!response.ok) throw new Error('site index unavailable');
+    const data = await response.json();
+    if (!Array.isArray(data.pages)) throw new Error('invalid site index');
+    siteIndex = data.pages;
+    return siteIndex;
+  };
+
+  const words = value => value.toLowerCase().replace(/ё/g, 'е')
+    .split(/[^a-zа-я0-9]+/i).filter(word => word.length >= 3);
+
+  const navigateSite = async question => {
+    try {
+      const pages = await loadSiteIndex();
+      const terms = words(question);
+      const ranked = pages.map(page => {
+        const title = words(page.title || '');
+        const section = words(page.section || '');
+        const path = words(page.path || '');
+        const score = terms.reduce((sum, term) => sum +
+          (title.includes(term) ? 4 : 0) +
+          (section.includes(term) ? 2 : 0) +
+          (path.includes(term) ? 1 : 0), 0);
+        return { page, score };
+      }).filter(item => item.score > 0 && typeof item.page.path === 'string' &&
+        item.page.path.startsWith('/') && !item.page.path.startsWith('//'))
+        .sort((a, b) => b.score - a.score).slice(0, 5);
+      if (!ranked.length) {
+        addMessage('В каталоге не найдено совпадений. Укажите название проекта, публикации или раздела.', 'system');
+        return;
+      }
+      const list = document.createElement('ul');
+      ranked.forEach(({ page }) => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = page.path;
+        link.textContent = page.title || page.path;
+        item.appendChild(link);
+        if (page.section) item.appendChild(document.createTextNode(' — ' + page.section));
+        list.appendChild(item);
+      });
+      addSection('Навигация по сайту · совпадения в каталоге', list);
+    } catch (error) {
+      addMessage('Каталог страниц временно недоступен. Попробуйте позже.', 'system');
+    }
+  };
 
   const addMessage = (text, role) => {
     const el = document.createElement('div');
@@ -96,16 +146,19 @@
         statusEl.textContent = 'ЖАК подключён к серверному контуру библиотеки и инструментов.';
         submit.disabled = false;
       } else {
-        statusEl.textContent = 'Интерфейс готов. Ожидается адрес развёрнутого серверного контура ЖАК.';
+        statusEl.textContent = 'ЖАК работает как навигатор по каталогу сайта. Серверный ИИ-диалог не подключён.';
+        submit.disabled = false;
       }
     } catch (error) {
-      statusEl.textContent = 'Конфигурация подключения временно недоступна.';
+      statusEl.textContent = 'Конфигурация подключения недоступна. Доступен поиск по каталогу.';
+      submit.disabled = false;
     }
   };
 
   const ask = async question => {
     if (!endpoint) {
-      addMessage('Серверный контур ещё не подключён: сначала необходимо развернуть Worker и указать его реальный адрес. Ключи API в браузер не передаются.', 'system');
+      addMessage(question, 'user');
+      await navigateSite(question);
       return;
     }
     addMessage(question, 'user');
