@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Test shared SEO schema policy and health scoring
-        run: python3 -m unittest discover -s tests -p 'test_seo_schema_policy.py' -v
+        run: python3 -m unittest discover -s tests -p 'test_seo_*.py' -v
 
       - name: Analyze production trends
         shell: bash
@@ -46,7 +46,7 @@ jobs:
           sys.path.insert(0, '.')
           from intelligence.seo_schema_policy import classify_jsonld_routes, is_jsonld_recommended, is_jsonld_regression
           from intelligence.seo_health import calculate_health
-          from intelligence.seo_page_probe import confirm_page_probe
+          from intelligence.seo_page_probe import confirm_page_probe, confirm_page_latency
 
           site = 'https://xn--80alhhq.xn--p1ai'
           core_pages = [
@@ -131,9 +131,35 @@ jobs:
           snapshot['signals']['required_pages'] = len(required)
           snapshot['signals']['sitemap_coverage'] = all(urljoin(site, p) in urls for p in expected_paths)
 
+          history_path = Path('monitoring-history/seo-history.json')
+          history = json.loads(history_path.read_text(encoding='utf-8')) if history_path.exists() else []
+          previous_snapshot = history[-1] if history else None
+
           for path in required:
               url = urljoin(site, path)
               probe = confirm_page_probe(lambda: fetch_page(url), attempts=3, delay_seconds=2)
+              previous_page = (previous_snapshot or {}).get('pages', {}).get(path)
+              latency_confirmation = None
+              old_ms = previous_page.get('response_time_ms') if previous_page else None
+              current_ms = probe.get('response_time_ms')
+              if (
+                  probe.get('available')
+                  and old_ms is not None
+                  and current_ms is not None
+                  and current_ms >= max(1000, old_ms * 1.5)
+                  and current_ms - old_ms >= 250
+              ):
+                  def confirmed_latency_sample():
+                      candidate = fetch_page(url)
+                      if not candidate.get('available') or not candidate.get('canonical_ok'):
+                          raise RuntimeError('latency confirmation request was not a canonical available page')
+                      return candidate['response_time_ms']
+
+                  latency_confirmation = confirm_page_latency(
+                      current_ms, confirmed_latency_sample, attempts=3, delay_seconds=1
+                  )
+                  probe['response_time_ms'] = latency_confirmation['response_time_ms']
+
               headers = probe.pop('headers', '')
               html = probe.pop('html', '')
               header_noindex = bool(re.search(r'^X-Robots-Tag:\s*.*noindex', headers, flags=re.I|re.M))
@@ -146,6 +172,7 @@ jobs:
                   'probe_attempts': probe['probe_attempts'],
                   'probe_history': probe['probe_history'],
                   'probe_error': probe.get('probe_error'),
+                  'latency_confirmation': latency_confirmation,
                   'noindex': header_noindex or html_noindex,
                   'x_robots_tag': header_noindex,
                   'jsonld': bool(re.search(r'application/ld\+json', html, flags=re.I)),
@@ -169,9 +196,6 @@ jobs:
           snapshot['signals']['avg_response_time_ms'] = round(mean(times), 1) if times else None
           snapshot['signals']['max_response_time_ms'] = max(times) if times else None
 
-          history_path = Path('monitoring-history/seo-history.json')
-          history = json.loads(history_path.read_text(encoding='utf-8')) if history_path.exists() else []
-          previous_snapshot = history[-1] if history else None
           history.append(snapshot)
           history = history[-30:]
           history_path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

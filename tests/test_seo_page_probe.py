@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from intelligence.seo_page_probe import confirm_page_probe
+from intelligence.seo_page_probe import confirm_page_probe, confirm_page_latency
 
 
 class SeoPageProbeTests(unittest.TestCase):
@@ -45,6 +45,27 @@ class SeoPageProbeTests(unittest.TestCase):
         result = confirm_page_probe(probe, attempts=3, delay_seconds=0)
         self.assertEqual(len(calls), 1)
         self.assertEqual(result["probe_attempts"], 1)
+
+    def test_latency_confirmation_uses_bounded_median(self):
+        samples = iter([180, 210])
+        result = confirm_page_latency(1191, lambda: next(samples), attempts=3, delay_seconds=0)
+        self.assertEqual(result["response_time_ms"], 210)
+        self.assertEqual(result["latency_samples_ms"], [1191, 180, 210])
+        self.assertEqual(result["latency_probe_attempts"], 3)
+
+    def test_latency_confirmation_preserves_initial_sample_on_followup_errors(self):
+        def fail():
+            raise RuntimeError("temporary network failure")
+        result = confirm_page_latency(1191, fail, attempts=3, delay_seconds=0)
+        self.assertEqual(result["response_time_ms"], 1191)
+        self.assertEqual(result["latency_samples_ms"], [1191])
+        self.assertEqual(len(result["latency_probe_errors"]), 2)
+
+    def test_latency_confirmation_rejects_invalid_bounds(self):
+        with self.assertRaises(ValueError):
+            confirm_page_latency(1000, lambda: 100, attempts=0, delay_seconds=0)
+        with self.assertRaises(ValueError):
+            confirm_page_latency(1000, lambda: 100, attempts=1, delay_seconds=-1)
 
     def test_attempts_must_be_positive(self):
         with self.assertRaises(ValueError):
