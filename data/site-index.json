@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "generated_from": "sitemap.xml",
   "purpose": "Индекс публичных страниц сайта Жакин.рф для навигации и выборочного поиска содержимого ЖАК.",
-  "updated_at": "2026-12-02",
-  "page_count": 53,
+  "updated_at": "2026-12-26",
+  "page_count": 68,
   "pages": [
     {
       "path": "/",
@@ -322,6 +322,96 @@
       "title": "От Макиавелли к Гоббсу: государство, конфликт и безопасность",
       "section": "Политическая философия и институциональное управление",
       "url": "https://xn--80alhhq.xn--p1ai/publications/machiavelli-to-hobbes-state-security.html"
+    },
+    {
+      "path": "/centers/",
+      "title": "Экспертные центры",
+      "section": "Профиль и институциональная структура",
+      "url": "https://xn--80alhhq.xn--p1ai/centers/"
+    },
+    {
+      "path": "/centers/analytical/",
+      "title": "Аналитический центр",
+      "section": "Аналитика и мониторинги",
+      "url": "https://xn--80alhhq.xn--p1ai/centers/analytical/"
+    },
+    {
+      "path": "/international-trading-group.html",
+      "title": "INTERNATIONAL TRADING GROUP",
+      "section": "Международная торговля и проекты",
+      "url": "https://xn--80alhhq.xn--p1ai/international-trading-group.html"
+    },
+    {
+      "path": "/wallet.html",
+      "title": "ZHAKIN Wallet",
+      "section": "Цифровые платформы",
+      "url": "https://xn--80alhhq.xn--p1ai/wallet.html"
+    },
+    {
+      "path": "/publications/robotics-economics.html",
+      "title": "Роботы и ИИ: экономика промышленной автоматизации",
+      "section": "Публикации и аналитика",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/robotics-economics.html"
+    },
+    {
+      "path": "/publications/emergency-readiness.html",
+      "title": "Готовность к чрезвычайным ситуациям: экономика устойчивости",
+      "section": "Публикации и аналитика",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/emergency-readiness.html"
+    },
+    {
+      "path": "/publications/digital-assets-settlement.html",
+      "title": "Цифровые активы и международные расчёты",
+      "section": "Публикации и аналитика",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/digital-assets-settlement.html"
+    },
+    {
+      "path": "/publications/ai-markets-valuation.html",
+      "title": "ИИ, мировая технологическая экономика и рынки",
+      "section": "Публикации и аналитика",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/ai-markets-valuation.html"
+    },
+    {
+      "path": "/publications/platform-economy-infrastructure.html",
+      "title": "Платформенная экономика и инфраструктура",
+      "section": "Публикации и аналитика",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/platform-economy-infrastructure.html"
+    },
+    {
+      "path": "/publications/digital-sovereignty-satellite-networks.html",
+      "title": "Цифровой суверенитет и спутниковые сети",
+      "section": "Публикации и аналитика",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/digital-sovereignty-satellite-networks.html"
+    },
+    {
+      "path": "/publications/global-trade-routes-finance.html",
+      "title": "Мировая торговля: маршруты, расчёты и доступ к рынкам",
+      "section": "Публикации и аналитика",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/global-trade-routes-finance.html"
+    },
+    {
+      "path": "/publications/economy-growth-living-standards.html",
+      "title": "Экономика и уровень жизни",
+      "section": "Публикации и аналитика",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/economy-growth-living-standards.html"
+    },
+    {
+      "path": "/publications/future-office-operating-model.html",
+      "title": "Офис будущего: операционная модель",
+      "section": "Публикации и аналитика",
+      "url": "https://xn--80alhhq.xn--p1ai/publications/future-office-operating-model.html"
+    },
+    {
+      "path": "/centers/analytical/monitoring.html",
+      "title": "Мониторинги и показатели",
+      "section": "Аналитика и мониторинги",
+      "url": "https://xn--80alhhq.xn--p1ai/centers/analytical/monitoring.html"
+    },
+    {
+      "path": "/centers/asset-valuation/",
+      "title": "Центр оценки активов",
+      "section": "Профиль и институциональная структура",
+      "url": "https://xn--80alhhq.xn--p1ai/centers/asset-valuation/"
     }
   ]
 }
