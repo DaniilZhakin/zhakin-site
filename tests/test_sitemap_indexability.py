@@ -6,7 +6,11 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://xn--80alhhq.xn--p1ai"
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-INTENTIONALLY_NON_INDEXABLE = {"/office.html", "/centers/analytical/asset-dashboard.html"}
+INTENTIONALLY_NON_INDEXABLE = {
+    "/office.html": "noindex,follow",
+    "/centers/analytical/asset-dashboard.html": "noindex,follow",
+    "/prototypes/itg-control-center/index.html": "noindex,nofollow,noarchive",
+}
 
 
 class SitemapIndexabilityTests(unittest.TestCase):
@@ -26,10 +30,10 @@ class SitemapIndexabilityTests(unittest.TestCase):
         for path in INTENTIONALLY_NON_INDEXABLE:
             self.assertNotIn(SITE + path, urls)
 
-    def test_internal_workspaces_explicitly_declare_noindex(self):
-        for path in INTENTIONALLY_NON_INDEXABLE:
+    def test_internal_workspaces_explicitly_declare_expected_noindex_policy(self):
+        for path, directive in INTENTIONALLY_NON_INDEXABLE.items():
             html = self.read(path.lstrip("/"))
-            self.assertIn('<meta name="robots" content="noindex,follow">', html)
+            self.assertIn(f'<meta name="robots" content="{directive}">', html)
 
     def test_production_monitoring_checks_every_sitemap_url(self):
         self.assertIn("pages = sorted(set(urls))", self.read(".github/workflows/seo-monitoring.yml"))
