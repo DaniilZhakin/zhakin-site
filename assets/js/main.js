@@ -288,6 +288,11 @@ document.addEventListener('DOMContentLoaded', () => {
           <a class="zhakin-ai-destination" href="/#userdie"><span class="zhakin-ai-destination-index">07</span><span><strong>Фонд «УСЕРДИЕ»</strong><small>Гуманитарные и общественные программы</small></span><b aria-hidden="true">→</b></a>
           <a class="zhakin-ai-destination" href="/reception.html"><span class="zhakin-ai-destination-index">08</span><span><strong>Приёмная и контакты</strong><small>Обратиться и связаться</small></span><b aria-hidden="true">→</b></a>
         </nav>
+        <section class="zhakin-ai-catalog" aria-label="Поиск по сайту" style="padding:10px 12px;border-bottom:1px solid rgba(212,175,55,.14)">
+          <label for="zhakin-ai-catalog-search" style="display:block;margin:0 0 6px;color:#d4af37;font-size:11px;font-weight:700">ПОИСК ПО 68 СТРАНИЦАМ</label>
+          <input id="zhakin-ai-catalog-search" type="search" autocomplete="off" placeholder="Раздел, проект или публикация…" aria-label="Поиск по страницам Жакин.рф" style="box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid rgba(212,175,55,.35);border-radius:10px;background:#06130f;color:#f4f1e8;font:inherit;font-size:13px">
+          <div id="zhakin-ai-catalog-results" role="list" aria-live="polite" style="display:grid;gap:6px;margin-top:7px"></div>
+        </section>
         <div id="zhakin-ai-messages" aria-live="polite"><div class="zhakin-ai-msg system">Здравствуйте. Я ЖАК — цифровой помощник Жакин.рф. Помогу найти информацию на сайте и покажу источники.</div></div>
         <form class="zhakin-ai-form" id="zhakin-ai-form">
           <textarea id="zhakin-ai-input" rows="1" placeholder="Задайте вопрос…" aria-label="Вопрос для ЖАК"></textarea>
@@ -309,7 +314,85 @@ document.addEventListener('DOMContentLoaded', () => {
     const submit = document.getElementById('zhakin-ai-submit');
     const status = document.getElementById('zhakin-ai-status');
     const messages = document.getElementById('zhakin-ai-messages');
+    const catalogInput = document.getElementById('zhakin-ai-catalog-search');
+    const catalogResults = document.getElementById('zhakin-ai-catalog-results');
+    let catalogPages = [];
+    let catalogLoadPromise = null;
     let endpoint = null;
+
+    // Local, sitemap-backed search. Queries remain in the browser and are not sent to a server.
+    const loadSiteCatalog = () => {
+      if (!catalogLoadPromise) {
+        catalogLoadPromise = fetch('/data/site-index.json', {cache: 'force-cache'})
+          .then(response => {
+            if (!response.ok) throw new Error('catalog');
+            return response.json();
+          })
+          .then(index => {
+            if (!index || !Array.isArray(index.pages)) throw new Error('catalog-format');
+            catalogPages = index.pages;
+            return catalogPages;
+          })
+          .catch(() => {
+            catalogLoadPromise = null;
+            throw new Error('catalog-unavailable');
+          });
+      }
+      return catalogLoadPromise;
+    };
+
+    const renderSiteCatalog = query => {
+      if (!catalogResults) return;
+      catalogResults.replaceChildren();
+      const normalized = query.trim().toLocaleLowerCase('ru');
+      if (!normalized) return;
+      const matches = catalogPages.filter(page => {
+        const haystack = [page.title, page.section, page.path].filter(Boolean).join(' ').toLocaleLowerCase('ru');
+        return haystack.includes(normalized);
+      });
+      const visible = matches.slice(0, 12);
+      visible.forEach(page => {
+        if (typeof page.path !== 'string' || !page.path.startsWith('/')) return;
+        let target;
+        try { target = new URL(page.path, window.location.origin); } catch (_) { return; }
+        if (target.origin !== window.location.origin || target.username || target.password) return;
+        const link = document.createElement('a');
+        link.href = target.pathname + target.search + target.hash;
+        link.setAttribute('role', 'listitem');
+        link.style.cssText = 'display:block;padding:9px 10px;border:1px solid rgba(212,175,55,.18);border-radius:9px;color:#f4f1e8;text-decoration:none;background:rgba(244,241,232,.035);min-height:44px';
+        const title = document.createElement('strong');
+        title.textContent = page.title || page.path;
+        title.style.cssText = 'display:block;font-size:12px;line-height:1.35';
+        const section = document.createElement('small');
+        section.textContent = page.section || 'Раздел сайта';
+        section.style.cssText = 'display:block;margin-top:3px;color:rgba(244,241,232,.6);font-size:10px;line-height:1.35';
+        link.append(title, section);
+        catalogResults.appendChild(link);
+      });
+      const note = document.createElement('div');
+      note.textContent = matches.length
+        ? (matches.length > visible.length ? 'Показаны первые ' + visible.length + ' из ' + matches.length + '. Уточните запрос.' : 'Найдено: ' + matches.length)
+        : 'Ничего не найдено. Попробуйте изменить запрос.';
+      note.style.cssText = 'padding:5px 2px;color:rgba(244,241,232,.62);font-size:11px;line-height:1.4';
+      catalogResults.appendChild(note);
+    };
+
+    if (catalogInput && catalogResults) {
+      catalogInput.addEventListener('input', async () => {
+        const query = catalogInput.value;
+        if (!query.trim()) {
+          catalogResults.replaceChildren();
+          return;
+        }
+        catalogResults.textContent = 'Загружаю каталог…';
+        try {
+          await loadSiteCatalog();
+          renderSiteCatalog(query);
+        } catch (_) {
+          catalogResults.textContent = 'Каталог временно недоступен. Воспользуйтесь основными разделами выше.';
+        }
+      });
+    }
 
     const addAiMessage = (text, role='system') => {
       const el = document.createElement('div');
@@ -332,7 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
       launcher.setAttribute('aria-expanded', 'true');
       launcher.setAttribute('aria-label', 'Закрыть ЖАК');
       loadAiConfig();
-      setTimeout(() => input.focus(), 50);
+      setTimeout(() => close.focus(), 50);
     };
 
     // ЖАК всегда стартует закрытым и остаётся в нижнем правом углу.
