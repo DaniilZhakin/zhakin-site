@@ -318,6 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const catalogResults = document.getElementById('zhakin-ai-catalog-results');
     let catalogPages = [];
     let catalogLoadPromise = null;
+    let catalogRequestId = 0;
     let endpoint = null;
 
     // Local, sitemap-backed search. Queries remain in the browser and are not sent to a server.
@@ -379,6 +380,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (catalogInput && catalogResults) {
       catalogInput.addEventListener('input', async () => {
+        const requestId = ++catalogRequestId;
         const query = catalogInput.value;
         if (!query.trim()) {
           catalogResults.replaceChildren();
@@ -387,8 +389,10 @@ document.addEventListener('DOMContentLoaded', () => {
         catalogResults.textContent = 'Загружаю каталог…';
         try {
           await loadSiteCatalog();
+          if (requestId !== catalogRequestId) return;
           renderSiteCatalog(query);
         } catch (_) {
+          if (requestId !== catalogRequestId) return;
           catalogResults.textContent = 'Каталог временно недоступен. Воспользуйтесь основными разделами выше.';
         }
       });
