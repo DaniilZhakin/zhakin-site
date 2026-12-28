@@ -1,0 +1,24 @@
+name: JAK site search safeguards
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "assets/js/main.js"
+      - "data/site-index.json"
+      - "tests/jak-site-search.test.cjs"
+      - ".github/workflows/jak-site-search.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  jak-site-search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify JAK site search and catalog safeguards
+        run: node --test tests/jak-site-search.test.cjs
