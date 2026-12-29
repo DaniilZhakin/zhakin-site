@@ -37,7 +37,7 @@ test('account mobile navigation has an accessible toggle and explicit open-state
   assert.match(html, /<nav id="site-navigation" class="main-navigation"/);
   assert.match(html, /\.main-navigation\.active\{display:flex!important;visibility:visible;\}/);
   assert.match(html, /\.menu-toggle\{display:block;position:relative/);
-  assert.match(html, /main\.js\?v=20261110-account-menu-fix-1/);
+  assert.match(html, /<script src="\/assets\/js\/main\.js\?v=[^"']+"><\/script>/);
 });
 
 
