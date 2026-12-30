@@ -51,7 +51,7 @@ jobs:
           )
           for url in "${urls[@]}"; do
             echo "===== $url ====="
-            curl --silent --show-error --location --max-time 30 --dump-header - --output /dev/null --write-out 'HTTP_STATUS=%{http_code} CONTENT_TYPE=%{content_type} FINAL_URL=%{url_effective}\\n' "$url"
+            curl --silent --show-error --location --max-time 30 --dump-header - --output /dev/null --write-out 'HTTP_STATUS=%{http_code} CONTENT_TYPE=%{content_type} FINAL_URL=%{url_effective}\n' "$url"
           done
 
       - name: Validate robots.txt
