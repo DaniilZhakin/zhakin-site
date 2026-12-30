@@ -10,6 +10,7 @@ on:
       - 'international-trading-group.html'
       - 'office.html'
       - 'centers/analytical/asset-dashboard.html'
+      - 'prototypes/itg-control-center/index.html'
       - 'tests/test_sitemap_indexability.py'
       - 'sitemap.xml'
       - 'tests/test_seo_trade_page_monitoring.py'
@@ -35,6 +36,23 @@ jobs:
 
       - name: Validate sitemap indexability policy
         run: python3 -m unittest discover -s tests -p 'test_sitemap_indexability.py' -v
+
+      - name: Diagnose live JSON response headers (read-only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          urls=(
+            'https://xn--80alhhq.xn--p1ai/data/analytical-monitoring/indicators.json'
+            'https://xn--80alhhq.xn--p1ai/data/institutional-registry.json'
+            'https://xn--80alhhq.xn--p1ai/data/political-analysis.json'
+            'https://xn--80alhhq.xn--p1ai/data/political-timeline.json'
+            'https://xn--80alhhq.xn--p1ai/data/analytical-monitoring/observations.json'
+            'https://xn--80alhhq.xn--p1ai/data/political-actors.json'
+          )
+          for url in "${urls[@]}"; do
+            echo "===== $url ====="
+            curl --silent --show-error --location --max-time 30 --dump-header - --output /dev/null --write-out 'HTTP_STATUS=%{http_code} CONTENT_TYPE=%{content_type} FINAL_URL=%{url_effective}\\n' "$url"
+          done
 
       - name: Validate robots.txt
         shell: bash
