@@ -10,6 +10,7 @@ on:
       - "assets/css/style.css"
       - "assets/js/main.js"
       - "tests/account-interface.test.cjs"
+      - "tests/jak-site-search.test.cjs"
       - ".github/workflows/account-interface.yml"
 
 permissions:
@@ -24,4 +25,4 @@ jobs:
         with:
           node-version: 22
       - name: Verify account interface safeguards
-        run: node --test tests/account-interface.test.cjs
+        run: node --test tests/account-interface.test.cjs tests/jak-site-search.test.cjs
