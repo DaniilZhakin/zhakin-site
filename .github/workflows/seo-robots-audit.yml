@@ -37,10 +37,12 @@ jobs:
       - name: Validate sitemap indexability policy
         run: python3 -m unittest discover -s tests -p 'test_sitemap_indexability.py' -v
 
-      - name: Diagnose live JSON response headers (read-only)
+      - name: Validate live JSON endpoints (read-only)
         shell: bash
         run: |
           set -euo pipefail
+          body_file="$(mktemp)"
+          trap 'rm -f "$body_file"' EXIT
           urls=(
             'https://xn--80alhhq.xn--p1ai/data/analytical-monitoring/indicators.json'
             'https://xn--80alhhq.xn--p1ai/data/institutional-registry.json'
@@ -51,9 +53,24 @@ jobs:
           )
           for url in "${urls[@]}"; do
             echo "===== $url ====="
-            curl --silent --show-error --location --max-time 30 --dump-header - --output /dev/null --write-out 'HTTP_STATUS=%{http_code} CONTENT_TYPE=%{content_type} FINAL_URL=%{url_effective}\n' "$url"
+            meta="$(curl --fail-with-body --silent --show-error --location --max-time 30 --output "$body_file" --write-out $'%{http_code}\n%{content_type}\n%{url_effective}' "$url")"
+            mapfile -t fields <<< "$meta"
+            status="${fields[0]}"
+            content_type="${fields[1]}"
+            final_url="${fields[2]}"
+            [[ "$status" =~ ^2[0-9][0-9]$ ]] || { echo "Unexpected HTTP status: $status"; exit 1; }
+            [[ "$content_type" == application/json* || "$content_type" == application/*+json* ]] || {
+              echo "Unexpected JSON content type: $content_type"
+              exit 1
+            }
+            python3 - "$body_file" <<'PY'
+          import json
+          import sys
+          with open(sys.argv[1], encoding='utf-8') as response:
+              json.load(response)
+          PY
+            printf 'HTTP_STATUS=%s CONTENT_TYPE=%s FINAL_URL=%s JSON=valid\n' "$status" "$content_type" "$final_url"
           done
-
       - name: Validate robots.txt
         shell: bash
         run: |
