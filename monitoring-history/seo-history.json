@@ -1,1461 +1,5 @@
 [
   {
-    "timestamp": "2026-12-26T11:58:00Z",
-    "site": "https://xn--80alhhq.xn--p1ai",
-    "pages": {
-      "/": {
-        "available": true,
-        "response_time_ms": 279,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/about.html": {
-        "available": true,
-        "response_time_ms": 38,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/centers/": {
-        "available": true,
-        "response_time_ms": 290,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/centers/analytical/": {
-        "available": true,
-        "response_time_ms": 244,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/centers/analytical/monitoring.html": {
-        "available": true,
-        "response_time_ms": 365,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/centers/asset-valuation/": {
-        "available": true,
-        "response_time_ms": 287,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/institutional.html": {
-        "available": true,
-        "response_time_ms": 277,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/intelligence-map.html": {
-        "available": true,
-        "response_time_ms": 152,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/intelligence.html": {
-        "available": true,
-        "response_time_ms": 269,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/international-geography.html": {
-        "available": true,
-        "response_time_ms": 285,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/international-trading-group.html": {
-        "available": true,
-        "response_time_ms": 243,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/investment-disclaimer.html": {
-        "available": true,
-        "response_time_ms": 283,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": false
-      },
-      "/legal.html": {
-        "available": true,
-        "response_time_ms": 23,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": false
-      },
-      "/political-analysis.html": {
-        "available": true,
-        "response_time_ms": 286,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/political-map.html": {
-        "available": true,
-        "response_time_ms": 23,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/political-methodology.html": {
-        "available": true,
-        "response_time_ms": 369,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/political-object.html": {
-        "available": true,
-        "response_time_ms": 24,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/political-objects.html": {
-        "available": true,
-        "response_time_ms": 271,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/political-timeline.html": {
-        "available": true,
-        "response_time_ms": 273,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/privacy.html": {
-        "available": true,
-        "response_time_ms": 29,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": false
-      },
-      "/professional-history.html": {
-        "available": true,
-        "response_time_ms": 290,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/profiles.html": {
-        "available": true,
-        "response_time_ms": 277,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/projects.html": {
-        "available": true,
-        "response_time_ms": 44,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications.html": {
-        "available": true,
-        "response_time_ms": 24,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/ai-cost-economics.html": {
-        "available": true,
-        "response_time_ms": 22,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/ai-decision-responsibility.html": {
-        "available": true,
-        "response_time_ms": 22,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/ai-financial-system.html": {
-        "available": true,
-        "response_time_ms": 31,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/ai-infrastructure-economy.html": {
-        "available": true,
-        "response_time_ms": 281,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/ai-infrastructure.html": {
-        "available": true,
-        "response_time_ms": 23,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/ai-markets-valuation.html": {
-        "available": true,
-        "response_time_ms": 41,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/ai-parliament.html": {
-        "available": true,
-        "response_time_ms": 29,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/capital-requires-proof.html": {
-        "available": true,
-        "response_time_ms": 282,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/digital-assets-settlement.html": {
-        "available": true,
-        "response_time_ms": 25,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/digital-ruble.html": {
-        "available": true,
-        "response_time_ms": 271,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/digital-sovereignty-satellite-networks.html": {
-        "available": true,
-        "response_time_ms": 22,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/directions.html": {
-        "available": true,
-        "response_time_ms": 21,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/economic-transition-1990s.html": {
-        "available": true,
-        "response_time_ms": 31,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/economy-growth-living-standards.html": {
-        "available": true,
-        "response_time_ms": 22,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/emergency-readiness.html": {
-        "available": true,
-        "response_time_ms": 239,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/expensive-money.html": {
-        "available": true,
-        "response_time_ms": 21,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/food-infrastructure.html": {
-        "available": true,
-        "response_time_ms": 276,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/future-office-operating-model.html": {
-        "available": true,
-        "response_time_ms": 23,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/future-without-money.html": {
-        "available": true,
-        "response_time_ms": 20,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/global-dependence-map.html": {
-        "available": true,
-        "response_time_ms": 21,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/global-economy-after-sanctions.html": {
-        "available": true,
-        "response_time_ms": 45,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/global-economy-new-assets.html": {
-        "available": true,
-        "response_time_ms": 22,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/global-trade-routes-finance.html": {
-        "available": true,
-        "response_time_ms": 22,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/grain-global-market.html": {
-        "available": true,
-        "response_time_ms": 22,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/hidden-matrix.html": {
-        "available": true,
-        "response_time_ms": 46,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/human-value-ai.html": {
-        "available": true,
-        "response_time_ms": 20,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/legal-architecture.html": {
-        "available": true,
-        "response_time_ms": 26,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/machiavelli-centers-of-influence.html": {
-        "available": true,
-        "response_time_ms": 21,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/machiavelli-to-hobbes-state-security.html": {
-        "available": true,
-        "response_time_ms": 28,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/machiavelli-truth-and-governance.html": {
-        "available": true,
-        "response_time_ms": 21,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/management-modernization-technology-era.html": {
-        "available": true,
-        "response_time_ms": 34,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/money-capital-friction.html": {
-        "available": true,
-        "response_time_ms": 21,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/money-financial-system.html": {
-        "available": true,
-        "response_time_ms": 23,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/naruto-hidden-meanings.html": {
-        "available": true,
-        "response_time_ms": 22,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/personal-growth-hidden-meanings.html": {
-        "available": true,
-        "response_time_ms": 218,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/platform-economy-infrastructure.html": {
-        "available": true,
-        "response_time_ms": 254,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/price-discovery.html": {
-        "available": true,
-        "response_time_ms": 22,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/robotics-economics.html": {
-        "available": true,
-        "response_time_ms": 256,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/sanctions-new-generation.html": {
-        "available": true,
-        "response_time_ms": 37,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/system-workability.html": {
-        "available": true,
-        "response_time_ms": 21,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/understanding-state-and-law.html": {
-        "available": true,
-        "response_time_ms": 36,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/publications/virtue-fortuna-strategy.html": {
-        "available": true,
-        "response_time_ms": 24,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/reception.html": {
-        "available": true,
-        "response_time_ms": 30,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": true
-      },
-      "/wallet.html": {
-        "available": true,
-        "response_time_ms": 23,
-        "canonical_ok": true,
-        "http_status": 200,
-        "probe_attempts": 1,
-        "probe_history": [
-          {
-            "attempt": 1,
-            "available": true,
-            "canonical_ok": true,
-            "http_status": 200,
-            "probe_error": null
-          }
-        ],
-        "probe_error": null,
-        "latency_confirmation": null,
-        "noindex": false,
-        "x_robots_tag": false,
-        "jsonld": false
-      }
-    },
-    "signals": {
-      "robots_ok": true,
-      "sitemap_urls": 68,
-      "sitemap_unique": true,
-      "required_pages": 68,
-      "sitemap_coverage": true,
-      "available_pages": 68,
-      "canonical_ok_pages": 68,
-      "jsonld_pages": 64,
-      "jsonld_recommended_pages": 3,
-      "jsonld_recommended_required_pages": 3,
-      "jsonld_recommended_missing_pages": [],
-      "jsonld_optional_missing_pages": [
-        "https://xn--80alhhq.xn--p1ai/investment-disclaimer.html",
-        "https://xn--80alhhq.xn--p1ai/legal.html",
-        "https://xn--80alhhq.xn--p1ai/privacy.html",
-        "https://xn--80alhhq.xn--p1ai/wallet.html"
-      ],
-      "noindex_pages": 0,
-      "avg_response_time_ms": 117.1,
-      "max_response_time_ms": 369
-    }
-  },
-  {
     "timestamp": "2026-12-26T13:15:03Z",
     "site": "https://xn--80alhhq.xn--p1ai",
     "pages": {
@@ -43677,6 +42221,1462 @@
       "noindex_pages": 0,
       "avg_response_time_ms": 190.5,
       "max_response_time_ms": 630
+    }
+  },
+  {
+    "timestamp": "2026-12-30T15:11:52Z",
+    "site": "https://xn--80alhhq.xn--p1ai",
+    "pages": {
+      "/": {
+        "available": true,
+        "response_time_ms": 513,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/about.html": {
+        "available": true,
+        "response_time_ms": 479,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/centers/": {
+        "available": true,
+        "response_time_ms": 354,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/centers/analytical/": {
+        "available": true,
+        "response_time_ms": 557,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/centers/analytical/monitoring.html": {
+        "available": true,
+        "response_time_ms": 123,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/centers/asset-valuation/": {
+        "available": true,
+        "response_time_ms": 636,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/institutional.html": {
+        "available": true,
+        "response_time_ms": 469,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/intelligence-map.html": {
+        "available": true,
+        "response_time_ms": 560,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/intelligence.html": {
+        "available": true,
+        "response_time_ms": 515,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/international-geography.html": {
+        "available": true,
+        "response_time_ms": 525,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/international-trading-group.html": {
+        "available": true,
+        "response_time_ms": 259,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/investment-disclaimer.html": {
+        "available": true,
+        "response_time_ms": 455,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": false
+      },
+      "/legal.html": {
+        "available": true,
+        "response_time_ms": 434,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": false
+      },
+      "/political-analysis.html": {
+        "available": true,
+        "response_time_ms": 468,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/political-map.html": {
+        "available": true,
+        "response_time_ms": 630,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/political-methodology.html": {
+        "available": true,
+        "response_time_ms": 471,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/political-object.html": {
+        "available": true,
+        "response_time_ms": 463,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/political-objects.html": {
+        "available": true,
+        "response_time_ms": 623,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/political-timeline.html": {
+        "available": true,
+        "response_time_ms": 684,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/privacy.html": {
+        "available": true,
+        "response_time_ms": 629,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": false
+      },
+      "/professional-history.html": {
+        "available": true,
+        "response_time_ms": 500,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/profiles.html": {
+        "available": true,
+        "response_time_ms": 476,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/projects.html": {
+        "available": true,
+        "response_time_ms": 477,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications.html": {
+        "available": true,
+        "response_time_ms": 501,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/ai-cost-economics.html": {
+        "available": true,
+        "response_time_ms": 373,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/ai-decision-responsibility.html": {
+        "available": true,
+        "response_time_ms": 481,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/ai-financial-system.html": {
+        "available": true,
+        "response_time_ms": 479,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/ai-infrastructure-economy.html": {
+        "available": true,
+        "response_time_ms": 479,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/ai-infrastructure.html": {
+        "available": true,
+        "response_time_ms": 731,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/ai-markets-valuation.html": {
+        "available": true,
+        "response_time_ms": 487,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/ai-parliament.html": {
+        "available": true,
+        "response_time_ms": 457,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/capital-requires-proof.html": {
+        "available": true,
+        "response_time_ms": 434,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/digital-assets-settlement.html": {
+        "available": true,
+        "response_time_ms": 528,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/digital-ruble.html": {
+        "available": true,
+        "response_time_ms": 433,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/digital-sovereignty-satellite-networks.html": {
+        "available": true,
+        "response_time_ms": 541,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/directions.html": {
+        "available": true,
+        "response_time_ms": 564,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/economic-transition-1990s.html": {
+        "available": true,
+        "response_time_ms": 535,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/economy-growth-living-standards.html": {
+        "available": true,
+        "response_time_ms": 458,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/emergency-readiness.html": {
+        "available": true,
+        "response_time_ms": 441,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/expensive-money.html": {
+        "available": true,
+        "response_time_ms": 438,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/food-infrastructure.html": {
+        "available": true,
+        "response_time_ms": 466,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/future-office-operating-model.html": {
+        "available": true,
+        "response_time_ms": 441,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/future-without-money.html": {
+        "available": true,
+        "response_time_ms": 483,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/global-dependence-map.html": {
+        "available": true,
+        "response_time_ms": 447,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/global-economy-after-sanctions.html": {
+        "available": true,
+        "response_time_ms": 400,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/global-economy-new-assets.html": {
+        "available": true,
+        "response_time_ms": 468,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/global-trade-routes-finance.html": {
+        "available": true,
+        "response_time_ms": 586,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/grain-global-market.html": {
+        "available": true,
+        "response_time_ms": 527,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/hidden-matrix.html": {
+        "available": true,
+        "response_time_ms": 635,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/human-value-ai.html": {
+        "available": true,
+        "response_time_ms": 730,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/legal-architecture.html": {
+        "available": true,
+        "response_time_ms": 111,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/machiavelli-centers-of-influence.html": {
+        "available": true,
+        "response_time_ms": 431,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/machiavelli-to-hobbes-state-security.html": {
+        "available": true,
+        "response_time_ms": 150,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/machiavelli-truth-and-governance.html": {
+        "available": true,
+        "response_time_ms": 632,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/management-modernization-technology-era.html": {
+        "available": true,
+        "response_time_ms": 475,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/money-capital-friction.html": {
+        "available": true,
+        "response_time_ms": 515,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/money-financial-system.html": {
+        "available": true,
+        "response_time_ms": 438,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/naruto-hidden-meanings.html": {
+        "available": true,
+        "response_time_ms": 445,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/personal-growth-hidden-meanings.html": {
+        "available": true,
+        "response_time_ms": 452,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/platform-economy-infrastructure.html": {
+        "available": true,
+        "response_time_ms": 552,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/price-discovery.html": {
+        "available": true,
+        "response_time_ms": 541,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/robotics-economics.html": {
+        "available": true,
+        "response_time_ms": 460,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/sanctions-new-generation.html": {
+        "available": true,
+        "response_time_ms": 486,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/system-workability.html": {
+        "available": true,
+        "response_time_ms": 464,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/understanding-state-and-law.html": {
+        "available": true,
+        "response_time_ms": 518,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/publications/virtue-fortuna-strategy.html": {
+        "available": true,
+        "response_time_ms": 556,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/reception.html": {
+        "available": true,
+        "response_time_ms": 441,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": true
+      },
+      "/wallet.html": {
+        "available": true,
+        "response_time_ms": 562,
+        "canonical_ok": true,
+        "http_status": 200,
+        "probe_attempts": 1,
+        "probe_history": [
+          {
+            "attempt": 1,
+            "available": true,
+            "canonical_ok": true,
+            "http_status": 200,
+            "probe_error": null
+          }
+        ],
+        "probe_error": null,
+        "latency_confirmation": null,
+        "noindex": false,
+        "x_robots_tag": false,
+        "jsonld": false
+      }
+    },
+    "signals": {
+      "robots_ok": true,
+      "sitemap_urls": 68,
+      "sitemap_unique": true,
+      "required_pages": 68,
+      "sitemap_coverage": true,
+      "available_pages": 68,
+      "canonical_ok_pages": 68,
+      "jsonld_pages": 64,
+      "jsonld_recommended_pages": 3,
+      "jsonld_recommended_required_pages": 3,
+      "jsonld_recommended_missing_pages": [],
+      "jsonld_optional_missing_pages": [
+        "https://xn--80alhhq.xn--p1ai/investment-disclaimer.html",
+        "https://xn--80alhhq.xn--p1ai/legal.html",
+        "https://xn--80alhhq.xn--p1ai/privacy.html",
+        "https://xn--80alhhq.xn--p1ai/wallet.html"
+      ],
+      "noindex_pages": 0,
+      "avg_response_time_ms": 486.4,
+      "max_response_time_ms": 731
     }
   }
 ]
