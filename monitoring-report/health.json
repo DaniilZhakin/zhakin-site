@@ -1,10 +1,10 @@
 {
-  "timestamp": "2027-01-01T15:24:39Z",
+  "timestamp": "2027-01-01T17:26:04Z",
   "site": "https://xn--80alhhq.xn--p1ai",
   "health_score": 100.0,
   "health_grade": "healthy",
   "trend_direction": "stable",
   "trend_delta": 0.0,
-  "baseline_timestamp": "2027-01-01T15:01:46Z",
+  "baseline_timestamp": "2027-01-01T15:24:39Z",
   "status": "ok"
 }
