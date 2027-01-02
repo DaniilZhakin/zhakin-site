@@ -33,3 +33,32 @@ test("Bybit missing 24h percentage remains null, not zero", () => {
     /const changeRaw = safeNumber\(q\.price24hPcnt\);\s*return \{[^}]*change: changeRaw === null \? null : changeRaw \* 100/
   );
 });
+
+
+test("failed market sources clear their old data instead of displaying stale values", () => {
+  const match = source.match(/const applyRefreshResults = \(target, outcomes\) => \{[\s\S]*?\n  \};/);
+  assert.ok(match, "refresh result application must be isolated for deterministic testing");
+  const applyRefreshResults = vm.runInNewContext(
+    `(${match[0].replace(/^const applyRefreshResults = /, "").replace(/;$/, "")})`
+  );
+
+  const state = {
+    quotes: [{ base: "BTC", price: 100 }],
+    fx: [{ source: "Банк России", rows: [{ code: "USD", value: 90 }] }]
+  };
+  const freshQuotes = [{ base: "ETH", price: 200 }];
+
+  applyRefreshResults(state, [
+    { status: "fulfilled", value: freshQuotes },
+    { status: "rejected", reason: new Error("FX source unavailable") }
+  ]);
+  assert.equal(state.quotes[0].base, "ETH");
+  assert.equal(state.fx.length, 0);
+
+  applyRefreshResults(state, [
+    { status: "rejected", reason: new Error("Crypto sources unavailable") },
+    { status: "rejected", reason: new Error("FX sources unavailable") }
+  ]);
+  assert.equal(state.quotes.length, 0);
+  assert.equal(state.fx.length, 0);
+});

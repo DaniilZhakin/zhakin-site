@@ -209,14 +209,20 @@
     status.textContent = message;
     status.dataset.state = mode;
   }
+  const applyRefreshResults = (target, outcomes) => {
+    target.quotes = outcomes[0].status === "fulfilled" ? outcomes[0].value : [];
+    target.fx = outcomes[1].status === "fulfilled" ? outcomes[1].value : [];
+  };
+
   async function refresh() {
     refreshButton.disabled = true;
     refreshButton.textContent = "Обновляем…";
     renderStatus("Запрашиваем публичные котировки и официальные валютные курсы…");
     const outcomes = await Promise.allSettled([loadCrypto(), loadFx()]);
     let good = 0;
-    if (outcomes[0].status === "fulfilled") { state.quotes = outcomes[0].value; good++; }
-    if (outcomes[1].status === "fulfilled") { state.fx = outcomes[1].value; good++; }
+    if (outcomes[0].status === "fulfilled") good++;
+    if (outcomes[1].status === "fulfilled") good++;
+    applyRefreshResults(state, outcomes);
     const cbr = state.fx.find((group) => group.source === "Банк России");
     const ecb = state.fx.find((group) => group.source === "ЕЦБ");
     const usdRub = cbr?.rows.find((r) => r.code === "USD")?.value;
