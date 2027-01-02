@@ -1,20 +1,16 @@
 # SEO 2.4 — Robots Layer
 
-Date: 2026-09-02
+Last reviewed: 2027-01-02
 
 ## Objective
 
-Introduce an automated crawler/SEO integrity guard without changing the established production information architecture.
+Maintain an automated crawler and indexability integrity guard without changing the established production information architecture.
 
 ## Implemented
 
 GitHub Actions workflow: `.github/workflows/seo-robots-audit.yml`
 
-The guard runs:
-
-- on every push to `main`;
-- weekly on Monday at 04:17 UTC;
-- manually via GitHub Actions.
+The guard runs on pushes to `main`, on its configured weekly schedule, and manually through GitHub Actions. Pull requests affecting the robots policy, sitemap, monitored routes, or relevant tests also trigger validation.
 
 ## Controls
 
@@ -28,26 +24,39 @@ Verifies the production crawler policy:
 
 ### 2. Sitemap
 
-Verifies:
+The current repository sitemap contains 68 public URL entries. The guard verifies that:
 
-- exactly 14 production URLs;
-- no duplicate URLs;
-- all URLs use the production domain;
-- all 10 publication pages are present;
-- core pages are present.
+- sitemap URLs are unique and use the production host;
+- required public pages are represented;
+- core and publication routes remain covered;
+- internal workspaces are excluded from the public sitemap.
 
 ### 3. Canonical and indexability
 
-Verifies every core/publication HTML page has a canonical link and contains no unexpected `noindex` or `X-Robots-Tag` signal.
+Public sitemap pages are expected to expose a self-consistent canonical URL and must not return an unintended `noindex` or `X-Robots-Tag: noindex` signal.
+
+The following internal workspaces are intentionally non-indexable and must remain outside the public sitemap:
+
+| Route | Robots directive | Rationale |
+| --- | --- | --- |
+| `/office.html` | `noindex,follow` | Internal management workspace concept |
+| `/centers/analytical/asset-dashboard.html` | `noindex,follow` | Browser-local analytical workspace |
+| `/prototypes/itg-control-center/index.html` | `noindex,nofollow,noarchive` | Synthetic-only product prototype |
+
+These exclusions are deliberate. They must not be removed merely to silence Search Console's **Excluded by ‘noindex’** classification. If any route becomes a public content destination, its indexing policy must be reviewed explicitly before changing the directive.
 
 ### 4. Authority graph
 
-Verifies the established `#person` and `#website` anchors remain present across the core and publication pages.
+Verifies the established `#person` and `#website` authority signals across the core and publication pages.
 
 ## Safety principle
 
 This layer is a **guardian**, not an automatic content editor. It does not rewrite production pages, modify sitemap dates, or alter visible content. A failed check stops the workflow and surfaces the defect for review.
 
+## Interpretation
+
+Sitemap coverage, canonical validity, robots directives, and Google's actual index inclusion are different signals. A URL can be intentionally excluded by `noindex` without representing a public-page SEO defect. Search Console URL-level inspection remains the source for Google-specific indexing status.
+
 ## Result
 
-Robots Layer 2.4 is implemented as an automated integrity control. The existing production SEO architecture remains unchanged by the guard itself.
+Robots Layer 2.4 remains an automated integrity control. Public sitemap coverage and intentional internal workspace exclusions are documented and tested separately.
