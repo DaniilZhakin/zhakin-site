@@ -10,6 +10,7 @@ on:
       - 'international-trading-group.html'
       - 'office.html'
       - 'centers/analytical/asset-dashboard.html'
+      - 'prototypes/itg-control-center/index.html'
       - 'tests/test_sitemap_indexability.py'
       - 'sitemap.xml'
       - 'tests/test_seo_trade_page_monitoring.py'
@@ -150,7 +151,7 @@ jobs:
               extra_in_sitemap = sorted(sitemap_publications - actual_publications)
               raise SystemExit(f'Publication set mismatch; missing from sitemap: {missing_from_sitemap}; extra in sitemap: {extra_in_sitemap}')
 
-          links = set(re.findall(r'href=["\'](/publications/[^"\']+\.html)["\']', catalog))
+          links = set(re.findall(r'href=["\\'](/publications/[^"\\']+\\.html)["\\']', catalog))
           expected = {f'/publications/{p.name}' for p in publication_files}
           missing = sorted(expected - links)
           if missing:
