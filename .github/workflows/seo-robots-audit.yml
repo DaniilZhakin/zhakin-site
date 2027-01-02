@@ -10,6 +10,7 @@ on:
       - 'international-trading-group.html'
       - 'office.html'
       - 'centers/analytical/asset-dashboard.html'
+      - 'prototypes/itg-control-center/index.html'
       - 'tests/test_sitemap_indexability.py'
       - 'sitemap.xml'
       - 'tests/test_seo_trade_page_monitoring.py'
