@@ -1,0 +1,32 @@
+name: UN Comtrade bounded live dry-run
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/collect-un-comtrade-dry-run.cjs'
+      - 'scripts/parse-un-comtrade-preview.cjs'
+      - 'scripts/run-un-comtrade-live-smoke.cjs'
+      - 'tests/un-comtrade-dry-run-collector.test.cjs'
+      - '.github/workflows/un-comtrade-live-dry-run.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: un-comtrade-live-dry-run-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bounded-live-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run deterministic collector tests
+        run: node --test tests/un-comtrade-dry-run-collector.test.cjs
+      - name: Run bounded read-only live validation (Australia 2023 export + import)
+        run: node scripts/run-un-comtrade-live-smoke.cjs
