@@ -36,7 +36,7 @@ test("Bybit missing 24h percentage remains null, not zero", () => {
 
 
 test("failed market sources clear their old data instead of displaying stale values", () => {
-  const match = source.match(/const applyRefreshResults = \(target, outcomes\) => \{[\\s\\S]*?\\n  \};/);
+  const match = source.match(/const applyRefreshResults = \(target, outcomes\) => \{[\s\S]*?\n  \};/);
   assert.ok(match, "refresh result application must be isolated for deterministic testing");
   const applyRefreshResults = vm.runInNewContext(
     `(${match[0].replace(/^const applyRefreshResults = /, "").replace(/;$/, "")})`
